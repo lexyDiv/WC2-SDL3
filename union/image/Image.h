@@ -2,11 +2,15 @@
 
 // => Image.cpp
 
+SDL_Renderer *renderer = nullptr;
+
 class Image
 {
 public:
     SDL_Texture *mTexture;
-    SDL_Renderer *gRenderer = nullptr;
+    SDL_Renderer *gRenderer = renderer;
+
+
     // Initializes variables
     Image(std::string path);
     Image(int width, int height);
