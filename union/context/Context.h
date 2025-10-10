@@ -34,12 +34,12 @@ public:
 
     void CreateDrawZone(int x, int y, int width, int height);
 
-    void DrawLine(Point start, Point finish, int R, int G, int B, int A);
-    void DrawLine(Point start, Point finish, int R, int G, int B);
-    void DrawLine(Point start, Point finish, string color, int A);
-    void DrawLine(Point start, Point finish, string color);
-    void DrawLine(Point start, Point finish);
-    void DrawHendleFigure(Point arrPoints[], Point rotPoint, int length, float conor, string color);
+    void DrawLine(SDL_FPoint start, SDL_FPoint finish, int R, int G, int B, int A);
+    void DrawLine(SDL_FPoint start, SDL_FPoint finish, int R, int G, int B);
+    void DrawLine(SDL_FPoint start, SDL_FPoint finish, string color, int A);
+    void DrawLine(SDL_FPoint start, SDL_FPoint finish, string color);
+    void DrawLine(SDL_FPoint start, SDL_FPoint finish);
+    void DrawHendleFigure(SDL_FPoint arrPoints[], SDL_FPoint rotPoint, int length, float conor, string color);
 
     void FillRect(float x, float y, float width, float height, int R, int G, int B, int A);
     void FillRect(float x, float y, float width, float height, int R, int G, int B);

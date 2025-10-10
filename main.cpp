@@ -3,75 +3,11 @@
 
 
 bool run = true;
-SDL_Window *window;
-SDL_Renderer *rer = nullptr;
-int width = 1024;
-int height = 768;
 
-SDL_Surface *surface;
-
-SDL_Texture *huy = nullptr;
-
-    SDL_FRect rect {
-        .x = 10,
-        .y = 10,
-        .w = 100,
-        .h = 100
-    };
-
-    double conor = 0;
-
-void drawGlobal(SDL_Texture *t)
-{
-    SDL_SetRenderDrawColor(rer, 30, 40, 50, 255);
-    SDL_RenderClear(rer);
-    ///////////////
-    
-    conor += 0.1;
-
-    for (int i = 0; i < 1; i++) {
-        float x = SDL_rand(200);
-        float y = SDL_rand(200);
-       // rect.x = x;
-        rect.y = y;
-        SDL_FPoint point = {
-            .x = 0,
-            .y = 0
-        };
-        SDL_RenderTextureRotated(rer, t, nullptr, &rect, conor, &point, SDL_FLIP_NONE);
-    }
-    
-    rect.x += 0.1f;
-    ////////////////////
-    SDL_RenderPresent(rer);
-}
-
-void update()
-{
-    
-}
 
 int main()
 {
 
-   // Image *img = new Image("sample.png");
-
-    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
-    {
-        SDL_Log("not init !");
-        return -1;
-    }
-
-    window = SDL_CreateWindow("papa loh", width, height,
-                              SDL_WINDOW_RESIZABLE //| SDL_WINDOW_FULLSCREEN
-                            );
-
-    rer = SDL_CreateRenderer(window, nullptr);
-     SDL_SetRenderLogicalPresentation(rer, width, height, SDL_LOGICAL_PRESENTATION_STRETCH); // strech
-   // SDL_SetRenderLogicalPresentation(rer, width, height, SDL_LOGICAL_PRESENTATION_LETTERBOX); // proportional strech
-
-
-   huy = IMG_LoadTexture(rer, "sample.png");
 
     //////////////// => envent
     SDL_Event e;
@@ -84,9 +20,7 @@ int main()
     Uint64 fps = 0;
     Uint64 lastTime = 0;
 
-   surface = SDL_LoadBMP("./test.bmp");
-   SDL_Texture *texture = SDL_CreateTextureFromSurface(rer, surface);
-   SDL_DestroySurface(surface);
+
 
 //   SDL_Texture *texture = SDL_CreateTexture(rer, SDL_PIXELFORMAT_RGB24, SDL_TEXTUREACCESS_STATIC, 300, 300 );
 //   SDL_PropertiesID id = SDL_GetTextureColorModFloat;
@@ -133,8 +67,16 @@ int main()
         // SDL_Log("x, y : %f, %f", x, y);
 
         /////////////// <= events
-        update();
-        drawGlobal(huy);
+
+        ctx.ClearRect();
+       ctx.FillRect(100, 100, 200, 200, "red");
+       ctx.StrokeRect(200, 200, 200, 200, "violet");
+       SDL_FPoint p1 = {.x = 300, .y = 300};
+       SDL_FPoint p2 = {.x = 500, .y = 500};
+       ctx.DrawLine(p1, p2, 20, 200, 20, 255);
+      // ctx.DrawHendleFigure();
+      
+       ctx.End();
 
         ///////////////// => FPS
 
@@ -143,7 +85,7 @@ int main()
         {
             lastTime = currentTick;
             std::string strOut = "fps : " + std::to_string(fps);
-            SDL_SetWindowTitle(window, strOut.c_str());
+            SDL_SetWindowTitle(ctx.gWindow, strOut.c_str());
             fps = 0;
         }
         Uint64 deltaTime = SDL_GetTicks() - currentTick;
@@ -155,12 +97,5 @@ int main()
         /////////////// <= FPS
     }
 
-    SDL_DestroyTexture(texture);
-    SDL_DestroyTexture(huy);
-    SDL_DestroySurface(surface);
-
-    SDL_DestroyWindow(window);
-    SDL_DestroyRenderer(rer);
-    SDL_Quit();
     return 0;
 };

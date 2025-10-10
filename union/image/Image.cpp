@@ -80,11 +80,11 @@ void Image::free()
 	}
 }
 
-// void Image::setColor(Uint8 red, Uint8 green, Uint8 blue)
-// {
-// 	// Modulate texture rgb
-// 	SDL_SetTextureColorMod(mTexture, red, green, blue);
-// }
+void Image::setColor(Uint8 red, Uint8 green, Uint8 blue)
+{
+	// Modulate texture rgb
+	SDL_SetTextureColorMod(mTexture, red, green, blue);
+}
 
 void Image::setBlendMode(SDL_BlendMode blending)
 {
@@ -98,21 +98,21 @@ void Image::setAlpha(Uint8 alpha)
 	SDL_SetTextureAlphaMod(mTexture, alpha);
 }
 
-// void Image::render(float x, float y, SDL_FRect *clip, double angle, SDL_FPoint *center, SDL_FlipMode flip)
-// {
-// 	// Set rendering space and render to screen
-// 	SDL_FRect renderQuad = {x, y, mWidth, mHeight};
+void Image::render(float x, float y, SDL_FRect *clip, double angle, SDL_FPoint *center, SDL_FlipMode flip)
+{
+	// Set rendering space and render to screen
+	SDL_FRect renderQuad = {x, y, mWidth, mHeight};
 
-// 	// Set clip rendering dimensions
-// 	if (clip != NULL)
-// 	{
-// 		renderQuad.w = clip->w;
-// 		renderQuad.h = clip->h;
-// 	}
+	// Set clip rendering dimensions
+	if (clip != NULL)
+	{
+		renderQuad.w = clip->w;
+		renderQuad.h = clip->h;
+	}
 
-// 	// Render to screen
-// 	SDL_RenderTextureRotated(gRenderer, mTexture, clip, &renderQuad, angle, center, flip);
-// }
+	// Render to screen
+	SDL_RenderTextureRotated(gRenderer, mTexture, clip, &renderQuad, angle, center, flip);
+}
 
 int Image::getWidth()
 {

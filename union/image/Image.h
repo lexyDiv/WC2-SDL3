@@ -25,7 +25,7 @@ public:
     void free();
 
     // Set color modulation
-    //void setColor(Uint8 red, Uint8 green, Uint8 blue);
+    void setColor(Uint8 red, Uint8 green, Uint8 blue);
 
     // Set blending
     void setBlendMode(SDL_BlendMode blending);
@@ -34,7 +34,7 @@ public:
     void setAlpha(Uint8 alpha);
 
     // Renders texture at given point
-    //void render(float x, float y, SDL_FRect *clip = NULL, double angle = 0.0f, SDL_FPoint *center = NULL, SDL_FlipMode flip = SDL_FLIP_NONE);
+    void render(float x, float y, SDL_FRect *clip = NULL, double angle = 0.0f, SDL_FPoint *center = NULL, SDL_FlipMode flip = SDL_FLIP_NONE);
 
     // Gets image dimensions
     int getWidth();

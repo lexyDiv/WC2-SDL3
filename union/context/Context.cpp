@@ -25,7 +25,7 @@ Context::Context(float SCREEN_WIDTH, float SCREEN_HEIGHT)
 
         // Create window SDL_WINDOW_FULLSCREEN  SDL_WINDOW_OPENGL
         this->gWindow = SDL_CreateWindow("papa loh", this->SCREEN_WIDTH, this->SCREEN_HEIGHT,
-                                         SDL_WINDOW_RESIZABLE //| SDL_WINDOW_FULLSCREEN
+                                         SDL_WINDOW_RESIZABLE | SDL_WINDOW_FULLSCREEN
         );
 
         if (this->gWindow == NULL)
@@ -124,14 +124,14 @@ void Context::Close()
 {
     try
     {
-        SDL_DestroyRenderer(this->gRenderer);
-        SDL_DestroyWindow(this->gWindow);
-        this->gWindow = nullptr;
-        this->gRenderer = nullptr;
+       // SDL_DestroyRenderer(this->gRenderer);
+       // SDL_DestroyWindow(this->gWindow);
+       // this->gWindow = nullptr;
+       // this->gRenderer = nullptr;
 
-        mRawPixels = nullptr;
-        delete pixelFormat;
-        pixelFormat = nullptr;
+        // mRawPixels = nullptr;
+        // delete pixelFormat;
+        // pixelFormat = nullptr;
 
         // IMG_Quit();
         SDL_Quit();
@@ -207,60 +207,60 @@ void Context::CreateDrawZone(int x, int y, int width, int height)
                           &rect);
 }
 
-void Context::DrawLine(Point start, Point finish, int R, int G, int B, int A)
+void Context::DrawLine(SDL_FPoint start, SDL_FPoint finish, int R, int G, int B, int A)
 {
     SDL_SetRenderDrawBlendMode(this->getRenderer(), SDL_BLENDMODE_BLEND);
     SDL_SetRenderDrawColor(this->getRenderer(), R, G, B, A);
     SDL_RenderLine(this->gRenderer, start.x, start.y, finish.x, finish.y);
 }
 
-void Context::DrawLine(Point start, Point finish, int R, int G, int B)
+void Context::DrawLine(SDL_FPoint start, SDL_FPoint finish, int R, int G, int B)
 {
     SDL_SetRenderDrawColor(this->getRenderer(), R, G, B, 255);
     SDL_RenderLine(this->gRenderer, start.x, start.y, finish.x, finish.y);
 }
 
-void Context::DrawLine(Point start, Point finish, string color, int A)
+void Context::DrawLine(SDL_FPoint start, SDL_FPoint finish, string color, int A)
 {
     Color c = this->ColorsMap(color);
     SDL_SetRenderDrawColor(this->getRenderer(), c.R, c.G, c.B, A);
     SDL_RenderLine(this->gRenderer, start.x, start.y, finish.x, finish.y);
 }
 
-void Context::DrawLine(Point start, Point finish, string color)
+void Context::DrawLine(SDL_FPoint start, SDL_FPoint finish, string color)
 {
     Color c = this->ColorsMap(color);
     SDL_SetRenderDrawColor(this->getRenderer(), c.R, c.G, c.B, 255);
     SDL_RenderLine(this->gRenderer, start.x, start.y, finish.x, finish.y);
 }
 
-void Context::DrawLine(Point start, Point finish)
+void Context::DrawLine(SDL_FPoint start, SDL_FPoint finish)
 {
     SDL_SetRenderDrawColor(this->getRenderer(), 0, 0, 0, 255);
     SDL_RenderLine(this->gRenderer, start.x, start.y, finish.x, finish.y);
 }
 
-void Context::DrawHendleFigure(Point arrPoints[], Point rotPoint, int length, float conor, string color)
+void Context::DrawHendleFigure(SDL_FPoint arrPoints[], SDL_FPoint rotPoint, int length, float conor, string color)
 {
-    Point points[length];
+    SDL_FPoint points[length];
     double rad = conor * (M_PI / 180);
     for (int i = 0; i < length; i++)
     {
-        Point point = arrPoints[i];
+        SDL_FPoint point = arrPoints[i];
         float deltaX = rotPoint.x - point.x;
         float deltaY = rotPoint.y - point.y;
         float delta = sqrt(deltaX * deltaX + deltaY * deltaY);
         float conorData = atan2(deltaY, deltaX);
         float x = rotPoint.x + cos(conorData + rad) * -delta;
         float y = rotPoint.y + sin(conorData + rad) * -delta;
-        Point pointData = {x, y};
+        SDL_FPoint pointData = {x, y};
         points[i] = pointData;
     }
 
     for (int i = 0; i < length; i++)
     {
-        Point point1 = points[i];
-        Point point2 = i < length - 1 ? points[i + 1] : points[0];
+        SDL_FPoint point1 = points[i];
+        SDL_FPoint point2 = i < length - 1 ? points[i + 1] : points[0];
         this->DrawLine(point1, point2, color);
     }
 }
