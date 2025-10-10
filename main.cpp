@@ -15,9 +15,11 @@ SDL_Texture *huy = nullptr;
     SDL_FRect rect {
         .x = 10,
         .y = 10,
-        .w = 512,
-        .h = 512
+        .w = 100,
+        .h = 100
     };
+
+    double conor = 0;
 
 void drawGlobal(SDL_Texture *t)
 {
@@ -25,8 +27,20 @@ void drawGlobal(SDL_Texture *t)
     SDL_RenderClear(rer);
     ///////////////
     
+    conor += 0.1;
 
-    SDL_RenderTexture(rer, t, nullptr, &rect);
+    for (int i = 0; i < 1; i++) {
+        float x = SDL_rand(200);
+        float y = SDL_rand(200);
+       // rect.x = x;
+        rect.y = y;
+        SDL_FPoint point = {
+            .x = 0,
+            .y = 0
+        };
+        SDL_RenderTextureRotated(rer, t, nullptr, &rect, conor, &point, SDL_FLIP_NONE);
+    }
+    
     rect.x += 0.1f;
     ////////////////////
     SDL_RenderPresent(rer);
@@ -40,6 +54,8 @@ void update()
 int main()
 {
 
+   // Image *img = new Image("sample.png");
+
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
     {
         SDL_Log("not init !");
@@ -47,7 +63,8 @@ int main()
     }
 
     window = SDL_CreateWindow("papa loh", width, height,
-                              SDL_WINDOW_RESIZABLE | SDL_WINDOW_FULLSCREEN);
+                              SDL_WINDOW_RESIZABLE //| SDL_WINDOW_FULLSCREEN
+                            );
 
     rer = SDL_CreateRenderer(window, nullptr);
      SDL_SetRenderLogicalPresentation(rer, width, height, SDL_LOGICAL_PRESENTATION_STRETCH); // strech
@@ -138,6 +155,8 @@ int main()
         /////////////// <= FPS
     }
 
+    SDL_DestroyTexture(texture);
+    SDL_DestroyTexture(huy);
     SDL_DestroySurface(surface);
 
     SDL_DestroyWindow(window);
