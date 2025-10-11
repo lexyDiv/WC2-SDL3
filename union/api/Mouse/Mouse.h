@@ -1,6 +1,8 @@
-#pragma once
+#include "in.h"
 
-#include "../Console/Console.cpp"
+// => Mouse.cpp
+
+
 
 class Mouse
 {

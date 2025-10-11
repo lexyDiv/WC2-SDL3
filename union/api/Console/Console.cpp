@@ -1,22 +1,24 @@
 #include "Console.h"
 
+// => out.h
+
 Console::Console(int length)
 {
     this->length = length;
-    this->strArr->backForce(length);
+    // this->strArr.backForce(length);
 }
 
 void Console::delArr()
 {
-    this->strArr->clear();
-    this->strArr->backForce(length);
+     this->strArr.clear();
+    // this->strArr->backForce(length);
     this->index = 1;
     this->interval = 0;
 }
 
 void Console::clear()
 {
-    if (this->strArr != nullptr)
+    if (this->strArr.length)
     {
         this->delArr();
         this->canClear = false;
@@ -26,7 +28,7 @@ void Console::clear()
 
 void Console::log(string str)
 {
-    int l = this->strArr->getLength();
+    int l = this->strArr.length;
     if (l == this->length - 1)
     {
         str = "Click clear button to continue.";
@@ -35,12 +37,12 @@ void Console::log(string str)
     if (l < this->length)
     {
         saveStr item(str, this->index);
-        this->strArr->push(item);
+        this->strArr.push(item);
         this->index++;
     }
 }
 
-void Console::proc(int mX, int mY, bool pressed)
+void Console::proc(float mX, float mY, bool pressed)
 {
     bool collision = rect_PointCollision({mX, mY}, {this->x, this->y, this->width, this->height});
     this->clearButtonHover = rect_PointCollision({mX, mY},
@@ -105,7 +107,7 @@ void Console::proc(int mX, int mY, bool pressed)
     }
     this->saveMouseX = mX;
     this->saveMouseY = mY;
-    if (this->strArr->getLength() >= 12)
+    if (this->strArr.length >= 12)
     {
         this->procSB();
         this->procRunner(mX, mY);
@@ -116,10 +118,10 @@ void Console::draw()
 {
     int A = this->hover ? 255 : 50;
     int A2 = this->hover ? 150 : 50;
-    if (this->strArr->getLength())
+    if (this->strArr.length)
     {
 
-        int l = this->strArr->getLength();
+        int l = this->strArr.length;
         if (l >= 12)
         {
             if (this->interval < 0)
@@ -131,10 +133,11 @@ void Console::draw()
                 this->interval = l - 12;
             }
         }
+       
+       
+         ctx.CreateDrawZone(this->x, this->y, this->width, this->height);
 
-        ctx.CreateDrawZone(this->x, this->y, this->width, this->height);
-
-        ctx.FillRect(this->x, this->y, this->width, this->height, "white", A);
+         ctx.FillRect(this->x, this->y, this->width, this->height, "yellow", A);
         if (this->clicked)
         {
             ctx.StrokeRect(this->x, this->y, this->width, this->height, "blue");
@@ -143,53 +146,54 @@ void Console::draw()
         {
             ctx.FillRect(this->x, this->y, this->width, this->height, "red", 50);
         }
-        int x = this->x;
-        int y = this->y;
+        float x = this->x;
+        float y = this->y;
         int index = this->index;
         int iter = 0;
-        int delta = this->strArr->getLength() > 12 ? 12 : this->strArr->getLength();
-        for (int i = this->interval; i < this->interval + delta; i++)
-        {
-            saveStr ss = this->strArr->getItem(i);
-            ctx.DrawText(x + 5, y + iter * 15, 15, to_string(ss.index) + ": " + ss.str, A);
-            iter++;
-        }
-        this->scrollBar = {this->x + 470, this->y + 15, 30, 165};
-        ctx.FillRect(this->scrollBar.x,
-                     this->y,
-                     this->scrollBar.w,
-                     this->height,
-                     "white",
-                     A);
-        ctx.FillRect(this->clearButton.x,
-                     this->clearButton.y,
-                     this->clearButton.w,
-                     this->clearButton.h,
-                     "violet",
-                     A2);
-        ctx.DrawText(this->clearButton.x, this->clearButton.y + 3, 8, "clear", A);
-        if (this->clearButtonHover)
-        {
-            ctx.StrokeRect(this->clearButton.x,
-                           this->clearButton.y,
-                           this->clearButton.w,
-                           this->clearButton.h,
-                           "red");
-        }
-        if (this->strArr->getLength() >= 12)
-        {
-            this->drawSB(A);
-        }
-        else
-        {
-            this->scrollBar = {this->x + 470, this->y + 15, 30, 165};
-            ctx.FillRect(this->scrollBar.x,
-                         this->scrollBar.y,
-                         this->scrollBar.w,
-                         this->scrollBar.h,
-                         "black",
-                         30);
-        }
+        int delta = this->strArr.length > 12 ? 12 : this->strArr.length;
+        std::cout << "interval : " + to_string(this->interval) + " delta : " + to_string(delta) << std::endl;
+        // for (int i = this->interval; i < this->interval + delta; i++)
+        // {
+        //     saveStr ss = this->strArr.getItem(i);
+        //     ctx.DrawText(x + 5, y + iter * 15, 15, to_string(ss.index) + ": " + ss.str, A);
+        //     iter++;
+        // }
+        // this->scrollBar = {this->x + 470, this->y + 15, 30, 165};
+        // ctx.FillRect(this->scrollBar.x,
+        //              this->y,
+        //              this->scrollBar.w,
+        //              this->height,
+        //              "white",
+        //              A);
+        // ctx.FillRect(this->clearButton.x,
+        //              this->clearButton.y,
+        //              this->clearButton.w,
+        //              this->clearButton.h,
+        //              "violet",
+        //              A2);
+        // ctx.DrawText(this->clearButton.x, this->clearButton.y + 3, 8, "clear", A);
+        // if (this->clearButtonHover)
+        // {
+        //     ctx.StrokeRect(this->clearButton.x,
+        //                    this->clearButton.y,
+        //                    this->clearButton.w,
+        //                    this->clearButton.h,
+        //                    "red");
+        // }
+        // if (this->strArr.length >= 12)
+        // {
+        //     this->drawSB(A);
+        // }
+        // else
+        // {
+        //     this->scrollBar = {this->x + 470, this->y + 15, 30, 165};
+        //     ctx.FillRect(this->scrollBar.x,
+        //                  this->scrollBar.y,
+        //                  this->scrollBar.w,
+        //                  this->scrollBar.h,
+        //                  "black",
+        //                  30);
+        // }
     }
 }
 
@@ -226,14 +230,17 @@ void Console::drawSB(int A)
                   this->scrollRunner.h,
                   SDL_FLIP_NONE, 0, A);
 
-    ctx.DrawLine({this->scrollRunner.x, this->scrollRunner.y},
-                 {this->scrollRunner.x + 30, this->scrollRunner.y}, "red");
+    SDL_FPoint sp = {.x = this->scrollRunner.x, .y = this->scrollRunner.y};
+    SDL_FPoint fp = {.x = this->scrollRunner.x + 30, .y = this->scrollRunner.y};
+
+    ctx.DrawLine(sp,
+                 fp, "red");
 }
 
 void Console::procSB()
 {
     scrollBar = {this->x + 470, this->y + 15, 30, 165};
-    int l = this->strArr->getLength();
+    int l = this->strArr.length;
     int h;
     h = (12 * 165) / l;
     h = h > 20 ? h : 20;
@@ -253,7 +260,7 @@ void Console::procSB()
 
 void Console::procRunner(int mX, int mY)
 {
-    int l = this->strArr->getLength();
+    int l = this->strArr.length;
 
     if (this->runnerTake)
     {
@@ -286,7 +293,7 @@ void Console::procRunner(int mX, int mY)
 
 void Console::whellOrder(int vector)
 {
-    int l = this->strArr->getLength();
+    int l = this->strArr.length;
     if (l > 12 && this->hover)
     {
         if (vector > 0 && this->interval)
@@ -303,8 +310,8 @@ void Console::whellOrder(int vector)
 
 Console::~Console()
 {
-    delete this->strArr;
-    this->strArr = nullptr;
+    // delete this->strArr;
+    // this->strArr = nullptr;
 };
 
 Console console(10000);

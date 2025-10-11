@@ -1,5 +1,7 @@
 #include "Mouse.h"
 
+// => out.h
+
 void Mouse::move(int x, int y)
 {
     this->x = x;

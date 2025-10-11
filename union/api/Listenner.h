@@ -1,4 +1,4 @@
-#pragma once
+#include "Mouse/out.h"
 
 
 
@@ -9,15 +9,15 @@ void listenner(SDL_Event e, bool &quit)
     while (SDL_PollEvent(&e) != 0)
     {
         // User requests quit
-        if (e.type == SDL_QUIT)
+        if (e.type == SDL_EVENT_QUIT)
         {
 
             quit = true;
         }
-        if (e.type == SDL_KEYDOWN)
+        if (e.type == SDL_EVENT_KEY_DOWN)
         {
             // console.log(to_string(e.key.keysym.scancode)); // int 40
-            if (e.key.keysym.scancode == 40)
+            if (e.key.key == 40)
             {
                 nextMove = true;
                 // console.log("eneter");
@@ -26,18 +26,18 @@ void listenner(SDL_Event e, bool &quit)
                 // game->tryDel = true;
                 // game->needForPause = false;
             }
-            if (e.key.keysym.scancode == 44)
+            if (e.key.key == 44)
             {
                 // game->pause = false;
             }
         }
-        if (e.type == SDL_MOUSEMOTION)
+        if (e.type == SDL_EVENT_MOUSE_MOTION)
         {
             mouse.move(e.motion.x, e.motion.y);
             // console.log(to_string(e.motion.x));
             mouse.isMove = true;
         }
-        if (e.type == SDL_MOUSEBUTTONDOWN)
+        if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
         {
             // console.log(to_string(e.button.x)); // 1, 2, 3
             // WayPoint* pnt = new WayPoint(e.button.x, e.button.y);
@@ -50,13 +50,13 @@ void listenner(SDL_Event e, bool &quit)
             mouse.keyDown(e.button.button);
             // console.log("click point");
         }
-        if (e.type == SDL_MOUSEBUTTONUP)
+        if (e.type == SDL_EVENT_MOUSE_BUTTON_UP)
         {
             // console.log(to_string(e.button.button)); // 1, 2, 3
             mouse.upKey(e.button.button);
             mouse.keyUp(e.button.button);
         }
-        if (e.type == SDL_MOUSEWHEEL)
+        if (e.type == SDL_EVENT_MOUSE_WHEEL)
         {
 
             console.whellOrder(e.motion.yrel);

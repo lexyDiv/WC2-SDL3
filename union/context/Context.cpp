@@ -178,9 +178,9 @@ void Context::DrawText(float x, float y, float size, string str)
     for (int i = 0; i < str.size(); i++)
     {
         char litera = str[i];
-        float animX = ((int)litera - 33) * 20;
-        this->DrawImage(this->font, animX, 0, 20, 20, drawX, y, size, size);
-        drawX += size * 0.75;
+        // float animX = ((int)litera - 33) * 20;
+        // this->DrawImage(this->font, animX, 0, 20, 20, drawX, y, size, size);
+        // drawX += size * 0.75;
     }
 }
 

@@ -36,7 +36,7 @@ bool Image::loadFromFile(std::string path, SDL_Renderer *gRenderer)
 
 	// Load image at specified path
 	SDL_Surface *loadedSurface = IMG_Load(path.c_str());
-	if (loadedSurface == NULL)
+	if (loadedSurface == nullptr)
 	{
 		printf("Unable to load image ! SDL_image Error: \n");
 	}
