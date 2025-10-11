@@ -11,8 +11,6 @@ int main()
 
 
     //////////////// => envent
-    SDL_Event e;
-    const bool *keys = SDL_GetKeyboardState(nullptr);
 
     // int w, h;
     // SDL_GetWindowSize(window, &w, &h);
@@ -27,49 +25,15 @@ int main()
 //   SDL_PropertiesID id = SDL_GetTextureColorModFloat;
 //   std::string str = std::to_string(id);
 
-Image *testImage = new Image("sample.png");
-ctx.font2 = new Image("./src/literas_1.png");
 
-console.log("papa loh !");
+
+
 
     while (!quit)
     {
+    
         ///////////////// => FPS
         Uint64 currentTick = SDL_GetTicks();
-        /////////////// <= FPS
-
-        // while (SDL_PollEvent(&e))
-        // {
-        //     if (e.type == SDL_EVENT_QUIT)
-        //     {
-        //         quit = true;
-        //     }
-        //     else if (e.type == SDL_EVENT_KEY_DOWN)
-        //     {
-        //          SDL_Log("pressing! %d", e.key.key);
-        //     }
-        //     else if (e.type == SDL_EVENT_MOUSE_MOTION)
-        //     {
-        //         // SDL_Log("x, y: %f, %f", e.motion.x, e.motion.y);
-        //         //  SDL_Log("x, y: %f, %f", e.motion.xrel, e.motion.yrel);
-        //     }
-        //     else if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
-        //     {
-        //         // SDL_Log("%d",e.button.clicks);
-        //         // SDL_Log("mouse key: %d", e.button.button);
-        //     }
-        // }
-
-        // if (keys[SDL_SCANCODE_1] == true)
-        // {
-        //     //  SDL_Log("1 pressed");
-        // }
-
-        // float x, y;
-        // SDL_MouseButtonFlags mouse = SDL_GetGlobalMouseState(&x, &y);
-        // SDL_Log("x, y : %f, %f", x, y);
-
-        /////////////// <= events
         
        ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT); // vremenno !!!
        ctx.ClearRect();
@@ -78,14 +42,10 @@ console.log("papa loh !");
        SDL_FPoint p1 = {.x = 300, .y = 300};
        SDL_FPoint p2 = {.x = 500, .y = 500};
        ctx.DrawLine(p1, p2, 20, 200, 20, 255);
-       ctx.DrawText(10, 10, 30, "Papa loh !");
+       ctx.DrawText(10, 10, 60, "Papa loh !");
+ 
 
-      // ctx.DrawImage(ctx.font, 0, 0, 20, 20, 10, 10, 50, 50);
-      // ctx.DrawImage(testImage, 0, 0, 676, 600, 10, 10, 512, 512); // ok !
-      // ctx.DrawHendleFigure();
-      
-
-        listenner(e, quit);
+        listenner(quit);
         console.proc(mouse.x, mouse.y, mouse.leftKey);
 
         console.draw();
@@ -109,9 +69,6 @@ console.log("papa loh !");
         }
         /////////////// <= FPS
     }
-
-    delete testImage;
-    testImage = nullptr;
 
     return 0;
 };

@@ -3,8 +3,9 @@
 
 
 bool nextMove = false;
+SDL_Event e;
 
-void listenner(SDL_Event e, bool &quit)
+void listenner(bool &quit)
 {
     while (SDL_PollEvent(&e) != 0)
     {

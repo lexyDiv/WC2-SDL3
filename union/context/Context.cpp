@@ -7,8 +7,6 @@ Context::Context(float SCREEN_WIDTH, float SCREEN_HEIGHT)
     this->SCREEN_WIDTH = SCREEN_WIDTH;
     this->SCREEN_HEIGHT = SCREEN_HEIGHT;
 
-    
-
     bool success = true;
 
     // Initialize SDL
@@ -27,8 +25,7 @@ Context::Context(float SCREEN_WIDTH, float SCREEN_HEIGHT)
 
         // Create window SDL_WINDOW_FULLSCREEN  SDL_WINDOW_OPENGL
         this->gWindow = SDL_CreateWindow("papa loh", this->SCREEN_WIDTH, this->SCREEN_HEIGHT,
-                                         SDL_WINDOW_RESIZABLE | SDL_WINDOW_FULLSCREEN
-        );
+                                         SDL_WINDOW_RESIZABLE | SDL_WINDOW_FULLSCREEN);
 
         if (this->gWindow == NULL)
         {
@@ -40,6 +37,7 @@ Context::Context(float SCREEN_WIDTH, float SCREEN_HEIGHT)
             // Create vsynced renderer for window
             renderer = SDL_CreateRenderer(this->gWindow, nullptr);
             this->gRenderer = renderer;
+
             if (this->gRenderer == NULL)
             {
                 SDL_Log("renderer is not created !");
@@ -52,25 +50,7 @@ Context::Context(float SCREEN_WIDTH, float SCREEN_HEIGHT)
                                                  SDL_LOGICAL_PRESENTATION_STRETCH); // strech
                 // SDL_SetRenderLogicalPresentation(this->gRenderer, this->SCREEN_WIDTH, this->SCREEN_HEIGHT, SDL_LOGICAL_PRESENTATION_LETTERBOX); // proportional strech
 
-                // Initialize PNG loading
-                // int imgFlags = IMG_INIT_PNG;
-                // if (!(IMG_Init(imgFlags) & imgFlags))
-                // {
-                //     printf("SDL_image could not initialize! SDL_image Error: %s\n", IMG_GetError());
-                //     success = false;
-                // }
-                // if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0)
-                // {
-                //     printf("SDL_mixer could not initialize! SDL_mixer Error: %s\n", Mix_GetError());
-                //     success = false;
-                // }
-                // SDL_SetRenderLogicalPresentation(rer, width, height, SDL_LOGICAL_PRESENTATION_STRETCH);
-                // SDL_RenderSetLogicalSize(this->gRenderer, this->SCREEN_WIDTH, this->SCREEN_HEIGHT); // ok
-                // // SDL_RenderSetScale(this->gRenderer, 1.5f, 1.0f);
-                // int w, h;
-                // SDL_GetRendererOutputSize(this->gRenderer, &w, &h);
-                // string res = "width : " + to_string(w);
-                // std::cout << res << std::endl;
+                // cout << "h : " + to_string(h) << endl;
             }
         }
     }
@@ -127,10 +107,10 @@ void Context::Close()
 {
     try
     {
-       // SDL_DestroyRenderer(this->gRenderer);
-       // SDL_DestroyWindow(this->gWindow);
-       // this->gWindow = nullptr;
-       // this->gRenderer = nullptr;
+        // SDL_DestroyRenderer(this->gRenderer);
+        // SDL_DestroyWindow(this->gWindow);
+        // this->gWindow = nullptr;
+        // this->gRenderer = nullptr;
 
         // mRawPixels = nullptr;
         // delete pixelFormat;
@@ -162,6 +142,10 @@ void Context::ClearRect(float x, float y, float width, float height)
 
 void Context::End()
 {
+    int w, h;
+    SDL_GetCurrentRenderOutputSize(this->gRenderer, &w, &h);
+    this->scaleIndexX = this->SCREEN_WIDTH / 1920;
+    this->scaleIndexY = this->SCREEN_HEIGHT / 1080;
     SDL_RenderPresent(this->gRenderer);
 }
 
@@ -172,15 +156,16 @@ SDL_Renderer *Context::getRenderer()
 
 void Context::getFont()
 {
-    if (this->font) {
+    if (this->font)
+    {
         delete this->font;
         this->font = nullptr;
     }
     this->font = new Image("src/literas_1.png");
-           if (this->font == nullptr) {
+    if (this->font == nullptr)
+    {
         SDL_Log("no font");
-       }
-
+    }
 }
 
 void Context::DrawText(float x, float y, float size, string str)
@@ -188,10 +173,10 @@ void Context::DrawText(float x, float y, float size, string str)
     int drawX = x;
     for (int i = 0; i < str.size(); i++)
     {
-         char litera = str[i];
-         float animX = (litera - 33) * 20;
-         this->DrawImage(this->font, animX, 0, 20, 20, drawX, y, size, size);
-         drawX += size * 0.75;
+        char litera = str[i];
+        float animX = (litera - 33) * 20;
+        this->DrawImage(this->font, animX, 0, 20, 20, drawX, y, size, size);
+        drawX += size * 0.75;
     }
 }
 

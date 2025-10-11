@@ -4,8 +4,8 @@
 
 void Mouse::move(int x, int y)
 {
-    this->x = x;
-    this->y = y;
+    this->x = x * ctx.scaleIndexX;
+    this->y = y * ctx.scaleIndexY;
 }
 
 void Mouse::pressKey(int keyCode)
