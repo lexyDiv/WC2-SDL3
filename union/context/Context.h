@@ -18,6 +18,10 @@ struct Point
 class Context
 {
 public:
+
+   float scaleIndexX = 1.0f;
+   float scaleIndexY = 1.0f;
+
     const SDL_PixelFormatDetails *pixelFormat = SDL_GetPixelFormatDetails(SDL_PIXELFORMAT_RGBA8888);
     SDL_Window *gWindow = nullptr;
     Context(float SCREEN_WIDTH, float SCREEN_HEIGHT);

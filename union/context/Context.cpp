@@ -7,6 +7,8 @@ Context::Context(float SCREEN_WIDTH, float SCREEN_HEIGHT)
     this->SCREEN_WIDTH = SCREEN_WIDTH;
     this->SCREEN_HEIGHT = SCREEN_HEIGHT;
 
+    
+
     bool success = true;
 
     // Initialize SDL
@@ -45,9 +47,10 @@ Context::Context(float SCREEN_WIDTH, float SCREEN_HEIGHT)
             }
             else
             {
+                this->getFont();
                 SDL_SetRenderLogicalPresentation(this->gRenderer, this->SCREEN_WIDTH, this->SCREEN_HEIGHT,
                                                  SDL_LOGICAL_PRESENTATION_STRETCH); // strech
-                // SDL_SetRenderLogicalPresentation(rer, width, height, SDL_LOGICAL_PRESENTATION_LETTERBOX); // proportional strech
+                // SDL_SetRenderLogicalPresentation(this->gRenderer, this->SCREEN_WIDTH, this->SCREEN_HEIGHT, SDL_LOGICAL_PRESENTATION_LETTERBOX); // proportional strech
 
                 // Initialize PNG loading
                 // int imgFlags = IMG_INIT_PNG;
@@ -169,7 +172,15 @@ SDL_Renderer *Context::getRenderer()
 
 void Context::getFont()
 {
+    if (this->font) {
+        delete this->font;
+        this->font = nullptr;
+    }
     this->font = new Image("src/literas_1.png");
+           if (this->font == nullptr) {
+        SDL_Log("no font");
+       }
+
 }
 
 void Context::DrawText(float x, float y, float size, string str)
@@ -177,10 +188,10 @@ void Context::DrawText(float x, float y, float size, string str)
     int drawX = x;
     for (int i = 0; i < str.size(); i++)
     {
-        char litera = str[i];
-        // float animX = ((int)litera - 33) * 20;
-        // this->DrawImage(this->font, animX, 0, 20, 20, drawX, y, size, size);
-        // drawX += size * 0.75;
+         char litera = str[i];
+         float animX = (litera - 33) * 20;
+         this->DrawImage(this->font, animX, 0, 20, 20, drawX, y, size, size);
+         drawX += size * 0.75;
     }
 }
 

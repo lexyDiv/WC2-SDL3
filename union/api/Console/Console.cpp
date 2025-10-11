@@ -151,49 +151,49 @@ void Console::draw()
         int index = this->index;
         int iter = 0;
         int delta = this->strArr.length > 12 ? 12 : this->strArr.length;
-        std::cout << "interval : " + to_string(this->interval) + " delta : " + to_string(delta) << std::endl;
-        // for (int i = this->interval; i < this->interval + delta; i++)
-        // {
-        //     saveStr ss = this->strArr.getItem(i);
-        //     ctx.DrawText(x + 5, y + iter * 15, 15, to_string(ss.index) + ": " + ss.str, A);
-        //     iter++;
-        // }
-        // this->scrollBar = {this->x + 470, this->y + 15, 30, 165};
-        // ctx.FillRect(this->scrollBar.x,
-        //              this->y,
-        //              this->scrollBar.w,
-        //              this->height,
-        //              "white",
-        //              A);
-        // ctx.FillRect(this->clearButton.x,
-        //              this->clearButton.y,
-        //              this->clearButton.w,
-        //              this->clearButton.h,
-        //              "violet",
-        //              A2);
-        // ctx.DrawText(this->clearButton.x, this->clearButton.y + 3, 8, "clear", A);
-        // if (this->clearButtonHover)
-        // {
-        //     ctx.StrokeRect(this->clearButton.x,
-        //                    this->clearButton.y,
-        //                    this->clearButton.w,
-        //                    this->clearButton.h,
-        //                    "red");
-        // }
-        // if (this->strArr.length >= 12)
-        // {
-        //     this->drawSB(A);
-        // }
-        // else
-        // {
-        //     this->scrollBar = {this->x + 470, this->y + 15, 30, 165};
-        //     ctx.FillRect(this->scrollBar.x,
-        //                  this->scrollBar.y,
-        //                  this->scrollBar.w,
-        //                  this->scrollBar.h,
-        //                  "black",
-        //                  30);
-        // }
+        
+        for (int i = this->interval; i < this->interval + delta; i++)
+        {
+            saveStr ss = this->strArr.getItem(i);
+            ctx.DrawText(x + 5, y + iter * 15, 15, to_string(ss.index) + ": " + ss.str, A);
+            iter++;
+        }
+        this->scrollBar = {this->x + 470, this->y + 15, 30, 165};
+        ctx.FillRect(this->scrollBar.x,
+                     this->y,
+                     this->scrollBar.w,
+                     this->height,
+                     "white",
+                     A);
+        ctx.FillRect(this->clearButton.x,
+                     this->clearButton.y,
+                     this->clearButton.w,
+                     this->clearButton.h,
+                     "violet",
+                     A2);
+        ctx.DrawText(this->clearButton.x, this->clearButton.y + 3, 8, "clear", A);
+        if (this->clearButtonHover)
+        {
+            ctx.StrokeRect(this->clearButton.x,
+                           this->clearButton.y,
+                           this->clearButton.w,
+                           this->clearButton.h,
+                           "red");
+        }
+        if (this->strArr.length >= 12)
+        {
+            this->drawSB(A);
+        }
+        else
+        {
+            this->scrollBar = {this->x + 470, this->y + 15, 30, 165};
+            ctx.FillRect(this->scrollBar.x,
+                         this->scrollBar.y,
+                         this->scrollBar.w,
+                         this->scrollBar.h,
+                         "black",
+                         30);
+        }
     }
 }
 

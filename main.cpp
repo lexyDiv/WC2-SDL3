@@ -28,11 +28,12 @@ int main()
 //   std::string str = std::to_string(id);
 
 Image *testImage = new Image("sample.png");
+ctx.font2 = new Image("./src/literas_1.png");
+
+console.log("papa loh !");
 
     while (!quit)
     {
-
-console.log("papa loh !");
         ///////////////// => FPS
         Uint64 currentTick = SDL_GetTicks();
         /////////////// <= FPS
@@ -69,15 +70,18 @@ console.log("papa loh !");
         // SDL_Log("x, y : %f, %f", x, y);
 
         /////////////// <= events
+        
        ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT); // vremenno !!!
-        ctx.ClearRect();
+       ctx.ClearRect();
        ctx.FillRect(100, 100, 200, 200, "red");
        ctx.StrokeRect(200, 200, 200, 200, "violet");
        SDL_FPoint p1 = {.x = 300, .y = 300};
        SDL_FPoint p2 = {.x = 500, .y = 500};
        ctx.DrawLine(p1, p2, 20, 200, 20, 255);
        ctx.DrawText(10, 10, 30, "Papa loh !");
-      // ctx.DrawImage(testImage, 0, 0, 512, 512, 10, 10, 512, 512); // ok !
+
+      // ctx.DrawImage(ctx.font, 0, 0, 20, 20, 10, 10, 50, 50);
+      // ctx.DrawImage(testImage, 0, 0, 676, 600, 10, 10, 512, 512); // ok !
       // ctx.DrawHendleFigure();
       
 
