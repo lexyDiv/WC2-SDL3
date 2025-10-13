@@ -1,6 +1,6 @@
-#include "in.h"
+#include "../gameField/GameField.h"
 
-// => Game.cpp
+// => classes out.h
 
 class Game : public ProtoGame {
 
