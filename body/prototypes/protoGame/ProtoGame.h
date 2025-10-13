@@ -3,6 +3,7 @@
 class ProtoGameField;
 class ProtoObjMenu;
 class ProtoFraction;
+class ButtonData;
 
 class ProtoGame
 {
