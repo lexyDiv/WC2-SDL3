@@ -1,4 +1,6 @@
-#include "getWellComeCells.cpp"
+#include "get2x2myCells.cpp"
+
+// => get4x4myCells.cpp
 
 void ProtoObj::get3x3myCells(ProtoObj *cell)
 {

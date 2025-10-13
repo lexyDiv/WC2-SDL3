@@ -1,4 +1,6 @@
-#include "get4x4myCells.cpp"
+#include "ProtoObj.cpp"
+
+// => get3x3myCells
 
 void ProtoObj::get2x2myCells(ProtoObj *cell) {
     cell->groundUnit = this;

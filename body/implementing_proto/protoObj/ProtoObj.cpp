@@ -1,8 +1,9 @@
-#include "get3x3myCells.cpp"
+#include "in.h"
 
-ProtoObj::ProtoObj()
-{
-}
+// => get2x2myCells
+
+
+ProtoObj::ProtoObj() {}
 
 ProtoObj::~ProtoObj()
 {

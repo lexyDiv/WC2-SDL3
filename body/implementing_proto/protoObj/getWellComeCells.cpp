@@ -1,4 +1,6 @@
-#include "get2x2myCells.cpp"
+#include "getContactAndExitCells.cpp"
+
+// => MenuText.cpp
 
 void ProtoObj::getWellComeCells()
 {
