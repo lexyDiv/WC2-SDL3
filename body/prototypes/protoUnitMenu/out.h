@@ -1,3 +1,3 @@
 #include "ProtoUnitMenu.h"
 
-// => prototypes out
+// => protoObjMenu

@@ -1,4 +1,8 @@
-#include "buttonsBar/ButtonsBar.cpp"
+#include "in.h"
+
+// => protoObjMenu out
+
+
 
 struct Zone
 {
@@ -40,7 +44,7 @@ public:
     bool isWarriors = false;
 
     TitleUnit titleUnit;
-    ButtonsBar buttonsBar;
+    //ButtonsBar buttonsBar;
     Zone zone;
     Array<ProtoObj *> units;
     Array<ProtoObj *> potencialUnits;
