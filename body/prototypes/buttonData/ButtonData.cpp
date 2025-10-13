@@ -1,6 +1,6 @@
 #include "createVoid.cpp"
 
-// => buttonData out
+// => createOut.cpp
 
 ButtonData::ButtonData()
 {
