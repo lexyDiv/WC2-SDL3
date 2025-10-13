@@ -1,4 +1,6 @@
-#include "../protoObj/getContactAndExitCells.cpp"
+#include "in.h"
+
+// => protoPlane out
 
 ProtoPlane::ProtoPlane()
 {
