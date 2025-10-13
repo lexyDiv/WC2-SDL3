@@ -1,4 +1,6 @@
-#include "../../protoObj/ProtoObj.cpp"
+#include "in.h"
+
+// => createVoid
 
 class ButtonData
 {

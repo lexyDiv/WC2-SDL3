@@ -1,3 +1,3 @@
-#include "../protoObj/out.h"
+#include "../buttonData/out.h"
 
 // => ProtoGame.h

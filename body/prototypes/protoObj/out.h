@@ -1,3 +1,3 @@
 #include "ProtoObj.h"
 
-// =>protoGame in
+// => buttonData in.h
