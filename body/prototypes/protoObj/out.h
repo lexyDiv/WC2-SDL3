@@ -1,3 +1,3 @@
 #include "ProtoObj.h"
 
-// => prototypes out
+// =>protoGame in
