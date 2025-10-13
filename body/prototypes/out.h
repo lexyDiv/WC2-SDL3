@@ -1,3 +1,3 @@
-#include "protoObjMenu/ProtoObjMenu.h"
+#include "protoObjMenu/out.h"
 
 // => implementing_proto in

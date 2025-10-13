@@ -1,4 +1,4 @@
-#include "in.h"
+#include "buttonsBar/out.h"
 
 // => protoObjMenu out
 
@@ -44,7 +44,7 @@ public:
     bool isWarriors = false;
 
     TitleUnit titleUnit;
-    //ButtonsBar buttonsBar;
+    ButtonsBar buttonsBar;
     Zone zone;
     Array<ProtoObj *> units;
     Array<ProtoObj *> potencialUnits;

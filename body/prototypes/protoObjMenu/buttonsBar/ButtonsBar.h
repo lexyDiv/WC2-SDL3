@@ -1,4 +1,6 @@
-#include "button/Button.cpp"
+#include "button/out.h"
+
+// => ButtonsBar.cpp
 
 class ProtoObjMenu;
 

@@ -1,5 +1,7 @@
 #include "ButtonsBar.h"
 
+// => buttonsBar out.h
+
 ButtonsBar::ButtonsBar()
 {
 }
