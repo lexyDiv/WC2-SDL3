@@ -1,3 +1,3 @@
-#include "game/Game.h"
+#include "Game.h"
 
 // => implementing_classes in

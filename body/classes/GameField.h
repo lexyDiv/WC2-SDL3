@@ -1,6 +1,6 @@
-#include "../in.h"
+#include "in.h"
 
-// => game Game.h
+// => Game.h
 
 vector<string> testMap = {
 

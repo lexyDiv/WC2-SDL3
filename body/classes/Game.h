@@ -1,4 +1,4 @@
-#include "../gameField/GameField.h"
+#include "GameField.h"
 
 // => classes out.h
 
