@@ -1,3 +1,3 @@
-#include "../cell/out.h"
+#include "../protoCell/out.h"
 
 // => ProtoObj.h

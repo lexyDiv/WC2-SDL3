@@ -1,3 +1,3 @@
 #include "protoObj/out.h"
 
-// => classes in
+// => implementing_proto in
