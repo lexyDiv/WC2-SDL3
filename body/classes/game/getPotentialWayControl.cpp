@@ -1,5 +1,7 @@
 #include "fractionsControl.cpp"
 
+// => draw
+
 void Game::getPotentialWayControl()
 {
 

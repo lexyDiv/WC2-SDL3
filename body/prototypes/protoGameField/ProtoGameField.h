@@ -68,23 +68,23 @@ public:
     string path;
     int type;
     int miniMapUpdateVer = 0;
-    int gabarit = 0;
-    int screenWidth = 720;
-    int screenHeight = 720;
-    int cellSize = this->screenHeight / 15;
-    int x = 0;
-    int y = 48;
-    int centerX = this->screenWidth / 2;  //+ this->x;
-    int centerY = this->screenHeight / 2; //+ this->y;
+    float gabarit = 0;
+    float screenWidth = 720;
+    float screenHeight = 720;
+    float cellSize = this->screenHeight / 15;
+    float x = 0;
+    float y = 48;
+    float centerX = this->screenWidth / 2;  //+ this->x;
+    float centerY = this->screenHeight / 2; //+ this->y;
     float offsetX = 0;
     float offsetY = 0;
     float drawDeltaX = 0;
     float drawDeltaY = 0;
-    int drawOffsetX = 0;
-    int drawOffsetY = 0;
-    int width = 0;
-    int height = 0;
-    int offsetStep = 10;
+    float drawOffsetX = 0;
+    float drawOffsetY = 0;
+    float width = 0;
+    float height = 0;
+    float offsetStep = 10;
     bool init = false;
     double createCount = 0.0;
     double createCount2 = 0.0;
@@ -101,8 +101,8 @@ public:
     bool miniMapClick = false;
     float miniMapWinGab = 0;
     float mcs = 0.0f;
-    int dx = 0;
-    int dy = 0;
+    float dx = 0;
+    float dy = 0;
     //////////////////////////// <= miniMap
 
     ///////////////// => fieldClick
@@ -142,12 +142,12 @@ struct FieldClick
     Point clickPoint;
     int time = 10;
     bool up = false;
-    int firstX, firstY, secX, secY, gabX, gabY;
-    void moveControl(int cursorX, int cursorY)
+    float firstX, firstY, secX, secY, gabX, gabY;
+    void moveControl(float cursorX, float cursorY)
     {
 
-        int X = this->clickPoint.x;
-        int Y = this->clickPoint.y;
+        float X = this->clickPoint.x;
+        float Y = this->clickPoint.y;
         if (X <= cursorX)
         {
             this->firstX = X;

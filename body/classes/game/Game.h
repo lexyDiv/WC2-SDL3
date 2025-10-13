@@ -1,4 +1,6 @@
-#include "images.cpp"
+#include "in.h"
+
+// => Game.cpp
 
 class Game : public ProtoGame {
 

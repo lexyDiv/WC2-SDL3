@@ -1,5 +1,7 @@
 #include "getPotentialWayControl.cpp"
 
+// => preDraw
+
 void Game::draw()
 {
 
