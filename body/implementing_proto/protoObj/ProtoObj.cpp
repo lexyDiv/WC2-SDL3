@@ -85,3 +85,8 @@ void ProtoObj::getContactCells()
 void ProtoObj::stendOnCell() {};
 void ProtoObj::stendOnCellWait() {};
 
+struct CellDis
+{
+    ProtoObj *cell = nullptr;
+    double dis = 0.0;
+};

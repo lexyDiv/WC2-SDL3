@@ -4,7 +4,6 @@ bool quit = false;
 
 int main()
 {
-
     //////////////// => envent
 
     // int w, h;

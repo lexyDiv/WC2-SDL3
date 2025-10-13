@@ -118,8 +118,4 @@ struct Water
     };
 };
 
-struct CellDis
-{
-    ProtoObj *cell = nullptr;
-    double dis = 0.0;
-};
+
