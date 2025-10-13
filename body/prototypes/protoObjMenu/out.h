@@ -1,3 +1,3 @@
 #include "ProtoObjMenu.h"
 
-// => protoObjMenu out.h
+// => protoFraction in

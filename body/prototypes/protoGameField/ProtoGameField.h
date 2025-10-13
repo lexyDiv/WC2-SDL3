@@ -12,32 +12,41 @@ struct FieldClick;
 class ProtoGameField
 {
 public:
-    ProtoGameField(string *path, int type);
-    virtual ~ProtoGameField();
-    virtual void create();
-    virtual void mapInit(Array<string> array);
-    virtual void getFieldImage();
-    virtual void miniMapUpdate();
-    virtual void miniMapDraw();
-    virtual void cellsIteration(function<void(ProtoObj *cell)> fn);
-    virtual void getAroundCells(int wing, bool selfCell, function<void(ProtoObj *focusCell, ProtoObj *cellToPush)> fn);
-    virtual void offsetControl();
-    virtual void miniMapMouseControl();
-    virtual void miniMapHoldLeftMouseKey();
-    virtual void getContinents();
-    virtual void getMaxAroundCellsDis();
-    virtual void getToOtherPlaneCellsNumber();
-    virtual void getToTreeCellLineNumber();
-    virtual void getCellImageCellDrawIndexCellUnitInit();
-    virtual void getVectorCells(ProtoObj *cell);
-    virtual void fieldClick();
-    virtual void fieldClickRight();
-    virtual void getPotentialWay(ProtoObj *unit);
-    virtual void getPotentialWay2(ProtoObj *unit){};
+    ProtoGameField(string *path, int type)
+    {
+        this->path = *path;
+        this->type = type;
+    };
+    virtual ~ProtoGameField() {};
+    virtual void create() {};
+    virtual void mapInit(Array<string> array) {};
+    virtual void getFieldImage() {};
+    virtual void miniMapUpdate() {};
+    virtual void miniMapDraw() {};
+    virtual void cellsIteration(function<void(ProtoObj *cell)> fn) {};
+    virtual void getAroundCells(int wing, bool selfCell, function<void(ProtoObj *focusCell, ProtoObj *cellToPush)> fn) {};
+    virtual void offsetControl() {};
+    virtual void miniMapMouseControl() {};
+    virtual void miniMapHoldLeftMouseKey() {};
+    virtual void getContinents() {};
+    virtual void getMaxAroundCellsDis() {};
+    virtual void getToOtherPlaneCellsNumber() {};
+    virtual void getToTreeCellLineNumber() {};
+    virtual void getCellImageCellDrawIndexCellUnitInit() {};
+    virtual void getVectorCells(ProtoObj *cell) {};
+    virtual void fieldClick() {};
+    virtual void fieldClickRight() {};
+    virtual void getPotentialWay(ProtoObj *unit) {};
+    virtual void getPotentialWay2(ProtoObj *unit) {};
 
-    double getMinCellsDis(ProtoObj *cell, ProtoObj *cell2);
+    double getMinCellsDis(ProtoObj *cell, ProtoObj *cell2)
+    {
+        return 0.0;
+    };
 
-    virtual Color getDefaultColor(char lit);
+    virtual Color getDefaultColor(char lit) {
+        return Color();
+    };
 
     // ProtoObjMenu* objMenu = nullptr;
     ProtoGame *game = nullptr;
@@ -82,8 +91,6 @@ public:
     double procCurr = 0.0;
     double procCurr2 = 0.0;
 
-      
-
     // this->miniMap, 0, 0, this->gabarit, this->gabarit, 732, 100, 285, 285
     ////////////////////////////// => miniMap
     float miniMapX = 732;
@@ -116,7 +123,7 @@ public:
     ProtoObj *globalMin_H_cell = nullptr;
     // bool isQuick = false;
     virtual void potentialWayCreate(ProtoObj *unit, ProtoObj *finalCell) {};
-        virtual void potentialWayCreate2(ProtoObj *unit, ProtoObj *finalCell) {};
+    virtual void potentialWayCreate2(ProtoObj *unit, ProtoObj *finalCell) {};
 
     virtual void exploreNewCellAndAddToOpenArr2(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell) {};
     virtual int get_G2(ProtoObj *cell, ProtoObj *potentialCell) { return 0; };
@@ -125,7 +132,7 @@ public:
     ProtoObj *min_F_cell2 = nullptr;
     ProtoObj *globalMin_H_cell2 = nullptr;
     // bool isQuick = false;
-  //  virtual void potentialWayCreate2(ProtoObj *unit, ProtoObj *finalCell) {};
+    //  virtual void potentialWayCreate2(ProtoObj *unit, ProtoObj *finalCell) {};
 
 private:
 };
