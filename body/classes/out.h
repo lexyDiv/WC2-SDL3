@@ -1,3 +1,3 @@
-#include "Game.h"
+#include "Fraction.h"
 
 // => implementing_classes in

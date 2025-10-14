@@ -1,6 +1,6 @@
 #include "GameField.h"
 
-// => classes out.h
+// => Cell.h
 
 class Game : public ProtoGame {
 
