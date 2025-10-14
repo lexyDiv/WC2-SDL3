@@ -1,153 +1,214 @@
-#include <SDL3/SDL.h>
-#include <SDL3/SDL_main.h>
-#include <SDL3/SDL_surface.h>
-#include <SDL3/SDL_render.h>
-#include <SDL3_image/SDL_image.h>
-#include <iostream>
-#include <string>
-#include <vector>
+#include "methods/deleter/process.cpp"
+
+
+// bool quit = false;
+
+// int main()
+// {
+
+//     //////////////// => envent
+
+//     // int w, h;
+//     // SDL_GetWindowSize(window, &w, &h);
+//     // SDL_WarpMouseInWindow(window, w /2, h/2);
+
+//     Uint64 fps = 0;
+//     Uint64 lastTime = 0;
+
+//     //   SDL_Texture *texture = SDL_CreateTexture(rer, SDL_PIXELFORMAT_RGB24, SDL_TEXTUREACCESS_STATIC, 300, 300 );
+//     //   SDL_PropertiesID id = SDL_GetTextureColorModFloat;
+//     //   std::string str = std::to_string(id);
+
+//     while (!quit)
+//     {
+
+//         ///////////////// => FPS
+//         Uint64 currentTick = SDL_GetTicks();
+
+//         ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT); // vremenno !!!
+//         ctx.ClearRect();
+//         ctx.FillRect(100, 100, 200, 200, "red");
+//         ctx.StrokeRect(200, 200, 200, 200, "violet");
+//         SDL_FPoint p1 = {.x = 300, .y = 300};
+//         SDL_FPoint p2 = {.x = 500, .y = 500};
+//         ctx.DrawLine(p1, p2, 20, 200, 20, 255);
+//         ctx.DrawText(10, 10, 60, "Papa loh !");
+
+//         listenner(quit);
+//         console.proc(mouse.x, mouse.y, mouse.leftKey);
+
+//         console.draw();
+//         ctx.End();
+
+//         ///////////////// => FPS
+
+//         fps++;
+//         if (currentTick > lastTime + 1000)
+//         {
+//             lastTime = currentTick;
+//             std::string strOut = "fps : " + std::to_string(fps);
+//             SDL_SetWindowTitle(ctx.gWindow, strOut.c_str());
+//             fps = 0;
+//         }
+//         Uint64 deltaTime = SDL_GetTicks() - currentTick;
+//         int dalay = 32 - deltaTime;
+//         if (dalay > 0)
+//         {
+//             SDL_Delay(dalay);
+//         }
+//         /////////////// <= FPS
+//     }
+
+//     return 0;
+// };
 
 
 
-bool run = true;
-SDL_Window *window;
-SDL_Renderer *rer = nullptr;
-int width = 1024;
-int height = 768;
 
-SDL_Surface *surface;
+bool quit = false;
+int tik = 0;
 
-SDL_Texture *huy = nullptr;
+ProtoGame *game = new Game();
 
-    SDL_FRect rect {
-        .x = 10,
-        .y = 10,
-        .w = 512,
-        .h = 512
-    };
+// string path = "levels/test_1.txt";
+// string path2 = "levels/testBig_1.txt";
+// string path3 = "levels/testBig_500.txt";
 
-void drawGlobal(SDL_Texture *t)
+// // mapWrite(&path, testMap);
+// ProtoGameField *gameField = new GameField(&path, 1);
+
+// vector<ProtoObj *> *vec = new vector<ProtoObj *>;
+
+bool hardReady = true;
+  // int hold2 = 0;
+void hard()
 {
-    SDL_SetRenderDrawColor(rer, 30, 40, 50, 255);
-    SDL_RenderClear(rer);
-    ///////////////
-    
 
-    SDL_RenderTexture(rer, t, nullptr, &rect);
-    rect.x += 0.1f;
-    ////////////////////
-    SDL_RenderPresent(rer);
+
+
+  while (!quit)
+  {
+    hardReady = false;
+
+    if (game->isGFComplite &&
+        !needReturn)
+    {
+   game->getPotentialWayControl2();
+    }
+
+    hardReady = true;
+
+    this_thread::sleep_for(chrono::nanoseconds(1));
+  }
 }
 
-void update()
+bool goWorkReady = true;
+
+void goWork()
 {
-}
+  game->create();
+  SDL_Event e;
+  while (!quit)
+  {
+
+    if (!needReturn)
+    {
+   
+      goWorkReady = false;
+
+      game->getPotentialWayControl();
+ 
+      goWorkReady = true;
+   
+    }
+
+
+    this_thread::sleep_for(chrono::nanoseconds(1)); // 15
+  }
+};
+
+
+
 
 int main()
 {
 
-    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
-    {
-        SDL_Log("not init !");
-        return -1;
-    }
 
-    window = SDL_CreateWindow("papa loh", width, height,
-                              SDL_WINDOW_RESIZABLE | SDL_WINDOW_FULLSCREEN);
-
-    rer = SDL_CreateRenderer(window, nullptr);
-     SDL_SetRenderLogicalPresentation(rer, width, height, SDL_LOGICAL_PRESENTATION_STRETCH); // strech
-   // SDL_SetRenderLogicalPresentation(rer, width, height, SDL_LOGICAL_PRESENTATION_LETTERBOX); // proportional strech
+  srand(time(0));
 
 
-   huy = IMG_LoadTexture(rer, "sample.png");
+  ctx.getFont();
 
-    //////////////// => envent
-    SDL_Event e;
-    const bool *keys = SDL_GetKeyboardState(nullptr);
+  SDL_Event e;
 
-    // int w, h;
-    // SDL_GetWindowSize(window, &w, &h);
-    // SDL_WarpMouseInWindow(window, w /2, h/2);
-
-    Uint64 fps = 0;
-    Uint64 lastTime = 0;
-
-   surface = SDL_LoadBMP("./test.bmp");
-   SDL_Texture *texture = SDL_CreateTextureFromSurface(rer, surface);
-   SDL_DestroySurface(surface);
-
-//   SDL_Texture *texture = SDL_CreateTexture(rer, SDL_PIXELFORMAT_RGB24, SDL_TEXTUREACCESS_STATIC, 300, 300 );
-//   SDL_PropertiesID id = SDL_GetTextureColorModFloat;
-//   std::string str = std::to_string(id);
+  int stop = 0;
 
 
+  thread th(goWork); // ok
+  thread th_h(hard);
+ 
 
-    while (run)
+  while (true)
+  {
+    if (!quit)
     {
 
-        ///////////////// => FPS
-        Uint64 currentTick = SDL_GetTicks();
-        /////////////// <= FPS
+      needReturn = true;
 
-        while (SDL_PollEvent(&e))
+      this_thread::sleep_for(chrono::nanoseconds(1));
+ 
+
+      if (goWorkReady && hardReady)
+      {
+        ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT);
+        ctx.FillRect(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT, "white");
+
+        if (game->isGFComplite)
         {
-            if (e.type == SDL_EVENT_QUIT)
-            {
-                run = false;
-            }
-            else if (e.type == SDL_EVENT_KEY_DOWN)
-            {
-                // SDL_Log("pressing! %d", e.key.key);
-            }
-            else if (e.type == SDL_EVENT_MOUSE_MOTION)
-            {
-                // SDL_Log("x, y: %f, %f", e.motion.x, e.motion.y);
-                //  SDL_Log("x, y: %f, %f", e.motion.xrel, e.motion.yrel);
-            }
-            else if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
-            {
-                // SDL_Log("%d",e.button.clicks);
-                // SDL_Log("mouse key: %d", e.button.button);
-            }
+
+          game->objMenu->getCandidateCells();
+          game->fractionsControl();
+          game->gf->trupsControl();
+          game->gf->activeShahtsControl();
+
+          deleter.process();
+
+          game->preDraw();
+          game->draw();
         }
 
-        if (keys[SDL_SCANCODE_1] == true)
-        {
-            //  SDL_Log("1 pressed");
-        }
+        listenner(quit);
+        console.proc(mouse.x, mouse.y, mouse.leftKey);
 
-        float x, y;
-        SDL_MouseButtonFlags mouse = SDL_GetGlobalMouseState(&x, &y);
-        // SDL_Log("x, y : %f, %f", x, y);
+        console.draw();
+        ctx.End();
+      }
 
-        /////////////// <= events
-        update();
-        drawGlobal(huy);
 
-        ///////////////// => FPS
+      needReturn = false;
 
-        fps++;
-        if (currentTick > lastTime + 1000)
-        {
-            lastTime = currentTick;
-            std::string strOut = "fps : " + std::to_string(fps);
-            SDL_SetWindowTitle(window, strOut.c_str());
-            fps = 0;
-        }
-        Uint64 deltaTime = SDL_GetTicks() - currentTick;
-        int dalay = 32 - deltaTime;
-        if (dalay > 0)
-        {
-            SDL_Delay(dalay);
-        }
-        /////////////// <= FPS
+    }
+    else
+    {
+
+      needReturn = true;
+
+      th.join();
+      th_h.join();
+      this_thread::sleep_for(chrono::milliseconds(1));
+      if (goWorkReady)
+      {
+        delete game;
+        game = nullptr;
+
+        ctx.Close();
+        break;
+      }
     }
 
-    SDL_DestroySurface(surface);
+    this_thread::sleep_for(chrono::milliseconds(14)); // 15 ok
+  }
 
-    SDL_DestroyWindow(window);
-    SDL_DestroyRenderer(rer);
-    SDL_Quit();
-    return 0;
-};
+
+  return 0;
+}
