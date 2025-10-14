@@ -1,4 +1,5 @@
-#include "body/out.h"
+#include "methods/deleter/process.cpp"
+
 
 bool quit = false;
 
