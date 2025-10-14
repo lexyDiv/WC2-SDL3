@@ -25,7 +25,7 @@ Context::Context(float SCREEN_WIDTH, float SCREEN_HEIGHT)
 
         // Create window SDL_WINDOW_FULLSCREEN  SDL_WINDOW_OPENGL
         this->gWindow = SDL_CreateWindow("papa loh", this->SCREEN_WIDTH, this->SCREEN_HEIGHT,
-                                         SDL_WINDOW_RESIZABLE | SDL_WINDOW_FULLSCREEN);
+                                         SDL_WINDOW_RESIZABLE | SDL_WINDOW_FULLSCREEN | SDL_WINDOW_OPENGL);
 
         if (this->gWindow == NULL)
         {
@@ -37,6 +37,7 @@ Context::Context(float SCREEN_WIDTH, float SCREEN_HEIGHT)
             // Create vsynced renderer for window
             renderer = SDL_CreateRenderer(this->gWindow, nullptr);
             this->gRenderer = renderer;
+            SDL_SetRenderVSync(this->gRenderer, 1);
 
             if (this->gRenderer == NULL)
             {

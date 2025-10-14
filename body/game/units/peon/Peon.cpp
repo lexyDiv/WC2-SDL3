@@ -10,5 +10,5 @@ Peon::~Peon()
         delete this->orderOnWay;
         this->orderOnWay = nullptr;
     }
-    std::cout<<"PEON DELETED !!!"<<std::endl;
+  //  std::cout<<"PEON DELETED !!!"<<std::endl;
 }
