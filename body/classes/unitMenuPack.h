@@ -1,6 +1,6 @@
 #include "UnitMenu.h"
 
-// => classes out
+// => neitralObjs in
 
 struct UnitMenuPack {
     UnitMenuPack(){

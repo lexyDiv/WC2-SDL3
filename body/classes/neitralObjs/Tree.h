@@ -1,4 +1,5 @@
-#include "../oil/draw.cpp"
+#include "Shaht.h"
+// => neitralObjs out.h
 
 class Tree : public ProtoObj {
      public:

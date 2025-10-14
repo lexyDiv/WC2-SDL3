@@ -3,7 +3,7 @@
 // => getPotentialWayControl
 
 void Game::fractionsControl() {
-    this->fractions.forEach([](ProtoFraction* fr){
-         fr->controller();
-    });
+    // this->fractions.forEach([](ProtoFraction* fr){
+    //      fr->controller();
+    // });
 };

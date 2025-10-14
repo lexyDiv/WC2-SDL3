@@ -16,3 +16,4 @@ class Game : public ProtoGame {
     void getPotentialWayControl() override;
     void getPotentialWayControl2() override;
 };
+

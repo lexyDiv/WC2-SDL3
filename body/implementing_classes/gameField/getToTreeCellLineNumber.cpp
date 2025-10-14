@@ -111,17 +111,8 @@ void GameField::getToTreeCellLineNumber()
                 ProtoObj *oil = new Oil;
                 oil->create(cell);
                 oil->oil = stoi(this->oilData.getItem(i));
-               //
-               // console.log(to_string(oil->oil));
+
         });
                              }
                               });
-
-    //                              this->field.forEach([this](Array<ProtoObj *> line){
-    //     line.forEach([this](ProtoObj* cell){
-    //            if (cell->plane) {
-    //             console.log("here");
-    //            }
-    //     });
-    // });
 };

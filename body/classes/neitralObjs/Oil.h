@@ -1,4 +1,5 @@
-#include "../shaht/draw.cpp"
+#include "Mount.h"
+// => Shaht.h
 
 class Oil : public ProtoObj {
      public:
