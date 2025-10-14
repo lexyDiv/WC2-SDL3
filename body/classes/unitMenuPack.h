@@ -1,6 +1,6 @@
 #include "UnitMenu.h"
 
-// => neitralObjs in
+// => GameField.h
 
 struct UnitMenuPack {
     UnitMenuPack(){

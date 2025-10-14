@@ -7,7 +7,7 @@
 class ObjMenu : public ProtoObjMenu {
     public:
     ObjMenu() : ProtoObjMenu() {};
-    ~ObjMenu();
+    ~ObjMenu(){};
 
     void create(ProtoGameField* gf) override;
     void getCandidateCells() override;
