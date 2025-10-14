@@ -25,7 +25,8 @@ Context::Context(float SCREEN_WIDTH, float SCREEN_HEIGHT)
 
         // Create window SDL_WINDOW_FULLSCREEN  SDL_WINDOW_OPENGL
         this->gWindow = SDL_CreateWindow("papa loh", this->SCREEN_WIDTH, this->SCREEN_HEIGHT,
-                                         SDL_WINDOW_RESIZABLE | SDL_WINDOW_FULLSCREEN | SDL_WINDOW_OPENGL);
+                                         SDL_WINDOW_RESIZABLE | SDL_WINDOW_FULLSCREEN 
+                                         | SDL_WINDOW_OPENGL);
 
         if (this->gWindow == NULL)
         {
