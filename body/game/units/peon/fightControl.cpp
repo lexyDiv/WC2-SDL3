@@ -6,7 +6,7 @@ void Peon::fightControl()
     if (gu &&
         gu->name == "tree")
     {
-        this->inFightTimer++;
+        this->inFightTimer += 2;
         if (this->inFightTimer == 50)
         {
             gu->stress = 6;

@@ -68,7 +68,7 @@ int main()
     ///////////////////////////////////  fps
     Uint64 saveTime = SDL_GetTicks();
     int iterationsPerSecond = 0;
-    int optimalDeltaTime = 1000 / 30;
+    int optimalDeltaTime = 1000 / 40;
 
     while (true)
     {
@@ -146,7 +146,7 @@ int main()
 
         if (finishTick - saveTime >= 1000)
         {
-            console.log("iterations : " + to_string(iterationsPerSecond));
+            //console.log("iterations : " + to_string(iterationsPerSecond));
             iterationsPerSecond = 0;
             saveTime = finishTick;
         }

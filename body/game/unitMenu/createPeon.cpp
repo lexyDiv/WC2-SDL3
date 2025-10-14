@@ -3,7 +3,7 @@
 void UnitMenu::createPeon()
 {
 
-    this->speed = 1;
+    this->speed = 1.5;
 
     this->getTitleName = [](ProtoObj *unit)
     {

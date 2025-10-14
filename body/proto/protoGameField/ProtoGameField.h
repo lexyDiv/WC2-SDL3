@@ -73,7 +73,7 @@ public:
     float drawOffsetY = 0;
     float width = 0;
     float height = 0;
-    float offsetStep = 10;
+    float offsetStep = 12;
     bool init = false;
     double createCount = 0.0;
     double createCount2 = 0.0;
