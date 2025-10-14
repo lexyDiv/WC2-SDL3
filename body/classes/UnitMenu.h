@@ -1,4 +1,6 @@
-#include "../fraction/create.cpp"
+#include "ObjMenu.h"
+
+// => unitMenuPack.h
 
 
 class UnitMenu : public ProtoUnitMenu {

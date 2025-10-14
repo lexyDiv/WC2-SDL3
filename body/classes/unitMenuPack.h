@@ -1,4 +1,6 @@
-#include "UnitMenu.cpp"
+#include "UnitMenu.h"
+
+// => classes out
 
 struct UnitMenuPack {
     UnitMenuPack(){
@@ -23,4 +25,4 @@ struct UnitMenuPack {
 };
 
 
-UnitMenuPack unitMenuPack;
+//UnitMenuPack unitMenuPack;
