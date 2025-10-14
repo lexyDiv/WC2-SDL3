@@ -81,10 +81,10 @@ int main()
 
             needReturn = true;
 
-            //this_thread::sleep_for(chrono::nanoseconds(1));
-
-            if (goWorkReady && hardReady)
-            {
+            //this_thread::sleep_for(chrono::nanoseconds(3));
+                while (!goWorkReady || !hardReady) {}
+           // if (goWorkReady && hardReady)
+           // {
                 ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT);
                 ctx.FillRect(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT, "white");
 
@@ -108,7 +108,7 @@ int main()
 
                 console.draw();
                 ctx.End();
-            }
+        //    }
 
             needReturn = false;
             // this_thread::sleep_for(chrono::milliseconds(140));

@@ -5,7 +5,12 @@ void Peon::selectAnAction()
     ProtoObj *gu = this->targetObj.unit;
     if (gu)
     {
-        if (gu->name == "tree")
+
+        if (gu->name == "tree" && this->wood)
+        {
+            return;
+        }
+        else if (gu->name == "tree" && !this->wood)
         {
             this->gold = 0;
             this->inFight = true;
@@ -16,7 +21,7 @@ void Peon::selectAnAction()
                  gu->type != "life")
         {
             if (
-                !(gu->isComplite || gu->hp < gu->hpMax))
+                (!gu->isComplite || gu->hp < gu->hpMax))
             {
                 this->inFight = true;
             }

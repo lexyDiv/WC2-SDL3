@@ -2,6 +2,9 @@
 
 void Peon::activeProg()
 {
+  // if (this->focus) {
+  //   console.log(to_string(this->wood));
+  // }
   if (this->isPotentialWayComplite &&
       this->pw.length)
   {
