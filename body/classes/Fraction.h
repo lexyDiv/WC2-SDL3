@@ -1,6 +1,6 @@
 #include "Cell.h"
 
-// => classes out.h
+// => ObjMenu.h
 
 class Fraction : public ProtoFraction {
     public:
