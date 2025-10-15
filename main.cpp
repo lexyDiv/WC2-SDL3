@@ -7,14 +7,12 @@ bool goWorkReady = true;
 
 ProtoGame *game = new Game();
 
-
-
-
 void hard()
 {
 
     while (!quit)
     {
+        // Uint64 startTick = SDL_GetTicks();
         hardReady = false;
 
         if (game->isGFComplite &&
@@ -25,10 +23,12 @@ void hard()
 
         hardReady = true;
 
+        //  Uint64 finishTick = SDL_GetTicks();
+        //     console.log("delta : " + to_string(finishTick - startTick));
+
         this_thread::sleep_for(chrono::nanoseconds(1));
     }
 }
-
 
 void goWork()
 {
@@ -36,18 +36,21 @@ void goWork()
 
     while (!quit)
     {
+        goWorkReady = false;
 
         if (!needReturn)
         {
-
-            goWorkReady = false;
-
+            Uint64 startTick = SDL_GetTicks();
             game->getPotentialWayControl();
-
-            goWorkReady = true;
+            Uint64 finishTick = SDL_GetTicks();
+            if (finishTick - startTick)
+            {
+                console.log("delta HARD : " + to_string(finishTick - startTick));
+            }
         }
 
-        this_thread::sleep_for(chrono::nanoseconds(1)); // 15
+        goWorkReady = true;
+        this_thread::sleep_for(chrono::nanoseconds(1));
     }
 };
 
@@ -69,48 +72,55 @@ int main()
     Uint64 saveTime = SDL_GetTicks();
     int iterationsPerSecond = 0;
     int optimalDeltaTime = 1000 / 40;
+    Uint64 startTick = SDL_GetTicks();
 
     while (true)
     {
 
         //         ///////////////// => FPS
-        Uint64 startTick = SDL_GetTicks();
+        startTick = SDL_GetTicks();
 
         if (!quit)
         {
 
             needReturn = true;
 
-            //this_thread::sleep_for(chrono::nanoseconds(3));
-                while (!goWorkReady || !hardReady) {}
-           // if (goWorkReady && hardReady)
-           // {
-                ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT);
-                ctx.FillRect(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT, "white");
+            // this_thread::sleep_for(chrono::nanoseconds(3));
+            while (!goWorkReady || !hardReady)
+            {
+            }
+            // if (goWorkReady && hardReady)
+            // {
+            ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT);
+            ctx.FillRect(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT, "white");
 
-                if (game->isGFComplite)
-                {
+            if (game->isGFComplite)
+            {
 
-                    game->objMenu->getCandidateCells();
-                    game->fractionsControl();
-                    game->gf->trupsControl();
-                    game->gf->activeShahtsControl();
+                game->objMenu->getCandidateCells();
+                game->fractionsControl();
+                game->gf->trupsControl();
+                game->gf->activeShahtsControl();
 
-                  //  deleter.process();
+                //  deleter.process();
+                needReturn = false;
 
-                    game->preDraw();
-                    game->draw();
-                }
+                Uint64 finishTick1 = SDL_GetTicks();
+                Uint64 deltaTime1 = finishTick1 - startTick;
+                console.log("delta jobe : " + to_string(deltaTime1));
 
+                game->preDraw();
+                game->draw();
+            }
 
-                listenner(quit);
-                console.proc(mouse.x, mouse.y, mouse.leftKey);
+            listenner(quit);
+            console.proc(mouse.x, mouse.y, mouse.leftKey);
 
-                console.draw();
-                ctx.End();
-        //    }
+            console.draw();
+            ctx.End();
+            //    }
 
-            needReturn = false;
+            // needReturn = false;
             // this_thread::sleep_for(chrono::milliseconds(140));
         }
         else
@@ -132,28 +142,31 @@ int main()
         }
 
         /////    fps
-        iterationsPerSecond++;
+        // iterationsPerSecond++;
 
         Uint64 finishTick = SDL_GetTicks();
         Uint64 deltaTime = finishTick - startTick;
-        string rSt = "delta time : " + to_string(deltaTime);
-        if (deltaTime < optimalDeltaTime) {
-            SDL_Delay(optimalDeltaTime - deltaTime);
-        } else {
-           // console.log("no deley");
-        }
-        // console.log(rSt);
-
-        if (finishTick - saveTime >= 1000)
+        console.log("delta ALL : " + to_string(deltaTime));
+        if (deltaTime < optimalDeltaTime)
         {
-            //console.log("iterations : " + to_string(iterationsPerSecond));
-            iterationsPerSecond = 0;
-            saveTime = finishTick;
+            console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
+            SDL_Delay(optimalDeltaTime - deltaTime);
         }
+        console.log("--------------------------------------------------");
+        // if (deltaTime < optimalDeltaTime)
+        // {
+        //     SDL_Delay(optimalDeltaTime - deltaTime);
+        // }
+
+        // if (finishTick - saveTime >= 1000)
+        // {
+        //     // console.log("iterations : " + to_string(iterationsPerSecond));
+        //     iterationsPerSecond = 0;
+        //     saveTime = finishTick;
+        // }
 
         // this_thread::sleep_for(chrono::milliseconds(14)); // 15 ok
     }
 
     return 0;
 }
-
