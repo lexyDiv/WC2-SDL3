@@ -1,8 +1,8 @@
 #include "getTreeNear.cpp"
 
-void Peon::getHandTarget(ProtoObj *cell)
+void Peon::getHandTarget(ProtoObj *inCell)
 {
-    this->preTargetCell = cell;
+    this->preTargetCell = inCell;
     // this->profession = "";
     this->potentialWay.clear();
     this->wayIndex = 0;
@@ -12,11 +12,11 @@ void Peon::getHandTarget(ProtoObj *cell)
     this->targetObjControl = this->unitMenu->targetObjControl;
     this->targetObj.unit = nullptr;
 
-    if (cell->groundUnit)
+    if (inCell->groundUnit)
     {
 
-        this->targetObj.unit = cell->groundUnit;
-        this->targetObj.bornCount = cell->groundUnit->bornCount;
+        this->targetObj.unit = inCell->groundUnit;
+        this->targetObj.bornCount = inCell->groundUnit->bornCount;
 
         if (this->fraction->control == "human" &&
         &this->fraction->nation == &targetObj.unit->fraction->nation)
@@ -27,7 +27,7 @@ void Peon::getHandTarget(ProtoObj *cell)
 
         // this->handTargetTimer = this->handTargetMaxTime;
 
-        if (cell->groundUnit->name == "tree")
+        if (inCell->groundUnit->name == "tree")
         {
             this->profession = "w";
             if (this->wood)
@@ -93,6 +93,7 @@ void Peon::getHandTarget(ProtoObj *cell)
         }
         else
         {
+            
             if (cell->groundUnit->name == "shaht")
             {
                 this->profession = "g";

@@ -2,6 +2,10 @@
 
 bool isBlocked(ProtoObj *cell, ProtoObj *unit)
 {
+        if (!unit->cell) {
+        console.log("no cell - 3");
+        return false;
+    }
     for (int i = 0; i < cell->aroundCells.length; i++)
     {
         ProtoObj *ac = cell->aroundCells.getItem(i);
@@ -22,7 +26,18 @@ void Peon::getCurrentTargetCell()
     Array<ProtoObj *> freeCells;
 
     this->preTargetCell->procCurr = this->gf->procCurr;
-    ProtoObj *gu = this->preTargetCell->groundUnit;
+    ProtoObj *gu = this->preTargetCell ? this->preTargetCell->groundUnit : nullptr;
+
+    if (!this->cell) {
+        console.log("no cell - 1");
+        return;
+    }
+
+        if (!this->preTargetCell) {
+        console.log("no cell - 2");
+        return;
+    }
+
     if (!gu)
     {
         acs.push(this->preTargetCell);
@@ -55,6 +70,10 @@ void Peon::getCurrentTargetCell()
             }
             else
             {
+                    if (!gu->cell) {
+        console.log("no cell - 4");
+        return;
+    }
                 gu->cell->aroundCells.forEach([this, &acs](ProtoObj *cell)
                                                                            {
             cell->procCurr = this->gf->procCurr;

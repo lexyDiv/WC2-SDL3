@@ -30,6 +30,11 @@ void GameField::getPotentialWay(ProtoObj *unit)
         unit->hp > 0)
     {
 
+            if (!unit->cell) {
+        console.log("no cell - 5");
+        return;
+    }
+
         this->createCount += 0.001;
         if (this->createCount >= 100000000)
         {
@@ -46,6 +51,10 @@ void GameField::getPotentialWay(ProtoObj *unit)
 
 
         ///////////////////////////  poka tak!
+                    if (!unit->cell) {
+        console.log("no cell - 6");
+        return;
+    }
         unit->cell->aroundCells.forEach([this, unit](ProtoObj *cell)
                                         {
             ProtoObj *gu = cell->groundUnit;

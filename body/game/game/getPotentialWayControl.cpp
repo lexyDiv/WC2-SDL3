@@ -18,16 +18,16 @@ int length = this->allPeons.length;
        // if (i <= this->allPeons.length - 1)
        // {
             ProtoObj *peon = this->allPeons.getItem(i);
-            if (!peon->isPotentialWayComplite)
+            if (peon && !peon->isPotentialWayComplite)
             {
                 this->gf->getPotentialWay(peon);
                 peon->isPotentialWayComplite = true;
             }
       //  }
     };
-    console.log("length : " + to_string(this->allPeons.length));
-    console.log("hold: " + to_string(hold));
-    console.log("-----------------------------------------------");
+    // console.log("length : " + to_string(this->allPeons.length));
+    // console.log("hold: " + to_string(hold));
+    // console.log("-----------------------------------------------");
     // if (hold >= this->allPeons.length - 1) {
     //     hold = 0;
     // }
