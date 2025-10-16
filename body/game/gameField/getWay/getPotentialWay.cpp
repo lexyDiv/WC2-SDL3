@@ -53,8 +53,9 @@ void GameField::getPotentialWay(ProtoObj *unit)
         ///////////////////////////  poka tak!
         unit->cell->aroundCells.forEach([this, unit](ProtoObj *cell)
                                         {
-            if (cell->groundUnit 
-            && cell->groundUnit != unit->targetCell->groundUnit
+            ProtoObj *gu = cell->groundUnit;
+            if (gu
+            && gu != unit->targetCell->groundUnit
             ) {
                 cell->explored = this->createCount;
             } });
@@ -194,8 +195,9 @@ void GameField::getPotentialWay2(ProtoObj *unit)
         ///////////////////////////  poka tak!
         unit->cell->aroundCells.forEach([this, unit](ProtoObj *cell)
                                         {
-            if (cell->groundUnit 
-            && cell->groundUnit != unit->targetCell->groundUnit
+            ProtoObj *gu = cell->groundUnit;
+            if (gu
+            && gu != unit->targetCell->groundUnit
             ) {
                 cell->explored2 = this->createCount2;
             } });

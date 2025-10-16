@@ -5,8 +5,9 @@ bool isBlocked(ProtoObj *cell, ProtoObj *unit)
     for (int i = 0; i < cell->aroundCells.length; i++)
     {
         ProtoObj *ac = cell->aroundCells.getItem(i);
-        if (!ac->groundUnit || ac->groundUnit->way.length ||
-            (unit->profession == "lesorub" && ac->groundUnit->name == "tree"))
+        ProtoObj *gu = ac->groundUnit;
+        if (!gu || gu->way.length ||
+            (unit->profession == "lesorub" && gu->name == "tree"))
         {
             return false;
         }
@@ -21,39 +22,40 @@ void Peon::getCurrentTargetCell()
     Array<ProtoObj *> freeCells;
 
     this->preTargetCell->procCurr = this->gf->procCurr;
-    if (!this->preTargetCell->groundUnit)
+    ProtoObj *gu = this->preTargetCell->groundUnit;
+    if (!gu)
     {
         acs.push(this->preTargetCell);
     }
     else
     {
-        if (!this->preTargetCell->groundUnit->isBlockedd(this))
+        if (!gu->isBlockedd(this))
         {
             //  console.log("here");
 
-            if (this->preTargetCell->groundUnit->type == "building")
+            if (gu->type == "building")
             {
-                int randIndex = intRand(0, this->preTargetCell->groundUnit->myCells.length);
-                this->targetCell = this->preTargetCell->groundUnit->myCells.getItem(randIndex);
+                int randIndex = intRand(0, gu->myCells.length);
+                this->targetCell = gu->myCells.getItem(randIndex);
             }
             else
             {
-                this->targetCell = this->preTargetCell->groundUnit->cell;
+                this->targetCell = gu->cell;
             }
             return;
         }
         else
         {
-            if (preTargetCell->groundUnit->contactCells.length)
+            if (gu->contactCells.length)
             {
-                this->preTargetCell->groundUnit->contactCells.forEach([this, &acs](ProtoObj *cell)
+                gu->contactCells.forEach([this, &acs](ProtoObj *cell)
                                                                       {
             cell->procCurr = this->gf->procCurr;
             acs.push(cell); });
             }
             else
             {
-                this->preTargetCell->groundUnit->cell->aroundCells.forEach([this, &acs](ProtoObj *cell)
+                gu->cell->aroundCells.forEach([this, &acs](ProtoObj *cell)
                                                                            {
             cell->procCurr = this->gf->procCurr;
             acs.push(cell); });
@@ -68,8 +70,9 @@ void Peon::getCurrentTargetCell()
         for (int i = 0; i < acs.length; i++)
         {
             ProtoObj *c = acs.getItem(i);
-            if ((!c->groundUnit || c->groundUnit->way.length ||
-                 (this->profession == "lesorub" && c->groundUnit->name == "tree")) &&
+            ProtoObj *cgu = c->groundUnit;
+            if ((!cgu || cgu->way.length ||
+                 (this->profession == "lesorub" && cgu->name == "tree")) &&
                 (!isBlocked(c, this) || c == this->preTargetCell))
             {
                 freeCells.push(c);
@@ -88,9 +91,9 @@ void Peon::getCurrentTargetCell()
             int index = 0;
             //  this->preTargetCell = !this->preTargetCell->groundUnit ? this->preTargetCell : this->preTargetCell->groundUnit->cell;
             ProtoObj *tc = nullptr;
-            if (this->preTargetCell->groundUnit)
+            if (gu)
             {
-                tc = this->preTargetCell->groundUnit->cell;
+                tc = gu->cell;
             }
             else
             {
@@ -124,8 +127,9 @@ bool isBlocked2(ProtoObj *cell, ProtoObj *unit)
     for (int i = 0; i < cell->aroundCells.length; i++)
     {
         ProtoObj *ac = cell->aroundCells.getItem(i);
-        if (!ac->groundUnit || ac->groundUnit->way.length ||
-            (unit->profession == "lesorub" && ac->groundUnit->name == "tree"))
+        ProtoObj *gu = ac->groundUnit;
+        if (!gu || gu->way.length ||
+            (unit->profession == "lesorub" && gu->name == "tree"))
         {
             return false;
         }
@@ -140,30 +144,31 @@ void Peon::getCurrentTargetCell2()
     Array<ProtoObj *> freeCells;
 
     this->preTargetCell->procCurr2 = this->gf->procCurr2;
-    if (!this->preTargetCell->groundUnit)
+    ProtoObj *gu = this->preTargetCell->groundUnit;
+    if (!gu)
     {
         acs.push(this->preTargetCell);
     }
     else
     {
-        if (!this->preTargetCell->groundUnit->isBlockedd(this))
+        if (!gu->isBlockedd(this))
         {
             //  console.log("here");
-            this->targetCell = this->preTargetCell->groundUnit->cell;
+            this->targetCell = gu->cell;
             return;
         }
         else
         {
-            if (preTargetCell->groundUnit->contactCells.length)
+            if (gu->contactCells.length)
             {
-                this->preTargetCell->groundUnit->contactCells.forEach([this, &acs](ProtoObj *cell)
+                gu->contactCells.forEach([this, &acs](ProtoObj *cell)
                                                                       {
             cell->procCurr2 = this->gf->procCurr2;
             acs.push(cell); });
             }
             else
             {
-                this->preTargetCell->groundUnit->cell->aroundCells.forEach([this, &acs](ProtoObj *cell)
+                gu->cell->aroundCells.forEach([this, &acs](ProtoObj *cell)
                                                                            {
             cell->procCurr2 = this->gf->procCurr2;
             acs.push(cell); });
@@ -178,8 +183,9 @@ void Peon::getCurrentTargetCell2()
         for (int i = 0; i < acs.length; i++)
         {
             ProtoObj *c = acs.getItem(i);
-            if ((!c->groundUnit || c->groundUnit->way.length ||
-                 (this->profession == "lesorub" && c->groundUnit->name == "tree")) &&
+            ProtoObj *cgu = c->groundUnit;
+            if ((!cgu || cgu->way.length ||
+                 (this->profession == "lesorub" && cgu->name == "tree")) &&
                 (!isBlocked2(c, this) || c == this->preTargetCell))
             {
                 freeCells.push(c);
@@ -198,9 +204,9 @@ void Peon::getCurrentTargetCell2()
             int index = 0;
             //  this->preTargetCell = !this->preTargetCell->groundUnit ? this->preTargetCell : this->preTargetCell->groundUnit->cell;
             ProtoObj *tc = nullptr;
-            if (this->preTargetCell->groundUnit)
+            if (gu)
             {
-                tc = this->preTargetCell->groundUnit->cell;
+                tc = gu->cell;
             }
             else
             {
