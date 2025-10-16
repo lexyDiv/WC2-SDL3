@@ -81,8 +81,8 @@ void Peon::getHandTarget(ProtoObj *cell)
                     if (tc &&
                         cell->plane == tc->plane &&
                         (!gu ||
-                         gu->type == "life" ||
-                         gu->name == "tree" && !gu->lesorub))
+                        // gu->type == "life" ||
+                         (gu->name == "tree" && !gu->lesorub)))
                     {
                         return true;
                     }
