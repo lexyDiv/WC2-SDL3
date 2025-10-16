@@ -68,7 +68,7 @@ void GameField::getPotentialWay(ProtoObj *unit)
                 this->exploreNewCellAndAddToOpenArr(unit, this->min_F_cell, pc);
             }
 
-            if (this->openArr.length && iter < 5000)
+            if (this->openArr.length && iter < unit->deep)
             {
                 int index = this->openArr.length - 1;
                 md.cell = this->openArr.getItem(this->openArr.length - 1);
@@ -183,7 +183,7 @@ void GameField::getPotentialWay2(ProtoObj *unit)
                 this->exploreNewCellAndAddToOpenArr2(unit, this->min_F_cell2, pc);
             }
 
-            if (this->openArr2.length && iter < 5000)
+            if (this->openArr2.length && iter < unit->deep)
             {
                 int index = this->openArr2.length - 1;
                 md.cell = this->openArr2.getItem(this->openArr2.length - 1);
@@ -299,7 +299,7 @@ void GameField::getPotentialWay3(ProtoObj *unit)
                 this->exploreNewCellAndAddToOpenArr3(unit, this->min_F_cell3, pc);
             }
 
-            if (this->openArr3.length && iter < 5000)
+            if (this->openArr3.length && iter < unit->deep)
             {
                 int index = this->openArr3.length - 1;
                 md.cell = this->openArr3.getItem(this->openArr3.length - 1);

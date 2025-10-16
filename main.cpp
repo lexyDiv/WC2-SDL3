@@ -16,6 +16,7 @@ void dop_1()
             game->getPotentialWayControl3();
         }
         dop_1Ready = true;
+         this_thread::sleep_for(chrono::nanoseconds(1));
     }
 }
 

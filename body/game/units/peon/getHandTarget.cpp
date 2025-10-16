@@ -12,6 +12,10 @@ void Peon::getHandTarget(ProtoObj *cell)
     this->targetObjControl = this->unitMenu->targetObjControl;
     this->targetObj.unit = nullptr;
 
+    int rnd = intRand(0, this->gf->deeps.length);
+    this->deep = this->gf->deeps.getItem(rnd);
+   // console.log(to_string(this->deep));
+
     if (cell->groundUnit)
     {
 

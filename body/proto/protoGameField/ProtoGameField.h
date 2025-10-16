@@ -11,6 +11,8 @@ class ProtoGameField
 {
 public:
 
+Array<int> deeps;
+
     virtual void exploreNewCellAndAddToOpenArr(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell) {};
     virtual void getPotentialWay(ProtoObj *unit) {};
     virtual int get_G(ProtoObj *cell, ProtoObj *potentialCell) { return 0; };

@@ -5,6 +5,11 @@ void GameField::create()
 {
     Array<string> array = readMap(&this->path);
     console.log(to_string(array.length));
+    this->deeps.push(500);
+    this->deeps.push(1000);
+    this->deeps.push(2000);
+    this->deeps.push(3000);
+    this->deeps.push(5000);
     /////////////////////////
    //  json j;
    //  j["name"] = "test_bigest_500";

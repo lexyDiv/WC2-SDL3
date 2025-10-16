@@ -17,6 +17,8 @@ class ProtoObj
 public:
     bool isPotentialWayComplite = true;
 
+    int deep = 1000;
+
     int G = 0;
     int F = 0;
     int H = 0;
