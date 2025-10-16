@@ -5,7 +5,7 @@ class ProtoGame
 public:
     virtual void getPotentialWayControl();
     virtual void getPotentialWayControl2() {};
-    virtual void getPotentialWayControl3();
+    virtual void getPotentialWayControl3() {};
     virtual void getPotentialWayControl4() {};
 
     ProtoGame();

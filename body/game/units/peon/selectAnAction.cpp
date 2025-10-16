@@ -3,8 +3,14 @@
 void Peon::selectAnAction()
 {
     ProtoObj *gu = this->targetObj.unit;
+
     if (gu)
     {
+        // if (this->focus) {
+        //     console.log("wood : " + to_string(this->wood));
+        //     console.log("target name : " + gu->name);
+        //     console.log("--------------------------------------------");
+        // }
 
         if (gu->name == "tree" && this->wood)
         {

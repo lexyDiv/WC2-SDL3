@@ -1,8 +1,8 @@
 #include "getTreeNear.cpp"
 
-void Peon::getHandTarget(ProtoObj *inCell)
+void Peon::getHandTarget(ProtoObj *cell)
 {
-    this->preTargetCell = inCell;
+    this->preTargetCell = cell;
     // this->profession = "";
     this->potentialWay.clear();
     this->wayIndex = 0;
@@ -12,11 +12,11 @@ void Peon::getHandTarget(ProtoObj *inCell)
     this->targetObjControl = this->unitMenu->targetObjControl;
     this->targetObj.unit = nullptr;
 
-    if (inCell->groundUnit)
+    if (cell->groundUnit)
     {
 
-        this->targetObj.unit = inCell->groundUnit;
-        this->targetObj.bornCount = inCell->groundUnit->bornCount;
+        this->targetObj.unit = cell->groundUnit;
+        this->targetObj.bornCount = cell->groundUnit->bornCount;
 
         if (this->fraction->control == "human" &&
         &this->fraction->nation == &targetObj.unit->fraction->nation)
@@ -27,7 +27,7 @@ void Peon::getHandTarget(ProtoObj *inCell)
 
         // this->handTargetTimer = this->handTargetMaxTime;
 
-        if (inCell->groundUnit->name == "tree")
+        if (cell->groundUnit->name == "tree")
         {
             this->profession = "w";
             if (this->wood)
@@ -81,9 +81,8 @@ void Peon::getHandTarget(ProtoObj *inCell)
                     if (tc &&
                         cell->plane == tc->plane &&
                         (!gu ||
-                        // gu->type == "life" ||
-                        gu->potentialWay.length ||
-                         (gu->name == "tree" && !gu->lesorub)))
+                         gu->type == "life" ||
+                         gu->name == "tree" && !gu->lesorub))
                     {
                         return true;
                     }
@@ -93,7 +92,6 @@ void Peon::getHandTarget(ProtoObj *inCell)
         }
         else
         {
-            
             if (cell->groundUnit->name == "shaht")
             {
                 this->profession = "g";

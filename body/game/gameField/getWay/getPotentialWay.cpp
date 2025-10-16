@@ -5,17 +5,14 @@ bool goWorkReady = true;
 bool needReturn = false;
 bool quit = false;
 
-
 ProtoObj *hzCell = nullptr;
 
 void GameField::getPotentialWay(ProtoObj *unit)
 {
 
- int iter = 0;
-
+    int iter = 0;
 
     unit->getCurrentTargetCell();
-
 
     if (
         unit->hp > 0)
@@ -35,7 +32,6 @@ void GameField::getPotentialWay(ProtoObj *unit)
         this->min_F_cell->G = 0;
         this->globalMin_H_cell = nullptr;
 
-
         ///////////////////////////  poka tak!
 
         unit->cell->aroundCells.forEach([this, unit](ProtoObj *cell)
@@ -46,21 +42,17 @@ void GameField::getPotentialWay(ProtoObj *unit)
             ) {
                 cell->explored = this->createCount;
             } });
-        ///////////////////////
 
         while (true)
         {
-            
-            if (quit) {
+
+            if (needReturn)
+            {
                 return;
             }
-            while(needReturn) {
-                goWorkReady = true;
-            }
-            goWorkReady = false;
-            
+
             iter++;
-        
+
             MinData md;
 
             if ((unit->orderOnWay && !unit->orderOnWay->isComplite))
@@ -125,17 +117,16 @@ void GameField::getPotentialWay(ProtoObj *unit)
                 this->potentialWayCreate(unit, this->min_F_cell);
                 break;
             }
-
         }
     }
 };
 
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 void GameField::getPotentialWay2(ProtoObj *unit)
 {
 
-
     unit->getCurrentTargetCell2();
-    // unit->targetCell = unit->preTargetCell;
 
     if (
         unit->hp > 0)
@@ -166,12 +157,17 @@ void GameField::getPotentialWay2(ProtoObj *unit)
             ) {
                 cell->explored2 = this->createCount2;
             } });
-        ///////////////////////
 
         while (true)
         {
+
+            if (needReturn)
+            {
+                return;
+            }
+
+
             iter++;
-            // console.log(to_string(iter));
             MinData md;
 
             if ((unit->orderOnWay && !unit->orderOnWay->isComplite))
@@ -236,19 +232,6 @@ void GameField::getPotentialWay2(ProtoObj *unit)
 
                 break;
             }
-
-            //  if (iter == 4000) {
-            //     console.log("openArr.length = " + to_string(this->openArr.length));
-            //     if (!this->min_F_cell) {
-            //         console.log("no min");
-            //     }
-            //     unit->isPotentialWayComplite = true;
-            //     return;
-            //  }
         }
-        //  auto end_time = std::chrono::steady_clock::now();
-        //  auto res = std::chrono::duration_cast<std::chrono::nanoseconds>(end_time - start_time);
-        // console.log(to_string(res.count()));
-        // console.log(to_string(iter));
     }
 };

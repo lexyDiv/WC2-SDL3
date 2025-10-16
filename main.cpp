@@ -13,12 +13,12 @@ void hard()
     while (!quit)
     {
         // Uint64 startTick = SDL_GetTicks();
-       // hardReady = false;
+        hardReady = false;
 
         if (game->isGFComplite &&
             !needReturn)
         {
-           // game->getPotentialWayControl2();
+            game->getPotentialWayControl2();
         }
 
         hardReady = true;
@@ -36,19 +36,17 @@ void goWork()
 
     while (!quit)
     {
-      //  goWorkReady = false;
-
-     //   if (!needReturn)
-      //  {
+        goWorkReady = false;
+        if (!needReturn)
+        {
             Uint64 startTick = SDL_GetTicks();
             game->getPotentialWayControl();
             Uint64 finishTick = SDL_GetTicks();
             if (finishTick - startTick)
             {
-                console.log("delta HARD : " + to_string(finishTick - startTick));
+               // console.log("delta HARD : " + to_string(finishTick - startTick));
             }
-       // }
-
+        }
         goWorkReady = true;
         this_thread::sleep_for(chrono::nanoseconds(1));
     }
@@ -126,7 +124,7 @@ int main()
         else
         {
 
-           // needReturn = true;
+            needReturn = true;
 
             th.join();
             th_h.join();
