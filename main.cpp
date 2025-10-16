@@ -146,12 +146,15 @@ int main()
 
         Uint64 finishTick = SDL_GetTicks();
         Uint64 deltaTime = finishTick - startTick;
-        console.log("delta ALL : " + to_string(deltaTime));
+       // console.log("delta ALL : " + to_string(deltaTime));
         if (deltaTime < optimalDeltaTime)
         {
             console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
             SDL_Delay(optimalDeltaTime - deltaTime);
         }
+        finishTick = SDL_GetTicks();
+        deltaTime = finishTick - startTick;
+        console.log("delta ALL : " + to_string(deltaTime));
         console.log("--------------------------------------------------");
         // if (deltaTime < optimalDeltaTime)
         // {
