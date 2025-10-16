@@ -1,9 +1,9 @@
 #include "methods/deleter/process.cpp"
 
-bool quit = false;
+
 int tik = 0;
-bool hardReady = true;
-bool goWorkReady = true;
+// bool hardReady = true;
+// bool goWorkReady = true;
 
 ProtoGame *game = new Game();
 
@@ -13,7 +13,7 @@ void hard()
     while (!quit)
     {
         // Uint64 startTick = SDL_GetTicks();
-        hardReady = false;
+       // hardReady = false;
 
         if (game->isGFComplite &&
             !needReturn)
@@ -36,18 +36,18 @@ void goWork()
 
     while (!quit)
     {
-        goWorkReady = false;
+      //  goWorkReady = false;
 
-        if (!needReturn)
-        {
+     //   if (!needReturn)
+      //  {
             Uint64 startTick = SDL_GetTicks();
             game->getPotentialWayControl();
             Uint64 finishTick = SDL_GetTicks();
             if (finishTick - startTick)
             {
-               // console.log("delta HARD : " + to_string(finishTick - startTick));
+                console.log("delta HARD : " + to_string(finishTick - startTick));
             }
-        }
+       // }
 
         goWorkReady = true;
         this_thread::sleep_for(chrono::nanoseconds(1));
@@ -83,12 +83,12 @@ int main()
         if (!quit)
         {
 
-          //  needReturn = true;
+            needReturn = true;
 
             // this_thread::sleep_for(chrono::nanoseconds(3));
-            // while (!goWorkReady || !hardReady)
-            // {
-            // }
+            while (!goWorkReady || !hardReady)
+            {
+            }
             // if (goWorkReady && hardReady)
             // {
             ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT);
@@ -126,7 +126,7 @@ int main()
         else
         {
 
-            needReturn = true;
+           // needReturn = true;
 
             th.join();
             th_h.join();

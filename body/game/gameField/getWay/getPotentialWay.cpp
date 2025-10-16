@@ -1,9 +1,10 @@
 #include "get_G.cpp"
 
-// bool hardReady = true;
-// bool goWorkReady = true;
+bool hardReady = true;
+bool goWorkReady = true;
 bool needReturn = false;
-// bool needReturn = false;
+bool quit = false;
+
 
 ProtoObj *hzCell = nullptr;
 
@@ -49,6 +50,14 @@ void GameField::getPotentialWay(ProtoObj *unit)
 
         while (true)
         {
+            
+            if (quit) {
+                return;
+            }
+            while(needReturn) {
+                goWorkReady = true;
+            }
+            goWorkReady = false;
             
             iter++;
         
