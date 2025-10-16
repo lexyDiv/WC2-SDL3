@@ -10,6 +10,41 @@ struct FieldClick;
 class ProtoGameField
 {
 public:
+
+    virtual void exploreNewCellAndAddToOpenArr(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell) {};
+    virtual void getPotentialWay(ProtoObj *unit) {};
+    virtual int get_G(ProtoObj *cell, ProtoObj *potentialCell) { return 0; };
+    virtual int get_H(ProtoObj *potentialCell, ProtoObj *finishCell) { return 0; };
+    virtual void potentialWayCreate(ProtoObj *unit, ProtoObj *finalCell) {};
+    ProtoObj *min_F_cell = nullptr;
+    ProtoObj *globalMin_H_cell = nullptr;
+
+    virtual void exploreNewCellAndAddToOpenArr2(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell) {};
+    virtual void getPotentialWay2(ProtoObj *unit) {};
+    virtual int get_G2(ProtoObj *cell, ProtoObj *potentialCell) { return 0; };
+    virtual int get_H2(ProtoObj *potentialCell, ProtoObj *finishCell) { return 0; };
+    virtual void potentialWayCreate2(ProtoObj *unit, ProtoObj *finalCell) {};
+    ProtoObj *min_F_cell2 = nullptr;
+    ProtoObj *globalMin_H_cell2 = nullptr;
+
+    virtual void exploreNewCellAndAddToOpenArr3(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell) {};
+    virtual void getPotentialWay3(ProtoObj *unit) {};
+    virtual int get_G3(ProtoObj *cell, ProtoObj *potentialCell) { return 0; };
+    virtual int get_H3(ProtoObj *potentialCell, ProtoObj *finishCell) { return 0; };
+    virtual void potentialWayCreate3(ProtoObj *unit, ProtoObj *finalCell) {};
+    ProtoObj *min_F_cell3 = nullptr;
+    ProtoObj *globalMin_H_cell3 = nullptr;
+
+    virtual void exploreNewCellAndAddToOpenArr4(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell) {};
+    virtual void getPotentialWay4(ProtoObj *unit) {};
+    virtual int get_G4(ProtoObj *cell, ProtoObj *potentialCell) { return 0; };
+    virtual int get_H4(ProtoObj *potentialCell, ProtoObj *finishCell) { return 0; };
+    virtual void potentialWayCreate4(ProtoObj *unit, ProtoObj *finalCell) {};
+    ProtoObj *min_F_cell4 = nullptr;
+    ProtoObj *globalMin_H_cell4 = nullptr;
+
+    ///////////////////////////////////////////////////////////////////////////////
+
     ProtoGameField(string *path, int type);
     virtual ~ProtoGameField();
     virtual void create();
@@ -30,8 +65,6 @@ public:
     virtual void getVectorCells(ProtoObj *cell);
     virtual void fieldClick();
     virtual void fieldClickRight();
-    virtual void getPotentialWay(ProtoObj *unit);
-    virtual void getPotentialWay2(ProtoObj *unit){};
 
     double getMinCellsDis(ProtoObj *cell, ProtoObj *cell2);
 
@@ -80,8 +113,6 @@ public:
     double procCurr = 0.0;
     double procCurr2 = 0.0;
 
-      
-
     // this->miniMap, 0, 0, this->gabarit, this->gabarit, 732, 100, 285, 285
     ////////////////////////////// => miniMap
     float miniMapX = 732;
@@ -106,24 +137,8 @@ public:
     Array<ProtoObj *> openArr2;
     Array<Array<ProtoObj *>> exp;
 
-    virtual void exploreNewCellAndAddToOpenArr(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell) {};
-    virtual int get_G(ProtoObj *cell, ProtoObj *potentialCell) { return 0; };
-    virtual int get_H(ProtoObj *potentialCell, ProtoObj *finishCell) { return 0; };
-    // Array<ProtoObj*> quickArr;
-    ProtoObj *min_F_cell = nullptr;
-    ProtoObj *globalMin_H_cell = nullptr;
     // bool isQuick = false;
-    virtual void potentialWayCreate(ProtoObj *unit, ProtoObj *finalCell) {};
-        virtual void potentialWayCreate2(ProtoObj *unit, ProtoObj *finalCell) {};
-
-    virtual void exploreNewCellAndAddToOpenArr2(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell) {};
-    virtual int get_G2(ProtoObj *cell, ProtoObj *potentialCell) { return 0; };
-    virtual int get_H2(ProtoObj *potentialCell, ProtoObj *finishCell) { return 0; };
-    // Array<ProtoObj*> quickArr;
-    ProtoObj *min_F_cell2 = nullptr;
-    ProtoObj *globalMin_H_cell2 = nullptr;
-    // bool isQuick = false;
-  //  virtual void potentialWayCreate2(ProtoObj *unit, ProtoObj *finalCell) {};
+    //  virtual void potentialWayCreate2(ProtoObj *unit, ProtoObj *finalCell) {};
 
 private:
 };
