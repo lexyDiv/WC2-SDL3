@@ -82,6 +82,7 @@ void Peon::getHandTarget(ProtoObj *cell)
                         cell->plane == tc->plane &&
                         (!gu ||
                         // gu->type == "life" ||
+                        gu->potentialWay.length ||
                          (gu->name == "tree" && !gu->lesorub)))
                     {
                         return true;

@@ -5,30 +5,26 @@
 bool needReturn = false;
 // bool needReturn = false;
 
-
 ProtoObj *hzCell = nullptr;
 
 void GameField::getPotentialWay(ProtoObj *unit)
 {
-    if (needReturn)
-    {
-        return;
-    }
-    // if (unit->focus) {
-    //     console.log("scan now");
-    // }
-    // auto start_time = std::chrono::steady_clock::now();
-    // console.log("scan way");
 
-    // if (unit->isPotentialWayComplite) {
-    //     console.log("unit->isPotentialWayComplite");
+ int iter = 0;
+
+    // if (needReturn)
+    // {
+    //             if (unit->focus) {
+    //     console.log("here 5 : " + to_string(iter));
+    // }
     //     return;
     // }
 
-    // unit->potentialWay.clear();
-    // unit->isNeedReturnGetPotentialWay = false;
     unit->getCurrentTargetCell();
-    // unit->targetCell = unit->preTargetCell;
+    // if (unit->focus)
+    // {
+    //     console.log("unit->getCurrentTargetCell() : ok");
+    // }
 
     if (
         unit->hp > 0)
@@ -48,7 +44,6 @@ void GameField::getPotentialWay(ProtoObj *unit)
         this->min_F_cell->G = 0;
         this->globalMin_H_cell = nullptr;
 
-        int iter = 0;
 
         ///////////////////////////  poka tak!
         unit->cell->aroundCells.forEach([this, unit](ProtoObj *cell)
@@ -63,10 +58,15 @@ void GameField::getPotentialWay(ProtoObj *unit)
 
         while (true)
         {
-            if (needReturn)
-            {
-                return;
-            }
+            
+            // if (needReturn)
+            // {
+            //     if (unit->focus)
+            //     {
+            //         console.log("here 3 : " + to_string(iter));
+            //     }
+            //     return;
+            // }
             iter++;
             // console.log(to_string(iter));
             MinData md;
@@ -74,6 +74,10 @@ void GameField::getPotentialWay(ProtoObj *unit)
             if ((unit->orderOnWay && !unit->orderOnWay->isComplite))
             {
                 unit->isPotentialWayComplite = true;
+                // if (unit->focus)
+                // {
+                //     console.log("here 4 : " + to_string(iter));
+                // }
                 return;
             }
 
@@ -122,6 +126,11 @@ void GameField::getPotentialWay(ProtoObj *unit)
                     this->potentialWayCreate(unit, this->globalMin_H_cell);
                     unit->targetCell = this->globalMin_H_cell;
                 }
+
+                // if (unit->focus)
+                // {
+                //     console.log("here 2 : " + to_string(iter));
+                // }
                 return;
             }
 
@@ -130,7 +139,10 @@ void GameField::getPotentialWay(ProtoObj *unit)
             if (unit->isOnGetPotentialWayGetTarget(this->min_F_cell))
             {
                 this->potentialWayCreate(unit, this->min_F_cell);
-
+                // if (unit->focus)
+                // {
+                //     console.log("here 1 : " + to_string(iter));
+                // }
                 break;
             }
 
@@ -147,6 +159,10 @@ void GameField::getPotentialWay(ProtoObj *unit)
         //  auto res = std::chrono::duration_cast<std::chrono::nanoseconds>(end_time - start_time);
         // console.log(to_string(res.count()));
         // console.log(to_string(iter));
+    }
+    if (unit->focus)
+    {
+        console.log("iter : " + to_string(iter));
     }
 };
 

@@ -15,6 +15,7 @@ struct UnitPack
 class ProtoObj
 {
 public:
+bool isClosed = false;
     ProtoObj();
     virtual ~ProtoObj();
     virtual void draw();

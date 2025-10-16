@@ -18,7 +18,7 @@ void hard()
         if (game->isGFComplite &&
             !needReturn)
         {
-            game->getPotentialWayControl2();
+           // game->getPotentialWayControl2();
         }
 
         hardReady = true;
@@ -45,7 +45,7 @@ void goWork()
             Uint64 finishTick = SDL_GetTicks();
             if (finishTick - startTick)
             {
-                console.log("delta HARD : " + to_string(finishTick - startTick));
+               // console.log("delta HARD : " + to_string(finishTick - startTick));
             }
         }
 
@@ -83,12 +83,12 @@ int main()
         if (!quit)
         {
 
-            needReturn = true;
+          //  needReturn = true;
 
             // this_thread::sleep_for(chrono::nanoseconds(3));
-            while (!goWorkReady || !hardReady)
-            {
-            }
+            // while (!goWorkReady || !hardReady)
+            // {
+            // }
             // if (goWorkReady && hardReady)
             // {
             ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT);
@@ -107,7 +107,7 @@ int main()
 
                 Uint64 finishTick1 = SDL_GetTicks();
                 Uint64 deltaTime1 = finishTick1 - startTick;
-                console.log("delta jobe : " + to_string(deltaTime1));
+              //  console.log("delta jobe : " + to_string(deltaTime1));
 
                 game->preDraw();
                 game->draw();
@@ -149,13 +149,13 @@ int main()
        // console.log("delta ALL : " + to_string(deltaTime));
         if (deltaTime < optimalDeltaTime)
         {
-            console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
+          //  console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
             SDL_Delay(optimalDeltaTime - deltaTime);
         }
         finishTick = SDL_GetTicks();
         deltaTime = finishTick - startTick;
-        console.log("delta ALL : " + to_string(deltaTime));
-        console.log("--------------------------------------------------");
+      //  console.log("delta ALL : " + to_string(deltaTime));
+     //   console.log("--------------------------------------------------");
         // if (deltaTime < optimalDeltaTime)
         // {
         //     SDL_Delay(optimalDeltaTime - deltaTime);
