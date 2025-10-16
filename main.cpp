@@ -1,11 +1,23 @@
 #include "methods/deleter/process.cpp"
 
-
 int tik = 0;
 // bool hardReady = true;
 // bool goWorkReady = true;
 
 ProtoGame *game = new Game();
+
+void dop_1()
+{
+    while (!quit)
+    {
+        dop_1Ready = false;
+        if (!needReturn)
+        {
+            game->getPotentialWayControl3();
+        }
+        dop_1Ready = true;
+    }
+}
 
 void hard()
 {
@@ -44,7 +56,7 @@ void goWork()
             Uint64 finishTick = SDL_GetTicks();
             if (finishTick - startTick)
             {
-               // console.log("delta HARD : " + to_string(finishTick - startTick));
+                // console.log("delta HARD : " + to_string(finishTick - startTick));
             }
         }
         goWorkReady = true;
@@ -65,6 +77,7 @@ int main()
 
     thread th(goWork); // ok
     thread th_h(hard);
+    thread th_h_dop(dop_1);
 
     ///////////////////////////////////  fps
     Uint64 saveTime = SDL_GetTicks();
@@ -84,7 +97,7 @@ int main()
             needReturn = true;
 
             // this_thread::sleep_for(chrono::nanoseconds(3));
-            while (!goWorkReady || !hardReady)
+            while (!goWorkReady || !hardReady || !dop_1Ready)
             {
             }
             // if (goWorkReady && hardReady)
@@ -105,7 +118,7 @@ int main()
 
                 Uint64 finishTick1 = SDL_GetTicks();
                 Uint64 deltaTime1 = finishTick1 - startTick;
-              //  console.log("delta jobe : " + to_string(deltaTime1));
+                //  console.log("delta jobe : " + to_string(deltaTime1));
 
                 game->preDraw();
                 game->draw();
@@ -128,6 +141,7 @@ int main()
 
             th.join();
             th_h.join();
+            th_h_dop.join();
             this_thread::sleep_for(chrono::milliseconds(1));
             if (goWorkReady)
             {
@@ -144,16 +158,16 @@ int main()
 
         Uint64 finishTick = SDL_GetTicks();
         Uint64 deltaTime = finishTick - startTick;
-       // console.log("delta ALL : " + to_string(deltaTime));
+        // console.log("delta ALL : " + to_string(deltaTime));
         if (deltaTime < optimalDeltaTime)
         {
-          //  console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
+            //  console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
             SDL_Delay(optimalDeltaTime - deltaTime);
         }
         finishTick = SDL_GetTicks();
         deltaTime = finishTick - startTick;
-      //  console.log("delta ALL : " + to_string(deltaTime));
-     //   console.log("--------------------------------------------------");
+        //  console.log("delta ALL : " + to_string(deltaTime));
+        //   console.log("--------------------------------------------------");
         // if (deltaTime < optimalDeltaTime)
         // {
         //     SDL_Delay(optimalDeltaTime - deltaTime);

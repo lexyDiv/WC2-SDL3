@@ -35,6 +35,7 @@ public:
     ProtoObj *min_F_cell3 = nullptr;
     ProtoObj *globalMin_H_cell3 = nullptr;
 
+
     virtual void exploreNewCellAndAddToOpenArr4(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell) {};
     virtual void getPotentialWay4(ProtoObj *unit) {};
     virtual int get_G4(ProtoObj *cell, ProtoObj *potentialCell) { return 0; };
@@ -110,8 +111,10 @@ public:
     bool init = false;
     double createCount = 0.0;
     double createCount2 = 0.0;
+    double createCount3 = 0.0;
     double procCurr = 0.0;
     double procCurr2 = 0.0;
+    double procCurr3 = 0.0;
 
     // this->miniMap, 0, 0, this->gabarit, this->gabarit, 732, 100, 285, 285
     ////////////////////////////// => miniMap
@@ -135,6 +138,7 @@ public:
 
     Array<ProtoObj *> openArr;
     Array<ProtoObj *> openArr2;
+    Array<ProtoObj *> openArr3;
     Array<Array<ProtoObj *>> exp;
 
     // bool isQuick = false;

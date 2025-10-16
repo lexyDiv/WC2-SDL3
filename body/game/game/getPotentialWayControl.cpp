@@ -2,6 +2,7 @@
 
 int hold = 0;
 int hold2 = 1;
+int hold3 = 2;
 
 Uint64 startT = SDL_GetTicks();
 
@@ -16,7 +17,7 @@ void Game::getPotentialWayControl()
    }
 
     int length = this->allPeons.length;
-    for (int i = hold; i < length; i += 2)
+    for (int i = hold; i < length; i += 3)
     {
 
         if (needReturn)
@@ -41,7 +42,7 @@ void Game::getPotentialWayControl()
 void Game::getPotentialWayControl2()
 {
     int length = this->allPeons.length;
-    for (int i = hold2; i < length; i += 2)
+    for (int i = hold2; i < length; i += 3)
     {
 
         if (needReturn)
@@ -63,32 +64,29 @@ void Game::getPotentialWayControl2()
   hold2 = 1;
 };
 
-// void Game::getPotentialWayControl2()
-// {
 
-//     for (int i = 1; i < this->allPeons.length; i += 2)
-//     {
+void Game::getPotentialWayControl3()
+{
+    int length = this->allPeons.length;
+    for (int i = hold3; i < length; i += 3)
+    {
 
-//         if (needReturn)
-//         {
-//             hold2 = i;
-//             // console.log("hold: " + to_string(hold));
-//             return;
-//         }
-//         // hold2 = i;
-//         if (i <= this->allPeons.length - 1)
-//         {
-//             ProtoObj *peon = this->allPeons.getItem(i);
-//             if (!peon->isPotentialWayComplite)
-//             {
-//                 this->gf->getPotentialWay2(peon);
-//                 peon->isPotentialWayComplite = true;
-//             }
-//         }
-//     };
+        if (needReturn)
+        {
+            hold3 = i;
+            return;
+        }
 
-//     if (hold2 >= this->allPeons.length - 1)
-//     {
-//         hold2 = 1;
-//     }
-// };
+        if (i <= this->allPeons.length - 1)
+        {
+            ProtoObj *peon = this->allPeons.getItem(i);
+            if (!peon->isPotentialWayComplite)
+            {
+                this->gf->getPotentialWay3(peon);
+                peon->isPotentialWayComplite = true;
+            }
+        }
+    };
+  hold3 = 2;
+};
+
