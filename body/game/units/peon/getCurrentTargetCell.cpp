@@ -2,10 +2,6 @@
 
 bool isBlocked(ProtoObj *cell, ProtoObj *unit)
 {
-        if (!unit->cell) {
-        console.log("no cell - 3");
-        return false;
-    }
     for (int i = 0; i < cell->aroundCells.length; i++)
     {
         ProtoObj *ac = cell->aroundCells.getItem(i);
@@ -28,16 +24,6 @@ void Peon::getCurrentTargetCell()
     this->preTargetCell->procCurr = this->gf->procCurr;
     ProtoObj *gu = this->preTargetCell ? this->preTargetCell->groundUnit : nullptr;
 
-    if (!this->cell) {
-        console.log("no cell - 1");
-        return;
-    }
-
-        if (!this->preTargetCell) {
-        console.log("no cell - 2");
-        return;
-    }
-
     if (!gu)
     {
         acs.push(this->preTargetCell);
@@ -46,7 +32,6 @@ void Peon::getCurrentTargetCell()
     {
         if (!gu->isBlockedd(this))
         {
-            //  console.log("here");
 
             if (gu->type == "building")
             {
@@ -70,10 +55,6 @@ void Peon::getCurrentTargetCell()
             }
             else
             {
-                    if (!gu->cell) {
-        console.log("no cell - 4");
-        return;
-    }
                 gu->cell->aroundCells.forEach([this, &acs](ProtoObj *cell)
                                                                            {
             cell->procCurr = this->gf->procCurr;
@@ -108,7 +89,7 @@ void Peon::getCurrentTargetCell()
         {
             double dis = 10000000;
             int index = 0;
-            //  this->preTargetCell = !this->preTargetCell->groundUnit ? this->preTargetCell : this->preTargetCell->groundUnit->cell;
+      
             ProtoObj *tc = nullptr;
             if (gu)
             {
@@ -121,7 +102,7 @@ void Peon::getCurrentTargetCell()
             for (int i = 0; i < freeCells.length; i++)
             {
                 ProtoObj *fc = freeCells.getItem(i);
-                // console.log(to_string(freeCells.length));
+   
                 Delta delta = getDeltas(
                     {x : fc->x, y : fc->y},
                     {x : tc->x, y : tc->y});
