@@ -1,25 +1,34 @@
 #include "fractionsControl.cpp"
 
+int hold = 0;
+
 void Game::getPotentialWayControl()
 {
 
-    for (int i = hold; i < this->allPeons.length; i++)
+    for (int i = 0; i < this->allPeons.length; i += 2)
     {
+         
         if (needReturn)
         {
-           // console.log("hold: " + to_string(hold));
+            hold = i;
+            // console.log("hold: " + to_string(hold));
             return;
         }
-        hold = i;
-        ProtoObj *peon = this->allPeons.getItem(i);
-        if (!peon->isPotentialWayComplite)
+       
+        if (i <= this->allPeons.length - 1)
         {
-            this->gf->getPotentialWay(peon);
-            peon->isPotentialWayComplite = true;
+            ProtoObj *peon = this->allPeons.getItem(i);
+            if (!peon->isPotentialWayComplite)
+            {
+                this->gf->getPotentialWay(peon);
+                peon->isPotentialWayComplite = true;
+            }
         }
     };
 
-      hold = 0;
+    if (hold > this->allPeons.length - 1) {
+        hold = 0;
+    }
 
     ///////////////////////////////////////////// <= ok
 
@@ -82,28 +91,51 @@ void Game::getPotentialWayControl()
     // }
 };
 
- int hold2 = 0;
+int hold2 = 1;
 
 void Game::getPotentialWayControl2()
 {
 
-    for (int i = hold2; i < this->allPeons2.length; i++)
+    // for (int i = hold2; i < this->allPeons2.length; i++)
+    // {
+    //     if (needReturn)
+    //     {
+    //         // console.log("hold: " + to_string(hold));
+    //         return;
+    //     }
+    //     hold2 = i;
+    //     ProtoObj *peon = this->allPeons2.getItem(i);
+    //     if (!peon->isPotentialWayComplite)
+    //     {
+    //         this->gf->getPotentialWay2(peon);
+    //         peon->isPotentialWayComplite = true;
+    //     }
+    // };
+
+    for (int i = 1; i < this->allPeons.length; i += 2)
     {
+        
         if (needReturn)
         {
-           // console.log("hold: " + to_string(hold));
+            hold2 = i;
+            // console.log("hold: " + to_string(hold));
             return;
         }
-        hold2 = i;
-        ProtoObj *peon = this->allPeons2.getItem(i);
-        if (!peon->isPotentialWayComplite)
+        //hold2 = i;
+        if (i <= this->allPeons.length - 1)
         {
-            this->gf->getPotentialWay2(peon);
-            peon->isPotentialWayComplite = true;
+            ProtoObj *peon = this->allPeons.getItem(i);
+            if (!peon->isPotentialWayComplite)
+            {
+                this->gf->getPotentialWay2(peon);
+                peon->isPotentialWayComplite = true;
+            }
         }
     };
 
-      hold2 = 0;
+    if (hold2 > this->allPeons.length - 1) {
+        hold2 = 1;
+    }
 
     ///////////////////////////////////////////// <= ok
 

@@ -26,14 +26,14 @@ void TownHall::activeProg()
            // peon->profession = "w";
             this->fraction->peons.push(peon);
             this->outClients.push(peon);
-            if (this->cell->game->allPeons.length < this->cell->game->allPeons2.length)
-            {
+          //  if (this->cell->game->allPeons.length < this->cell->game->allPeons2.length)
+          //  {
                 this->cell->game->allPeons.push(peon);
-            }
-            else
-            {
-                this->cell->game->allPeons2.push(peon);
-            }
+          //  }
+            // else
+            // {
+            //     this->cell->game->allPeons2.push(peon);
+            // }
         }
     }
 
