@@ -5,6 +5,12 @@ void Peon::activeProg()
   if (this->focus) {
    // console.log(to_string(this->isPotentialWayComplite));
   }
+
+  this->isActive = this->isActiveCheck();
+  if (!this->isActive) {
+    return;
+  }
+
   if (this->isPotentialWayComplite &&
       this->pw.length)
   {
@@ -29,6 +35,7 @@ void Peon::activeProg()
     }
     else if (this->orderOnWay->isComplite)
     {
+      this->isActiveCheck();
       return;
     }
   }
@@ -82,4 +89,5 @@ void Peon::activeProg()
     this->goWay();
     this->orderOnWayControl();
   }
+  
 }

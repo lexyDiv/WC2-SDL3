@@ -104,7 +104,7 @@ void Shaht::activeProg()
             peon->stendOnCell();
             peon->outHoldTimer = 30;
             peon->isActive = true;
-            peon->fraction->activeUnits.push(peon);
+           // peon->fraction->activeUnits.push(peon);
         }
     };
 

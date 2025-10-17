@@ -16,7 +16,8 @@ class ProtoObj
 {
 public:
     bool isPotentialWayComplite = true;
-  //  function<void()> moveCase = [this]() {};
+    function<void()> moveCase = [this]() {};
+    virtual bool isActiveCheck () { return false; };
 
     int deep = 1000;
 

@@ -50,6 +50,7 @@ class ProtoFraction {
     string control = "";
     int level = 0;
     Array<ProtoObj *> units;
+    Array<ProtoObj *> AllLifeUnits;
    // Array<Order*> orders;
     Array<ProtoObj*> activeUnits;
     Array<ProtoObj *> activeBuildings;
