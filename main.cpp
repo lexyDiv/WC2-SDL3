@@ -94,36 +94,10 @@ int main()
 
         if (!quit)
         {
-
-            needReturn = true;
-
-            // this_thread::sleep_for(chrono::nanoseconds(3));
-            while (!goWorkReady || !hardReady || !dop_1Ready)
-            {
-            }
-            // if (goWorkReady && hardReady)
-            // {
             ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT);
             ctx.FillRect(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT, "white");
 
-            if (game->isGFComplite)
-            {
-
-                game->objMenu->getCandidateCells();
-                game->fractionsControl();
-                game->gf->trupsControl();
-                game->gf->activeShahtsControl();
-
-                //  deleter.process();
-                needReturn = false;
-
-                Uint64 finishTick1 = SDL_GetTicks();
-                Uint64 deltaTime1 = finishTick1 - startTick;
-                //  console.log("delta jobe : " + to_string(deltaTime1));
-
-                game->preDraw();
-                game->draw();
-            }
+              game->process(&startTick);
 
             listenner(quit);
             console.proc(mouse.x, mouse.y, mouse.leftKey);

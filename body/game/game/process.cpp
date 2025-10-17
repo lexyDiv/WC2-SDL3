@@ -1,0 +1,32 @@
+#include "getPotentialWayControl.cpp"
+
+void Game::process(Uint64 *startTick)
+{
+    if (this->isGFComplite)
+    {
+        needReturn = true;
+
+        while (!goWorkReady || !hardReady || !dop_1Ready)
+        {
+        }
+
+        this->objMenu->getCandidateCells();
+        this->gf->activeShahtsControl();
+        this->fractionsControl();
+
+        //////////////////////////////////
+        this->fractions.forEach([](ProtoFraction *fr)
+                                { fr->activeUnitsControl(); });
+        this->gf->trupsControl();
+        ////////////////////////////////////
+
+
+        needReturn = false;
+
+        Uint64 finishTick1 = SDL_GetTicks();
+        Uint64 deltaTime1 = finishTick1 - *startTick;
+
+        this->preDraw();
+        this->draw();
+    }
+}

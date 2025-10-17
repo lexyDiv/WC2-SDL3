@@ -1,4 +1,4 @@
-#include "getPotentialWayControl.cpp"
+#include "process.cpp"
 
 void Game::draw()
 {

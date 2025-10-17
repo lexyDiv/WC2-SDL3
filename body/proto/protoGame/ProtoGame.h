@@ -15,6 +15,7 @@ public:
     virtual void preDraw();
     virtual void fonMenuDraw();
     virtual void fractionsControl();
+    virtual void process(Uint64 *startTick){};
 
     vector<string> pathes{
         "levels/test_1.txt",

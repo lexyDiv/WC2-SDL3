@@ -1,10 +1,6 @@
 #include "get_G.cpp"
 
-bool hardReady = true;
-bool goWorkReady = true;
-bool dop_1Ready = true;
-bool needReturn = false;
-bool quit = false;
+
 
 ProtoObj *hzCell = nullptr;
 

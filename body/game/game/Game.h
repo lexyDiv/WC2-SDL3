@@ -14,4 +14,5 @@ class Game : public ProtoGame {
     void getPotentialWayControl() override;
     void getPotentialWayControl2() override;
     void getPotentialWayControl3() override;
+    void process(Uint64 *startTick) override;
 };

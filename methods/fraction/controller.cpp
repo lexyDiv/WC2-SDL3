@@ -69,5 +69,5 @@ void Fraction::controller()
         }
     }
     //  }
-    this->activeUnitsControl();
+   // this->activeUnitsControl();
 };
