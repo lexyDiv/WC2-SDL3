@@ -15,8 +15,16 @@ void Game::process(Uint64 *startTick)
         this->fractionsControl();
 
         //////////////////////////////////
+        this->cases.clear(); 
         this->fractions.forEach([](ProtoFraction *fr)
                                 { fr->activeUnitsControl(); });
+
+                                this->cases.forEach([](MoveCase *mc){
+                                    mc->moveCase();
+                                    delete mc;
+                                    mc = nullptr;
+                                });  
+
         this->gf->trupsControl();
         ////////////////////////////////////
 

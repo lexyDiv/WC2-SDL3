@@ -5,6 +5,7 @@ struct Water;
 struct AnimLines;
 class ProtoFraction;
 class ProtoUnitMenu;
+class ProtoObj;
 
 struct UnitPack
 {
@@ -12,12 +13,18 @@ struct UnitPack
     int bornCount = 0;
 };
 
+struct MoveCase
+{
+    function<void()> moveCase = []() {};
+};
+
 class ProtoObj
 {
 public:
+    bool closedOnCase = false;
+
     bool isPotentialWayComplite = true;
-    function<void()> moveCase = [this]() {};
-    virtual bool isActiveCheck () { return false; };
+    virtual bool isActiveCheck() { return false; };
 
     int deep = 1000;
 
