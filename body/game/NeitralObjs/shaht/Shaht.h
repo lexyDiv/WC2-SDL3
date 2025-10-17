@@ -13,6 +13,7 @@ class Shaht : public ProtoObj {
     void wellCome(ProtoObj *peon) override;
     void activeProg() override;
     bool isIValideOnWay(ProtoObj *unit) override;
+    bool isActiveCheck() override;
     MinData getPeonOutCell() override;
 
 };

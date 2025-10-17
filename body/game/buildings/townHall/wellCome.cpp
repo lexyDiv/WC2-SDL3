@@ -19,7 +19,7 @@ void TownHall::wellCome(ProtoObj *peon)
             if (!this->isActive)
             {
                 this->isActive = true;
-                this->fraction->activeBuildings.push(this);
+               // this->fraction->activeBuildings.push(this);
                 //this->cell->gf->activeShahts.push(this);
             }
         }

@@ -2,6 +2,12 @@
 
 void Shaht::activeProg()
 {
+    // this->isActive = this->isActiveCheck();
+    // if (!this->isActive)
+    // {
+    //     return;
+    // }
+
     this->potentialClients.forEach([this](ProtoObj *peon)
                                    {
                                        if (peon->inOutTimer < peon->inOutCount)
@@ -41,7 +47,7 @@ void Shaht::activeProg()
         }
         return false; });
 
-            for (int i = 0; i < this->outClients.length; i++)
+    for (int i = 0; i < this->outClients.length; i++)
     {
         ProtoObj *peon = this->outClients.getItem(i);
         if (!peon->inOutTimer)
@@ -73,14 +79,14 @@ void Shaht::activeProg()
                 MinData md = this->getPeonExtrimeOutCell();
                 ProtoObj *oc = md.cell;
                 peon->cell = oc;
-                peon->inOutCount = 0; 
+                peon->inOutCount = 0;
                 peon->x = peon->cell->x;
                 peon->y = peon->cell->y;
                 peon->drawIndexY = peon->y;
-                peon->inOutMashtabCount = 1; 
+                peon->inOutMashtabCount = 1;
                 peon->image = peon->fraction->nation.peon;
                 oc->groundUnit = peon;
-                                peon->gold = 100;
+                peon->gold = 100;
                 peon->profession = "g";
                 peon->image = peon->fraction->nation.peonWithGold;
             }
@@ -104,7 +110,7 @@ void Shaht::activeProg()
             peon->stendOnCell();
             peon->outHoldTimer = 30;
             peon->isActive = true;
-           // peon->fraction->activeUnits.push(peon);
+            // peon->fraction->activeUnits.push(peon);
         }
     };
 

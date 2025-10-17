@@ -1,10 +1,14 @@
-#include "getPeonOutCell.cpp"
+#include "isActiveCheck.cpp"
 
 bool ok = false;
 // int tt = 0;
 
 void TownHall::activeProg()
 {
+    this->isActive = this->isActiveCheck();
+    if (!this->isActive) {
+        return;
+    }
  
     if (this->createTimer)
     {
@@ -12,7 +16,7 @@ void TownHall::activeProg()
         if (!this->createTimer)
         {
             //  console.log("create peon");
-            if (this->fraction->peons.length < 30000) // 6000 crash
+            if (this->fraction->peons.length < 1000) // 6000 crash
             {
                 this->createTimer = 1;
             }

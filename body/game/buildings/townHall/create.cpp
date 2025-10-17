@@ -12,6 +12,7 @@ void TownHall::create(ProtoObj *cell)
      ProtoObj *centerCell = cell->bottom_right;
      this->cell = centerCell;
      this->cell->game->AllUnits.push(this);
+     this->fraction->AllLifeUnits.push(this);
 
      this->getContactAndExitCells(cell, exitCell, centerCell);
      this->getWellComeCells();
