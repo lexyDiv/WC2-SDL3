@@ -16,6 +16,7 @@ class ProtoObj
 {
 public:
     bool isPotentialWayComplite = true;
+  //  function<void()> moveCase = [this]() {};
 
     int deep = 1000;
 
@@ -54,9 +55,6 @@ public:
     virtual void getCurrentTargetCell4() {};
     double explored4 = 0.0;
     double procCurr4 = 0;
-
-
-
 
     /////////////////////////////////////////////////////////////////////////////////////////////////
 
