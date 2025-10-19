@@ -1,8 +1,16 @@
 #include "methods/deleter/process.cpp"
 
 int tik = 0;
-// bool hardReady = true;
-// bool goWorkReady = true;
+
+
+
+//  MoveCase *mc = new MoveCase;
+//     mc->moveCase = [peon](){
+
+                                      
+//                     };
+//     this->game->cases.push(mc);
+
 
 ProtoGame *game = new Game();
 

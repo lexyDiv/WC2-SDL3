@@ -12,7 +12,7 @@ void Game::getPotentialWayControl()
    if (!hold) {
     Uint64 finT = SDL_GetTicks();
     Uint64 delta = finT - startT;
-    console.log("delta : " + to_string(delta));
+   // console.log("delta : " + to_string(delta));
     startT = finT;
    }
 

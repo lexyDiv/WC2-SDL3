@@ -8,11 +8,16 @@ void GroundUnit::goWay()
             this->potentialWay.length &&
             this->wayIndex > 0)
         {
-            ProtoObj *nextCell = this->potentialWay.getItem(this->wayIndex - 1);
 
             MoveCase *mc = new MoveCase;
-            mc->moveCase = [this, nextCell]()
+            mc->moveCase = [this]()
             {
+
+            ProtoObj *nextCell = this->potentialWay.getItem(this->wayIndex - 1);
+
+                   while(nextCell->closedOnCase) {};
+                   nextCell->closedOnCase = true;
+
                 bool isNeedHold = this->isNeedHoldGoWay(nextCell);
                 if (this->isNextCellFreeToGoWay(nextCell) && !isNeedHold)
                 {
@@ -55,6 +60,7 @@ void GroundUnit::goWay()
                             if (this->profession != "")
                             {
                                 this->updateCurrentTarget();
+                                nextCell->closedOnCase = false;
                                 return;
                             }
                             this->getHandTarget(this->preTargetCell);
@@ -62,6 +68,7 @@ void GroundUnit::goWay()
                         }
                     }
                 }
+                nextCell->closedOnCase = false;
             };
             this->game->cases.push(mc);
         }
