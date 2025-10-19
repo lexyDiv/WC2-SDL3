@@ -3,21 +3,21 @@
 void Fraction::activeUnitsControl()
 {
 
-    this->activeBuildings.forEach([](ProtoObj *building)
-                                  { building->activeProg(); });
-    this->activeBuildings.filterSelf([](ProtoObj *building)
-                                     {
-        if (!building->clients.length &&   // pers function will here
-        !building->potentialClients.length &&
-        !building->outClients.length &&
-        building->isComplite &&
-        building->hp == building->hpMax &&
-        !building->createTimer &&
-        !building->updateTimer) {
-            building->isActive = false;
-            return true;
-        }
-        return false; });
+    // this->activeBuildings.forEach([](ProtoObj *building)
+    //                               { building->activeProg(); });
+    // this->activeBuildings.filterSelf([](ProtoObj *building)
+    //                                  {
+    //     if (!building->clients.length &&   // pers function will here
+    //     !building->potentialClients.length &&
+    //     !building->outClients.length &&
+    //     building->isComplite &&
+    //     building->hp == building->hpMax &&
+    //     !building->createTimer &&
+    //     !building->updateTimer) {
+    //         building->isActive = false;
+    //         return true;
+    //     }
+    //     return false; });
 
         this->AllLifeUnits.forEach([](ProtoObj *unit){
             if (unit->isActive) {

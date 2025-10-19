@@ -70,7 +70,9 @@ void GroundUnit::goWay()
                 }
                 nextCell->closedOnCase = false;
             };
-            this->game->cases.push(mc);
+            this->game->mute_push_cases.lock();
+            this->game->addCase(mc);
+            this->game->mute_push_cases.unlock();
         }
         else
         {

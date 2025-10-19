@@ -18,6 +18,12 @@ void dop_1()
 {
     while (!quit)
     {
+
+       if (!game->isUnitsActiveComplite2) {
+           game->unitsActive2();
+           game->isUnitsActiveComplite2 = true;
+       }
+
         dop_1Ready = false;
         if (!needReturn)
         {

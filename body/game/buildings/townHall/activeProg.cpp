@@ -29,8 +29,13 @@ void TownHall::activeProg()
             int ran = intRand(0, 10);
             peon->profession = ran ? "w" : "g";
             // peon->profession = "w";
+
+
             this->fraction->peons.push(peon);
             this->fraction->AllLifeUnits.push(peon);
+
+
+
             this->outClients.push(peon);
             //  if (this->cell->game->allPeons.length < this->cell->game->allPeons2.length)
             //  {
@@ -66,7 +71,9 @@ void TownHall::activeProg()
                                             peon->cell = nullptr;
                                             pc->closedOnCase = false;                  
                                      };
-                                      this->game->cases.push(mc);
+                                     this->game->mute_push_cases.lock();
+                                      this->game->addCase(mc);
+                                      this->game->mute_push_cases.unlock();
                                          
                                            peon->inOutTimer = 0;
                                            peon->animMashtab = peon->inOutMashtabMin;
@@ -179,5 +186,7 @@ void TownHall::activeProg()
         }
         return false; });
     };
-    this->game->cases.push(mc);
+    this->game->mute_push_cases.lock();
+    this->game->addCase(mc);
+    this->game->mute_push_cases.unlock();
 }

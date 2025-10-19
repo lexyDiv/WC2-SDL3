@@ -8,6 +8,19 @@ public:
     virtual void getPotentialWayControl3() {};
     virtual void getPotentialWayControl4() {};
 
+    ////////////////////////////////////////////  => cases
+    virtual void unitsActive() {};
+    virtual void unitsCases() {};
+    bool isUnitsActiveComplite = false;
+    bool isUnitsCasesComplite = false;
+    virtual void unitsActive2() {};
+    virtual void unitsCases2() {};
+    bool isUnitsActiveComplite2 = false;
+    bool isUnitsCasesComplite2 = false;
+    virtual void addCase(MoveCase *mc) {};
+    std::mutex mute_push_cases;
+    //////////////////////////////////////////////////////////  <= cases
+
     ProtoGame();
     virtual ~ProtoGame();
     virtual void create();

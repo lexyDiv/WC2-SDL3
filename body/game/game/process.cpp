@@ -16,19 +16,32 @@ void Game::process(Uint64 *startTick)
         this->gf->activeShahtsControl();
         
         this->cases.clear(); 
-        
-        //////////////////////////////////
-        this->fractions.forEach([](ProtoFraction *fr)
-                                { fr->activeUnitsControl(); });
 
+        //////////////////////////////////
+
+       this->fractions.forEach([](ProtoFraction *fr){
+        fr->AllLifeUnits.forEach([](ProtoObj *unit){
+            if (unit->isActive && unit->type == "building") {
+                unit->activeProg();
+            }
+        });
+       });
+
+        this->isUnitsActiveComplite2 = false;
+        this->unitsActive();
+        while(!this->isUnitsActiveComplite2) {};
+       // this->unitsActive2();
+        // this->fractions.forEach([](ProtoFraction *fr)
+        //                         { fr->activeUnitsControl(); });
+               //  console.log(to_string(this->cases.length));
                                 this->cases.forEach([](MoveCase *mc){
                                     mc->moveCase();
                                     delete mc;
                                     mc = nullptr;
                                 });  
-
-        this->gf->trupsControl();
         ////////////////////////////////////
+        this->gf->trupsControl();
+
 
 
         needReturn = false;

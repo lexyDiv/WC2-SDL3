@@ -103,7 +103,7 @@ void Fraction::create(ProtoGame *game, Nation &nation)
 
        townHall = new TownHall;
    townHall->fraction = this;
-   townHall->create(game->gf->field.getItem(110).getItem(20));
+   townHall->create(game->gf->field.getItem(225).getItem(220));
    this->fTownHoll.level_1_townHollsCount++;
    this->fTownHoll.townHolls.push(townHall);
    townHall->isComplite = true;
