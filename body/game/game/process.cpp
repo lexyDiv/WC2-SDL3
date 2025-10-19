@@ -4,18 +4,20 @@ void Game::process(Uint64 *startTick)
 {
     if (this->isGFComplite)
     {
-        needReturn = true;
+        this->objMenu->getCandidateCells();
+        this->fractionsControl();
+ 
+
+                   needReturn = true;
 
         while (!goWorkReady || !hardReady || !dop_1Ready)
         {
-        }
-
-        this->objMenu->getCandidateCells();
+        }  
         this->gf->activeShahtsControl();
-        this->fractionsControl();
-
-        //////////////////////////////////
+        
         this->cases.clear(); 
+        
+        //////////////////////////////////
         this->fractions.forEach([](ProtoFraction *fr)
                                 { fr->activeUnitsControl(); });
 
