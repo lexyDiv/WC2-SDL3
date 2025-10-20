@@ -9,7 +9,7 @@ void GroundUnit::goWay()
             this->wayIndex > 0)
         {
 
-  ProtoObj *nextCell = this->potentialWay.getItem(this->wayIndex - 1);
+  ProtoObj *nextCell = this->potentialWay.getItem(this->wayIndex - 1, "here");
 
             MoveCase *mc = new MoveCase(nextCell);
             mc->moveCase = [this, nextCell]()
