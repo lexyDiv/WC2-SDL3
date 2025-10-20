@@ -13,8 +13,13 @@ struct UnitPack
     int bornCount = 0;
 };
 
-struct MoveCase
-{
+class MoveCase
+{ 
+    public:
+    MoveCase(ProtoObj *cell) {
+        this->cell = cell;
+    }; 
+    ProtoObj *cell = nullptr;
     function<void()> moveCase = []() {};
 };
 
@@ -109,8 +114,8 @@ public:
     float y = 0.0f;
     float drawX = 0.0f;
     float drawY = 0.0f;
-    float ver = 0;
-    float hor = 0;
+    int ver = 0;
+    int hor = 0;
 
     int drawIndexY = 0;
     int animTakt = 0;

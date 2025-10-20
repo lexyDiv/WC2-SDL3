@@ -9,11 +9,11 @@ void GroundUnit::goWay()
             this->wayIndex > 0)
         {
 
-            MoveCase *mc = new MoveCase;
-            mc->moveCase = [this]()
-            {
+  ProtoObj *nextCell = this->potentialWay.getItem(this->wayIndex - 1);
 
-            ProtoObj *nextCell = this->potentialWay.getItem(this->wayIndex - 1);
+            MoveCase *mc = new MoveCase(nextCell);
+            mc->moveCase = [this, nextCell]()
+            {
 
                    while(nextCell->closedOnCase) {};
                    nextCell->closedOnCase = true;
