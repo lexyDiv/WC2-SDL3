@@ -21,11 +21,11 @@ void dop_1()
             game->isUnitsActiveComplite2 = true;
         }
 
-        // if (!game->isUnitsCasesComplite2)
-        // {
-        //     game->unitsCases2();
-        //     game->isUnitsCasesComplite2 = true;
-        // }
+        if (!game->isUnitsCasesComplite2)
+        {
+            game->unitsCases2();
+            game->isUnitsCasesComplite2 = true;
+        }
 
         dop_1Ready = false;
         if (!needReturn)

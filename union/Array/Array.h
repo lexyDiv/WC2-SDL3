@@ -1,7 +1,5 @@
 #include "in.h"
 
-
-
 using namespace std;
 
 class ProtoObj;
@@ -73,19 +71,43 @@ inline Array<T>::~Array()
 template <typename T>
 inline T Array<T>::getItem(int i)
 {
+    if (i < this->vec.size())
+    {
         return this->vec.at(i);
+    }
+    else
+    {
+        std::cout << "here 1" << std::endl;
+        return this->vec.at(this->vec.size() - 1);
+    }
 }
 
 template <typename T>
 inline T Array<T>::getItem2(int i)
 {
-    return this->vec[i];
+    if (i < this->vec.size())
+    {
+        return this->vec[i];
+    }
+    else
+    {
+        std::cout << "here 2" << std::endl;
+        return this->vec[this->vec.size() - 1];;
+    }
 }
 
 template <typename T>
 inline T &Array<T>::getItem3(int i)
 {
-    return *&this->vec[i];
+    if (i < this->vec.size())
+    {
+        return *&this->vec[i];
+    }
+    else
+    {
+        std::cout << "here 3" << std::endl;
+        return *&this->vec[this->vec.size() - 1];;
+    }
 }
 
 template <typename T>

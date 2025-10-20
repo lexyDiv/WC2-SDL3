@@ -34,17 +34,19 @@ bool GroundUnit::isNeedHoldGoWay(ProtoObj *nextCell)
     return true;
   }
 
+  ProtoObj *top = top;
+
   bool isCrox = (nextCell == this->cell->top_right &&
-                 ((this->cell->top->groundUnit && this->cell->top->groundUnit->isPotentialWayComplite &&
-                   !this->cell->top->groundUnit->isGetMyCell && this->cell->top->groundUnit->conor == this->unitMenu->conorTop_left) ||
+                 ((top && top->isPotentialWayComplite &&
+                   !top->isGetMyCell && top->conor == this->unitMenu->conorTop_left) ||
                   (this->cell->right->groundUnit && this->cell->right->groundUnit->isPotentialWayComplite &&
                    !this->cell->right->groundUnit->isGetMyCell &&
                    this->cell->right->groundUnit->conor == this->unitMenu->conorBottom_right))) ||
                         // 2
                         (nextCell == this->cell->top_left &&
-                         ((this->cell->top->groundUnit && this->cell->top->groundUnit->isPotentialWayComplite &&
-                           !this->cell->top->groundUnit->isGetMyCell &&
-                           this->cell->top->groundUnit->conor == this->unitMenu->conorTop_right) ||
+                         ((top && top->isPotentialWayComplite &&
+                           !top->isGetMyCell &&
+                           top->conor == this->unitMenu->conorTop_right) ||
                           (this->cell->left->groundUnit && this->cell->left->groundUnit->isPotentialWayComplite &&
                            !this->cell->left->groundUnit->isGetMyCell &&
                            this->cell->left->groundUnit->conor == this->unitMenu->conorBottom_left))) ||

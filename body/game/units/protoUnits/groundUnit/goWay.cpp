@@ -15,8 +15,8 @@ void GroundUnit::goWay()
             mc->moveCase = [this, nextCell]()
             {
 
-                   while(nextCell->closedOnCase) {};
-                   nextCell->closedOnCase = true;
+                //    while(nextCell->closedOnCase) {};
+                //    nextCell->closedOnCase = true;
 
                 bool isNeedHold = this->isNeedHoldGoWay(nextCell);
                 if (this->isNextCellFreeToGoWay(nextCell) && !isNeedHold)
@@ -60,7 +60,7 @@ void GroundUnit::goWay()
                             if (this->profession != "")
                             {
                                 this->updateCurrentTarget();
-                                nextCell->closedOnCase = false;
+                              //  nextCell->closedOnCase = false;
                                 return;
                             }
                             this->getHandTarget(this->preTargetCell);
@@ -68,7 +68,7 @@ void GroundUnit::goWay()
                         }
                     }
                 }
-                nextCell->closedOnCase = false;
+              //  nextCell->closedOnCase = false;
             };
             this->game->mute_push_cases.lock();
             this->game->addCase(mc);
