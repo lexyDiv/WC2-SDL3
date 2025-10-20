@@ -197,6 +197,6 @@ void Peon::getHandTarget(ProtoObj *cell)
     if (!this->isActive)
     {
         this->isActive = true;
-        this->fraction->activeUnits.push(this);
+       // this->fraction->activeUnits.push(this);
     }
 };

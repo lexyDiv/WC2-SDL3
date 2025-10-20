@@ -32,7 +32,7 @@ void Fraction::create(ProtoGame *game, Nation &nation)
    ////////////////////
    townHall->createTimer = 100;
    townHall->isActive = true;
-   this->activeBuildings.push(townHall);
+   //this->activeBuildings.push(townHall);
    ////////////////// townHall
 
     townHall = new TownHall;
@@ -45,7 +45,7 @@ void Fraction::create(ProtoGame *game, Nation &nation)
 
    townHall->createTimer = 100;
    townHall->isActive = true;
-   this->activeBuildings.push(townHall);
+   //this->activeBuildings.push(townHall);
 
 
 
@@ -59,7 +59,7 @@ void Fraction::create(ProtoGame *game, Nation &nation)
 
    townHall->createTimer = 100;
    townHall->isActive = true;
-   this->activeBuildings.push(townHall);
+   //this->activeBuildings.push(townHall);
 
 
        townHall = new TownHall;
@@ -72,7 +72,7 @@ void Fraction::create(ProtoGame *game, Nation &nation)
 
    townHall->createTimer = 100;
    townHall->isActive = true;
-   this->activeBuildings.push(townHall);
+   //this->activeBuildings.push(townHall);
 
 
           townHall = new TownHall;
@@ -85,7 +85,7 @@ void Fraction::create(ProtoGame *game, Nation &nation)
 
    townHall->createTimer = 100;
    townHall->isActive = true;
-   this->activeBuildings.push(townHall);
+   //this->activeBuildings.push(townHall);
 
 
              townHall = new TownHall;
@@ -98,7 +98,7 @@ void Fraction::create(ProtoGame *game, Nation &nation)
 
    townHall->createTimer = 100;
    townHall->isActive = true;
-   this->activeBuildings.push(townHall);
+   //this->activeBuildings.push(townHall);
 
 
        townHall = new TownHall;
@@ -111,7 +111,7 @@ void Fraction::create(ProtoGame *game, Nation &nation)
 
    townHall->createTimer = 100;
    townHall->isActive = true;
-   this->activeBuildings.push(townHall);
+   //this->activeBuildings.push(townHall);
 
 
 };

@@ -10,15 +10,15 @@ MinData TownHall::getPeonExtrimeOutCell()
     for (int i = 0; i < ol; i++)
     {
         ProtoObj *cell = this->exitCells.getItem(i);
-        while(cell->closedOnCase) {};
-        cell->closedOnCase = true;
+        //while(cell->closedOnCase) {};
+       // cell->closedOnCase = true;
         if (!cell->groundUnit)
         {
             md.cell = cell;
             md.index = i;
             return md;
         }
-        cell->closedOnCase = false;
+      //  cell->closedOnCase = false;
     }
 
     return md;

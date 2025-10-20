@@ -27,8 +27,8 @@ void TownHall::activeProg()
             peon->fraction = this->fraction;
             peon->createInside(this->cell);
             int ran = intRand(0, 10);
-            peon->profession = ran ? "w" : "g";
-            // peon->profession = "w";
+           // peon->profession = ran ? "w" : "g";
+             peon->profession = "w";
 
 
             this->fraction->peons.push(peon);
@@ -62,18 +62,18 @@ void TownHall::activeProg()
                                        {
 
                                            this->clients.push(peon);
-                                            MoveCase *mc = new MoveCase;
-                                            mc->moveCase = [peon](){
-                                            while(peon->cell->closedOnCase) {};
+                                           // MoveCase *mc = new MoveCase;
+                                          //  mc->moveCase = [peon](){
+                                           // while(peon->cell->closedOnCase) {};
                                             ProtoObj *pc = peon->cell;
-                                            peon->cell->closedOnCase = true;
+                                          //  peon->cell->closedOnCase = true;
                                             peon->cell->groundUnit = nullptr;
                                             peon->cell = nullptr;
-                                            pc->closedOnCase = false;                  
-                                     };
-                                     this->game->mute_push_cases.lock();
-                                      this->game->addCase(mc);
-                                      this->game->mute_push_cases.unlock();
+                                          //  pc->closedOnCase = false;                  
+                                    // };
+                                    // this->game->mute_push_cases.lock();
+                                    //  this->game->addCase(mc);
+                                    //  this->game->mute_push_cases.unlock();
                                          
                                            peon->inOutTimer = 0;
                                            peon->animMashtab = peon->inOutMashtabMin;
@@ -113,9 +113,9 @@ void TownHall::activeProg()
         }
         return false; });
 
-    MoveCase *mc = new MoveCase;
-    mc->moveCase = [this]()
-    {
+    // MoveCase *mc = new MoveCase;
+    // mc->moveCase = [this]()
+    // {
         for (int i = 0; i < this->outClients.length; i++)
         {
             ProtoObj *peon = this->outClients.getItem(i);
@@ -139,7 +139,7 @@ void TownHall::activeProg()
                     peon->inOutMashtabCount = (1 - peon->inOutMashtabMin) / peon->inOutCount;
                     peon->image = peon->fraction->nation.peon;
                     oc->groundUnit = peon;
-                    oc->closedOnCase = false;
+                   // oc->closedOnCase = false;
                 }
                 else
                 {
@@ -153,7 +153,7 @@ void TownHall::activeProg()
                     peon->inOutMashtabCount = 1;
                     peon->image = peon->fraction->nation.peon;
                     oc->groundUnit = peon;
-                    oc->closedOnCase = false;
+                   // oc->closedOnCase = false;
                 }
             }
 
@@ -185,8 +185,8 @@ void TownHall::activeProg()
             return true;
         }
         return false; });
-    };
-    this->game->mute_push_cases.lock();
-    this->game->addCase(mc);
-    this->game->mute_push_cases.unlock();
+  // };
+    // this->game->mute_push_cases.lock();
+    // this->game->addCase(mc);
+    // this->game->mute_push_cases.unlock();
 }

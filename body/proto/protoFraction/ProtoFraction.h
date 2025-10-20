@@ -51,9 +51,10 @@ class ProtoFraction {
     int level = 0;
     Array<ProtoObj *> units;
     Array<ProtoObj *> AllLifeUnits;
+    Array<ProtoObj *> allBuildings;
    // Array<Order*> orders;
-    Array<ProtoObj*> activeUnits;
-    Array<ProtoObj *> activeBuildings;
+  //  Array<ProtoObj*> activeUnits;
+  //  Array<ProtoObj *> activeBuildings;
     ProtoGame *game = nullptr;
     Array<ProtoObj *> peons;
     Array<ProtoObj *> peonsOnWood;

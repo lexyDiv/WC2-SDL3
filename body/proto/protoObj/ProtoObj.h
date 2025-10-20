@@ -25,6 +25,7 @@ public:
 
     bool isPotentialWayComplite = true;
     virtual bool isActiveCheck() { return false; };
+   // std::mutex mute_case;
 
     int deep = 1000;
 

@@ -5,7 +5,7 @@ void Game::process(Uint64 *startTick)
     if (this->isGFComplite)
     {
         this->objMenu->getCandidateCells();
-        this->fractionsControl();
+        
  
 
                    needReturn = true;
@@ -13,23 +13,31 @@ void Game::process(Uint64 *startTick)
         while (!goWorkReady || !hardReady || !dop_1Ready)
         {
         }  
+
+this->cases.clear(); 
+
+        this->fractionsControl();
         this->gf->activeShahtsControl();
         
-        this->cases.clear(); 
+        
 
         //////////////////////////////////
 
-       this->fractions.forEach([](ProtoFraction *fr){
-        fr->AllLifeUnits.forEach([](ProtoObj *unit){
-            if (unit->isActive && unit->type == "building") {
-                unit->activeProg();
-            }
-        });
-       });
+    //    this->fractions.forEach([](ProtoFraction *fr){
+    //     fr->AllLifeUnits.forEach([](ProtoObj *unit){
+    //         if (unit->isActive && unit->type == "building") {
+    //             unit->activeProg();
+    //         }
+    //     });
+    //    });
 
         this->isUnitsActiveComplite2 = false;
         this->unitsActive();
         while(!this->isUnitsActiveComplite2) {};
+
+        // this->isUnitsCasesComplite2 = false;
+        // this->unitsCases();
+        // while(!this->isUnitsCasesComplite2) {};
        // this->unitsActive2();
         // this->fractions.forEach([](ProtoFraction *fr)
         //                         { fr->activeUnitsControl(); });

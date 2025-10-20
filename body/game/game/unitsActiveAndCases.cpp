@@ -13,9 +13,7 @@ void Game::unitsActive()
         for (int k = 0; k < fraction->AllLifeUnits.length; k += 2)
         {
             ProtoObj *unit = fraction->AllLifeUnits.getItem(k);
-            if (unit->isActive
-                 && unit->type != "building"
-                )
+            if (unit->isActive)
             {
                 unit->activeProg();
             }
@@ -38,9 +36,7 @@ void Game::unitsActive2()
         for (int k = 1; k < fraction->AllLifeUnits.length; k += 2)
         {
             ProtoObj *unit = fraction->AllLifeUnits.getItem(k);
-            if (unit->isActive
-                 && unit->type != "building"
-                )
+            if (unit->isActive)
             {
                unit->activeProg();
             //  console.log("here");

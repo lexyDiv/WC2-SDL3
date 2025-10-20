@@ -2,15 +2,11 @@
 
 int tik = 0;
 
-
-
 //  MoveCase *mc = new MoveCase;
 //     mc->moveCase = [peon](){
 
-                                      
 //                     };
 //     this->game->cases.push(mc);
-
 
 ProtoGame *game = new Game();
 
@@ -19,10 +15,17 @@ void dop_1()
     while (!quit)
     {
 
-       if (!game->isUnitsActiveComplite2) {
-           game->unitsActive2();
-           game->isUnitsActiveComplite2 = true;
-       }
+        if (!game->isUnitsActiveComplite2)
+        {
+            game->unitsActive2();
+            game->isUnitsActiveComplite2 = true;
+        }
+
+        // if (!game->isUnitsCasesComplite2)
+        // {
+        //     game->unitsCases2();
+        //     game->isUnitsCasesComplite2 = true;
+        // }
 
         dop_1Ready = false;
         if (!needReturn)
@@ -30,7 +33,7 @@ void dop_1()
             game->getPotentialWayControl3();
         }
         dop_1Ready = true;
-         this_thread::sleep_for(chrono::nanoseconds(1));
+        this_thread::sleep_for(chrono::nanoseconds(1));
     }
 }
 
@@ -111,7 +114,7 @@ int main()
             ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT);
             ctx.FillRect(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT, "white");
 
-              game->process(&startTick);
+            game->process(&startTick);
 
             listenner(quit);
             console.proc(mouse.x, mouse.y, mouse.leftKey);

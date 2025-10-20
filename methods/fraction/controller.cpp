@@ -70,4 +70,12 @@ void Fraction::controller()
     }
     //  }
    // this->activeUnitsControl();
+
+       this->allBuildings.forEach([](ProtoObj *building){
+            if (building->isActive) {
+                building->activeProg();
+            }
+        });
+
+
 };
