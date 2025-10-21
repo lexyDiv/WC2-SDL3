@@ -11,6 +11,7 @@ class ProtoGameField
 {
 public:
 
+int fieldMidIndex = 0;
 Array<int> deeps;
 
     virtual void exploreNewCellAndAddToOpenArr(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell) {};

@@ -39,9 +39,22 @@ void Game::process(Uint64 *startTick)
         };
         this->cases.forEach([](MoveCase *mc)
                             {
-                                delete mc;
+                                if (mc) {
+                                    if (!mc->isComplite) {
+                                        mc->moveCase();
+                                    }
+                                    //delete mc;
+                                // mc = nullptr;
+                                } });
+
+                                    this->cases.forEach([](MoveCase *mc)
+                            {
+                                if (mc) {
+            
+                                    delete mc;
                                  mc = nullptr;
-                            });
+                                } });
+                                
         // this->unitsActive2();
         // this->fractions.forEach([](ProtoFraction *fr)
         //                         { fr->activeUnitsControl(); });

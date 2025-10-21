@@ -5,6 +5,7 @@ void GameField::create()
 {
     Array<string> array = readMap(&this->path);
     console.log(to_string(array.length));
+    this->fieldMidIndex = array.length / 2;
     this->deeps.push(500);
     this->deeps.push(1000);
     this->deeps.push(2000);

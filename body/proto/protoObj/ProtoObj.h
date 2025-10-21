@@ -20,6 +20,7 @@ class MoveCase
         this->cell = cell;
     }; 
     ProtoObj *cell = nullptr;
+    bool isComplite = false;
     function<void()> moveCase = []() {};
 };
 
