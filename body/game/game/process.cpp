@@ -49,7 +49,8 @@ void Game::process(Uint64 *startTick)
 
         Uint64 finishTick = SDL_GetTicks();
         Uint64 deltaTime = finishTick - *startTick;
-        console.log("delta : " + to_string(deltaTime));
+       // console.log("delta : " + to_string(deltaTime));
+       //tiks.push(deltaTime);
 
         this->preDraw();
         this->draw();
