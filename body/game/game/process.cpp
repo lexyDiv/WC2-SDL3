@@ -7,7 +7,7 @@ void Game::process(Uint64 *startTick)
         this->objMenu->getCandidateCells();
 
         needReturn = true;
-
+        *startTick = SDL_GetTicks();
         while (!goWorkReady || !hardReady || !dop_1Ready)
         {
         }
@@ -16,16 +16,6 @@ void Game::process(Uint64 *startTick)
 
         this->fractionsControl();
         this->gf->activeShahtsControl();
-
-        //////////////////////////////////
-
-        //    this->fractions.forEach([](ProtoFraction *fr){
-        //     fr->AllLifeUnits.forEach([](ProtoObj *unit){
-        //         if (unit->isActive && unit->type == "building") {
-        //             unit->activeProg();
-        //         }
-        //     });
-        //    });
 
         this->isUnitsActiveComplite2 = false;
         this->unitsActive();
@@ -37,40 +27,29 @@ void Game::process(Uint64 *startTick)
         while (!this->isUnitsCasesComplite2)
         {
         };
+
         this->cases.forEach([](MoveCase *mc)
                             {
                                 if (mc) {
                                     if (!mc->isComplite) {
                                         mc->moveCase();
                                     }
-                                    //delete mc;
-                                // mc = nullptr;
                                 } });
 
-                                    this->cases.forEach([](MoveCase *mc)
+        this->cases.forEach([](MoveCase *mc)
                             {
                                 if (mc) {
-            
                                     delete mc;
                                  mc = nullptr;
                                 } });
-                                
-        // this->unitsActive2();
-        // this->fractions.forEach([](ProtoFraction *fr)
-        //                         { fr->activeUnitsControl(); });
-        //  console.log(to_string(this->cases.length));
-        // this->cases.forEach([](MoveCase *mc){
-        //     mc->moveCase();
-        //     delete mc;
-        //     mc = nullptr;
-        // });
-        ////////////////////////////////////
+
         this->gf->trupsControl();
 
         needReturn = false;
 
-        Uint64 finishTick1 = SDL_GetTicks();
-        Uint64 deltaTime1 = finishTick1 - *startTick;
+        Uint64 finishTick = SDL_GetTicks();
+        Uint64 deltaTime = finishTick - *startTick;
+        console.log("delta : " + to_string(deltaTime));
 
         this->preDraw();
         this->draw();
