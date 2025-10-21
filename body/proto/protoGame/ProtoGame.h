@@ -18,6 +18,7 @@ public:
     bool isUnitsActiveComplite2 = false;
     bool isUnitsCasesComplite2 = false;
     virtual void addCase(MoveCase *mc) {};
+    Array<ProtoObj *> midUnits;
     std::mutex mute_push_cases;
     //////////////////////////////////////////////////////////  <= cases
 

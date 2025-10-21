@@ -12,7 +12,8 @@ void Game::process(Uint64 *startTick)
         {
         }
 
-        this->cases.clear();
+       // this->cases.clear();
+       this->midUnits.clear();
 
         this->fractionsControl();
         this->gf->activeShahtsControl();
@@ -22,26 +23,31 @@ void Game::process(Uint64 *startTick)
         while (!this->isUnitsActiveComplite2)
         {
         };
-        this->isUnitsCasesComplite2 = false;
-        this->unitsCases();
-        while (!this->isUnitsCasesComplite2)
-        {
-        };
+        this->midUnits.forEach([](ProtoObj *unit){
+            if (unit->isActive) {
+                unit->activeProg();
+            }
+        });
+        // this->isUnitsCasesComplite2 = false;
+        // this->unitsCases();
+        // while (!this->isUnitsCasesComplite2)
+        // {
+        // };
 
-        this->cases.forEach([](MoveCase *mc)
-                            {
-                                if (mc) {
-                                    if (!mc->isComplite) {
-                                        mc->moveCase();
-                                    }
-                                } });
+        // this->cases.forEach([](MoveCase *mc)
+        //                     {
+        //                         if (mc) {
+        //                             if (!mc->isComplite) {
+        //                                 mc->moveCase();
+        //                             }
+        //                         } });
 
-        this->cases.forEach([](MoveCase *mc)
-                            {
-                                if (mc) {
-                                    delete mc;
-                                 mc = nullptr;
-                                } });
+        // this->cases.forEach([](MoveCase *mc)
+        //                     {
+        //                         if (mc) {
+        //                             delete mc;
+        //                          mc = nullptr;
+        //                         } });
 
         this->gf->trupsControl();
 
@@ -50,7 +56,7 @@ void Game::process(Uint64 *startTick)
         Uint64 finishTick = SDL_GetTicks();
         Uint64 deltaTime = finishTick - *startTick;
        // console.log("delta : " + to_string(deltaTime));
-       //tiks.push(deltaTime);
+       tiks.push(deltaTime);
 
         this->preDraw();
         this->draw();

@@ -11,9 +11,9 @@ void GroundUnit::goWay()
 
   ProtoObj *nextCell = this->potentialWay.getItem(this->wayIndex - 1, "here");
 
-            MoveCase *mc = new MoveCase(nextCell);
-            mc->moveCase = [this, nextCell]()
-            {
+            // MoveCase *mc = new MoveCase(nextCell);
+            // mc->moveCase = [this, nextCell]()
+            // {
 
                 //    while(nextCell->closedOnCase) {};
                 //    nextCell->closedOnCase = true;
@@ -69,10 +69,10 @@ void GroundUnit::goWay()
                     }
                 }
               //  nextCell->closedOnCase = false;
-            };
-            this->game->mute_push_cases.lock();
-            this->game->addCase(mc);
-            this->game->mute_push_cases.unlock();
+          //  };
+            // this->game->mute_push_cases.lock();
+            // this->game->addCase(mc);
+            // this->game->mute_push_cases.unlock();
         }
         else
         {
