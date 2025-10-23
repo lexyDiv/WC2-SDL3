@@ -51,7 +51,7 @@ Array<int> deeps;
 
 
     virtual void exploreNewCellAndAddToOpenArr4(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell) {};
-    virtual void getPotentialWay4(ProtoObj *unit) {};
+    virtual void getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDeltaTime) {};
     virtual int get_G4(ProtoObj *cell, ProtoObj *potentialCell) { return 0; };
     virtual int get_H4(ProtoObj *potentialCell, ProtoObj *finishCell) { return 0; };
     virtual void potentialWayCreate4(ProtoObj *unit, ProtoObj *finalCell) {};

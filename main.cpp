@@ -48,7 +48,6 @@ void hard()
             game->unitsActiveZone(game->gf->thread_6_postIndex, false);
             game->isUnitsActiveComplite6 = true;
         }
-        // Uint64 startTick = SDL_GetTicks();
         hardReady = false;
 
         if (game->isGFComplite &&
@@ -58,10 +57,6 @@ void hard()
         }
 
         hardReady = true;
-
-        //  Uint64 finishTick = SDL_GetTicks();
-        //     console.log("delta : " + to_string(finishTick - startTick));
-
         this_thread::sleep_for(chrono::nanoseconds(1));
     }
 }
@@ -81,13 +76,7 @@ void goWork()
         goWorkReady = false;
         if (!needReturn)
         {
-            Uint64 startTick = SDL_GetTicks();
             game->getPotentialWayControl();
-            Uint64 finishTick = SDL_GetTicks();
-            if (finishTick - startTick)
-            {
-                // console.log("delta HARD : " + to_string(finishTick - startTick));
-            }
         }
         goWorkReady = true;
         this_thread::sleep_for(chrono::nanoseconds(1));
@@ -126,7 +115,7 @@ int main()
             ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT);
             ctx.FillRect(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT, "white");
 
-            game->process(&startTick);
+            game->process(&startTick, &optimalDeltaTime);
 
             listenner(quit);
             console.proc(mouse.x, mouse.y, mouse.leftKey);

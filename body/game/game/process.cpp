@@ -1,13 +1,12 @@
 #include "getPotentialWayControl.cpp"
 
-void Game::process(Uint64 *startTick)
+void Game::process(Uint64 *startTick, int *optimalDeltaTime)
 {
     if (this->isGFComplite)
     {
         this->objMenu->getCandidateCells();
 
         needReturn = true;
-        *startTick = SDL_GetTicks();
         while (!goWorkReady || !hardReady || !dop_1Ready)
         {
         }
@@ -41,6 +40,8 @@ void Game::process(Uint64 *startTick)
         Uint64 deltaTime = finishTick - *startTick;
         // console.log("delta : " + to_string(deltaTime));
         tiks.push(deltaTime);
+
+        this->getPotentialWayControl4(startTick, optimalDeltaTime);
 
         this->preDraw();
         this->draw();

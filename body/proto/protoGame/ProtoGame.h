@@ -6,7 +6,7 @@ public:
   virtual void getPotentialWayControl();
   virtual void getPotentialWayControl2() {};
   virtual void getPotentialWayControl3() {};
-  virtual void getPotentialWayControl4() {};
+  virtual void getPotentialWayControl4(Uint64 *mainTik, int *optimalDeltaTime) {};
 
   ////////////////////////////////////////////  => cases
   virtual void unitsActiveZone(int index, bool isFinal) {};
@@ -28,7 +28,7 @@ public:
   virtual void preDraw();
   virtual void fonMenuDraw();
   virtual void fractionsControl();
-  virtual void process(Uint64 *startTick) {};
+  virtual void process(Uint64 *startTick, int *optimalDeltaTime) {};
 
   vector<string> pathes{
       "levels/test_1.txt",

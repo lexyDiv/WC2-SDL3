@@ -352,7 +352,7 @@ void GameField::getPotentialWay3(ProtoObj *unit)
 //////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-void GameField::getPotentialWay4(ProtoObj *unit)
+void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDeltaTime)
 {
 
     unit->getCurrentTargetCell4();
@@ -390,10 +390,11 @@ void GameField::getPotentialWay4(ProtoObj *unit)
         while (true)
         {
 
-            if (needReturn)
-            {
-                return;
-            }
+        Uint64 controlTime = SDL_GetTicks();
+        if (controlTime - *mainTik >= *optimalDeltaTime - 2)
+        {
+            return;
+        }
 
 
             iter++;
