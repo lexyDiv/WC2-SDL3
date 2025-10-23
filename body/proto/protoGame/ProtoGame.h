@@ -9,20 +9,15 @@ public:
   virtual void getPotentialWayControl4() {};
 
   ////////////////////////////////////////////  => cases
-  virtual void unitsActive() {};
+  virtual void unitsActiveZone(int index, bool isFinal) {};
+
   bool isUnitsActiveComplite = false;
-  virtual void unitsActive2() {};
   bool isUnitsActiveComplite2 = false;
-  virtual void unitsActive3() {};
   bool isUnitsActiveComplite3 = false;
-  virtual void unitsActive4() {};
   bool isUnitsActiveComplite4 = false;
-  Array<ProtoObj *> midUnits;
-  bool isUnitsActiveComplite_post1 = false;
-  Array<ProtoObj *> midUnits2;
-  bool isUnitsActiveComplite_post2 = false;
-  Array<ProtoObj *> midUnits3;
-  bool isUnitsActiveComplite_post3 = false;
+  bool isUnitsActiveComplite5 = false;
+  bool isUnitsActiveComplite6 = false;
+  bool isUnitsActiveComplite7 = false;
 
   //////////////////////////////////////////////////////////  <= cases
 

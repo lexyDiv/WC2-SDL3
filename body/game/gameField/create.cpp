@@ -7,10 +7,14 @@ void GameField::create()
     console.log(to_string(array.length));
     this->fieldMidIndex = array.length / 2;
     ///////////////////////
-    this->threadStep = array.length / 4;
-    this->thread_1_postIndex = this->threadStep;
+    this->threadStep = array.length / 7;
+    this->thread_1_postIndex = 0;
     this->thread_2_postIndex = this->thread_1_postIndex + this->threadStep;
     this->thread_3_postIndex = this->thread_2_postIndex + this->threadStep;
+    this->thread_4_postIndex = this->thread_3_postIndex + this->threadStep;
+    this->thread_5_postIndex = this->thread_4_postIndex + this->threadStep;
+    this->thread_6_postIndex = this->thread_5_postIndex + this->threadStep;
+    this->thread_7_postIndex = this->thread_6_postIndex + this->threadStep;
     /////////////////////////
     this->deeps.push(500);
     this->deeps.push(1000);

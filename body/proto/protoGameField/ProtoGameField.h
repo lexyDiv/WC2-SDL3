@@ -17,6 +17,10 @@ int threadStep = 0;
 int thread_1_postIndex = 0;
 int thread_2_postIndex = 0;
 int thread_3_postIndex = 0;
+int thread_4_postIndex = 0;
+int thread_5_postIndex = 0;
+int thread_6_postIndex = 0;
+int thread_7_postIndex = 0;
 
 
 Array<int> deeps;

@@ -2,11 +2,6 @@
 
 int tik = 0;
 
-//  MoveCase *mc = new MoveCase;
-//     mc->moveCase = [peon](){
-
-//                     };
-//     this->game->cases.push(mc);
 
 ProtoGame *game = new Game();
 
@@ -15,17 +10,17 @@ void dop_1()
     while (!quit)
     {
 
-        if (!game->isUnitsActiveComplite2)
+        if (game->isGFComplite && !game->isUnitsActiveComplite2)
         {
-            game->unitsActive2();
+            game->unitsActiveZone(game->gf->thread_3_postIndex, false);
             game->isUnitsActiveComplite2 = true;
         }
 
-        // if (!game->isUnitsCasesComplite2)
-        // {
-        //     game->unitsCases2();
-        //     game->isUnitsCasesComplite2 = true;
-        // }
+        if (game->isGFComplite && !game->isUnitsActiveComplite5)
+        {
+            game->unitsActiveZone(game->gf->thread_4_postIndex, false);
+            game->isUnitsActiveComplite5 = true;
+        }
 
         dop_1Ready = false;
         if (!needReturn)
@@ -42,6 +37,17 @@ void hard()
 
     while (!quit)
     {
+        if (game->isGFComplite && !game->isUnitsActiveComplite3)
+        {
+            game->unitsActiveZone(game->gf->thread_5_postIndex, false);
+            game->isUnitsActiveComplite3 = true;
+        }
+
+        if (game->isGFComplite && !game->isUnitsActiveComplite6)
+        {
+            game->unitsActiveZone(game->gf->thread_6_postIndex, false);
+            game->isUnitsActiveComplite6 = true;
+        }
         // Uint64 startTick = SDL_GetTicks();
         hardReady = false;
 
@@ -66,6 +72,12 @@ void goWork()
 
     while (!quit)
     {
+        if (!game->isUnitsActiveComplite4)
+        {
+            game->unitsActiveZone(game->gf->thread_7_postIndex, true);
+            game->isUnitsActiveComplite4 = true;
+        }
+
         goWorkReady = false;
         if (!needReturn)
         {
@@ -121,10 +133,6 @@ int main()
 
             console.draw();
             ctx.End();
-            //    }
-
-            // needReturn = false;
-            // this_thread::sleep_for(chrono::milliseconds(140));
         }
         else
         {

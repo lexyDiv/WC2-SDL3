@@ -17,7 +17,7 @@ void TownHall::activeProg()
         if (!this->createTimer)
         {
             //  console.log("create peon");
-            if (this->fraction->peons.length < 6000) // 6000 crash
+            if (this->fraction->peons.length < 30000) // 6000 crash
             {
                 this->createTimer = 1;
             }
@@ -30,21 +30,10 @@ void TownHall::activeProg()
            // peon->profession = ran ? "w" : "g";
              peon->profession = "w";
 
-
             this->fraction->peons.push(peon);
             this->fraction->AllLifeUnits.push(peon);
-
-
-
             this->outClients.push(peon);
-            //  if (this->cell->game->allPeons.length < this->cell->game->allPeons2.length)
-            //  {
             this->cell->game->allPeons.push(peon);
-            //  }
-            // else
-            // {
-            //     this->cell->game->allPeons2.push(peon);
-            // }
         }
     }
 
