@@ -14,6 +14,7 @@ void Peon::getHandTarget(ProtoObj *cell)
 
     int rnd = intRand(0, this->gf->deeps.length);
     this->deep = this->gf->deeps.getItem(rnd);
+    this->deep = 100;
    // console.log(to_string(this->deep));
 
     if (cell->groundUnit)
