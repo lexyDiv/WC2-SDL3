@@ -114,3 +114,36 @@ void GameField::exploreNewCellAndAddToOpenArr3(ProtoObj *unit, ProtoObj *fatherC
     }
   }
 }
+
+void GameField::exploreNewCellAndAddToOpenArr4(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell)
+{
+  if (potentialCell->explored4 != this->createCount4)
+  {
+    if (potentialCell->createCountData4 == this->createCount4)
+    {
+      int G4 = this->get_G4(fatherCell, potentialCell) + fatherCell->G4;
+      int F4 = G4 + potentialCell->H4;
+      if (potentialCell->F4 > F4)
+      {
+        potentialCell->wayFather4 = fatherCell;
+        potentialCell->G4 = G4;
+        potentialCell->F4 = F4;
+      }
+    }
+    else if (
+        unit->isNewCellOnGetWayValide(potentialCell))
+    {
+      potentialCell->wayFather4 = fatherCell;
+
+      potentialCell->createCountData4 = this->createCount4;
+      int G4 = this->get_G4(fatherCell, potentialCell);
+      int H4 = this->get_H4(potentialCell, unit->targetCell);
+
+      potentialCell->G4 = fatherCell ? G4 + fatherCell->G4 : G4;
+      potentialCell->H4 = H4;
+      potentialCell->F4 = potentialCell->G4 + potentialCell->H4;
+
+      this->openArr4.push(potentialCell);
+    }
+  }
+}

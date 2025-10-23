@@ -92,6 +92,14 @@ public:
     void fieldClick() override;
     void fieldClickRight() override;
     /////////// => get potential Way methods
+
+    void getPotentialWay4(ProtoObj* unit) override;
+    void exploreNewCellAndAddToOpenArr4(ProtoObj *unit, ProtoObj* fatherCell, ProtoObj *potentialCell) override;
+    int get_G4(ProtoObj *cell, ProtoObj *potentialCell) override;
+    int get_H4(ProtoObj *potentialCell, ProtoObj* finishCell) override;
+    void potentialWayCreate4(ProtoObj *unit, ProtoObj *finalCell) override;
+
+
     void getPotentialWay(ProtoObj* unit) override;
     void exploreNewCellAndAddToOpenArr(ProtoObj *unit, ProtoObj* fatherCell, ProtoObj *potentialCell) override;
     int get_G(ProtoObj *cell, ProtoObj *potentialCell) override;

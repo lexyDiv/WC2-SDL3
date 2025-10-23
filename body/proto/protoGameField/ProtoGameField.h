@@ -126,9 +126,11 @@ Array<int> deeps;
     double createCount = 0.0;
     double createCount2 = 0.0;
     double createCount3 = 0.0;
+    double createCount4 = 0.0;
     double procCurr = 0.0;
     double procCurr2 = 0.0;
     double procCurr3 = 0.0;
+    double procCurr4 = 0.0;
 
     // this->miniMap, 0, 0, this->gabarit, this->gabarit, 732, 100, 285, 285
     ////////////////////////////// => miniMap
@@ -153,6 +155,7 @@ Array<int> deeps;
     Array<ProtoObj *> openArr;
     Array<ProtoObj *> openArr2;
     Array<ProtoObj *> openArr3;
+    Array<ProtoObj *> openArr4;
     Array<Array<ProtoObj *>> exp;
 
     // bool isQuick = false;

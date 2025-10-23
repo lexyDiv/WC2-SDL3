@@ -348,3 +348,119 @@ void GameField::getPotentialWay3(ProtoObj *unit)
         }
     }
 };
+
+//////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+void GameField::getPotentialWay4(ProtoObj *unit)
+{
+
+    unit->getCurrentTargetCell4();
+
+    if (
+        unit->hp > 0)
+    {
+
+        this->createCount4 += 0.001;
+        if (this->createCount4 >= 100000000)
+        {
+            this->createCount4 = 0;
+            console.log("default");
+        }
+        unit->cell->createCountData4 = this->createCount4;
+        this->openArr4.clear();
+        this->min_F_cell4 = unit->cell;
+        this->min_F_cell4->F4 = 0;
+        this->min_F_cell4->H4 = 0;
+        this->min_F_cell4->G4 = 0;
+        this->globalMin_H_cell4 = nullptr;
+
+        int iter = 0;
+
+        ///////////////////////////  poka tak!
+        unit->cell->aroundCells.forEach([this, unit](ProtoObj *cell)
+                                        {
+            ProtoObj *gu = cell->groundUnit;
+            if (gu
+            && gu != unit->targetCell->groundUnit
+            ) {
+                cell->explored4 = this->createCount4;
+            } });
+
+        while (true)
+        {
+
+            if (needReturn)
+            {
+                return;
+            }
+
+
+            iter++;
+            MinData md;
+
+            if ((unit->orderOnWay && !unit->orderOnWay->isComplite))
+            {
+                unit->isPotentialWayComplite = true;
+                return;
+            }
+
+            for (int i = 0; i < this->min_F_cell4->aroundCells.length; i++)
+            {
+                ProtoObj *pc = this->min_F_cell4->aroundCells.getItem(i);
+                this->exploreNewCellAndAddToOpenArr4(unit, this->min_F_cell4, pc);
+            }
+
+            if (this->openArr4.length && iter < unit->deep)
+            {
+                int index = this->openArr4.length - 1;
+                md.cell = this->openArr4.getItem(this->openArr4.length - 1);
+                md.index = index;
+                for (int i = index; i >= 0; i--)
+                {
+                    ProtoObj *cell = this->openArr4.getItem(i);
+                    if (md.cell->F4 >= cell->F4)
+                    {
+                        md.cell = cell;
+                        md.index = i;
+                        if (cell->F4 < this->min_F_cell4->F4)
+                        {
+                            break;
+                        }
+                    }
+                }
+                this->openArr4.splice(md.index, 1);
+
+                this->min_F_cell4 = md.cell;
+                this->min_F_cell4->explored4 = this->createCount4;
+                if (!this->globalMin_H_cell4 || this->globalMin_H_cell4->H4 > this->min_F_cell4->H4)
+                {
+                    this->globalMin_H_cell4 = this->min_F_cell4;
+                }
+            }
+            else
+            {
+                unit->isPotentialWayComplite = true;
+                if (!this->globalMin_H_cell4)
+                {
+                    unit->isPotentialWayComplite = true;
+                }
+                else
+                {
+                    this->potentialWayCreate4(unit, this->globalMin_H_cell4);
+                    unit->targetCell = this->globalMin_H_cell4;
+                }
+                return;
+            }
+
+            ///////////////////////////////////////////////////////
+
+            if (unit->isOnGetPotentialWayGetTarget(this->min_F_cell4))
+            {
+                this->potentialWayCreate4(unit, this->min_F_cell4);
+
+                break;
+            }
+        }
+    }
+};
