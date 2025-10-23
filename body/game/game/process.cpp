@@ -39,7 +39,7 @@ void Game::process(Uint64 *startTick, int *optimalDeltaTime)
         Uint64 finishTick = SDL_GetTicks();
         Uint64 deltaTime = finishTick - *startTick;
         // console.log("delta : " + to_string(deltaTime));
-        tiks.push(deltaTime);
+       // tiks.push(deltaTime);
 
         this->getPotentialWayControl4(startTick, optimalDeltaTime);
 

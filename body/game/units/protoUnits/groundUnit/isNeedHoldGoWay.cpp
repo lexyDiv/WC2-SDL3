@@ -2,23 +2,6 @@
 
 bool GroundUnit::isNeedHoldGoWay(ProtoObj *nextCell)
 {
-  // ProtoObj *gu = nextCell->groundUnit;
-  // if (gu &&
-  //     gu->type == "life")
-  // {
-  //     ProtoObj *guNextCell = gu->isPotentialWayComplite &&
-  //                                    gu->potentialWay.length &&
-  //                                    gu->wayIndex
-  //                                ? gu->potentialWay.getItem(gu->wayIndex - 1) // ??
-  //                                : nullptr;
-
-  //     if (!gu->isPotentialWayComplite ||
-  //         (guNextCell && guNextCell != this->cell))
-  //     {
-  //         return true;
-  //     }
-  // }
-
   ProtoObj *gu = nextCell->groundUnit;
   if (gu &&
       (!gu->isPotentialWayComplite ||
