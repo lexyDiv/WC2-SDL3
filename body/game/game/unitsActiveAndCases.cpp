@@ -1,9 +1,9 @@
 #include "process.cpp"
 
-void Game::addCase(MoveCase *mc)
-{
-    this->cases.push(mc);
-}
+// void Game::addCase(MoveCase *mc)
+// {
+//     this->cases.push(mc);
+// }
 
 void Game::unitsActive()
 {

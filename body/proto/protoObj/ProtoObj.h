@@ -13,16 +13,16 @@ struct UnitPack
     int bornCount = 0;
 };
 
-class MoveCase
-{ 
-    public:
-    MoveCase(ProtoObj *cell) {
-        this->cell = cell;
-    }; 
-    ProtoObj *cell = nullptr;
-    bool isComplite = false;
-    function<void()> moveCase = []() {};
-};
+// class MoveCase
+// { 
+//     public:
+//     MoveCase(ProtoObj *cell) {
+//         this->cell = cell;
+//     }; 
+//     ProtoObj *cell = nullptr;
+//     bool isComplite = false;
+//     function<void()> moveCase = []() {};
+// };
 
 class ProtoObj
 {

@@ -16,10 +16,10 @@ public:
     virtual void unitsActive2() {};
     virtual void unitsCases2() {};
     bool isUnitsActiveComplite2 = false;
-    bool isUnitsCasesComplite2 = false;
-    virtual void addCase(MoveCase *mc) {};
+  //  bool isUnitsCasesComplite2 = false;
+   // virtual void addCase(MoveCase *mc) {};
     Array<ProtoObj *> midUnits;
-    std::mutex mute_push_cases;
+  //  std::mutex mute_push_cases;
     //////////////////////////////////////////////////////////  <= cases
 
     ProtoGame();
@@ -46,7 +46,7 @@ public:
     Array<ProtoObj *> allPeons;
     Array<ProtoObj *> allPeons2;
     int scanIndex = 0;
-    Array <MoveCase *> cases;
+  //  Array <MoveCase *> cases;
     // bool isAllOrdersPushed = false;
     // bool isAllUnitsPusedOnGetPotentialWay = false;
 };
