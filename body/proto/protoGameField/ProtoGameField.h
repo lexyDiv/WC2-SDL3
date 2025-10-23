@@ -12,6 +12,13 @@ class ProtoGameField
 public:
 
 int fieldMidIndex = 0;
+//////
+int threadStep = 0;
+int thread_1_postIndex = 0;
+int thread_2_postIndex = 0;
+int thread_3_postIndex = 0;
+
+
 Array<int> deeps;
 
     virtual void exploreNewCellAndAddToOpenArr(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell) {};
