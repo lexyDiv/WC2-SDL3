@@ -22,7 +22,7 @@ void dop_1()
         }
 
         dop_1Ready = false;
-        if (!needReturn)
+        if (!needReturn && game->isGFComplite)
         {
             game->getPotentialWayControl3();
         }
@@ -176,14 +176,14 @@ int main()
 
         if (finishTick - saveTime >= 1000 && game->isGFComplite)
         {
-            console.log("iterations : " + to_string(iterationsPerSecond));
+            //console.log("iterations : " + to_string(iterationsPerSecond));
             iterationsPerSecond = 0;
             saveTime = finishTick;
-            console.log("deep : " + to_string(game->gf->deep));
-            console.log("deep2 : " + to_string(game->gf->deep2));
-            console.log("deep3 : " + to_string(game->gf->deep3));
-            console.log("deep4 : " + to_string(game->gf->deep4));
-            console.log("===========================================");
+            // console.log("deep : " + to_string(game->gf->deep));
+            // console.log("deep2 : " + to_string(game->gf->deep2));
+            // console.log("deep3 : " + to_string(game->gf->deep3));
+            // console.log("deep4 : " + to_string(game->gf->deep4));
+            // console.log("===========================================");
         }
 
         // this_thread::sleep_for(chrono::milliseconds(14)); // 15 ok

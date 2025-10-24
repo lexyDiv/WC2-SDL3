@@ -35,6 +35,7 @@ void Game::process(Uint64 *startTick, int *optimalDeltaTime)
         this->gf->trupsControl();
 
         needReturn = false;
+        this->getPotentialWayControl4(startTick, optimalDeltaTime);
 
         Uint64 finishTick = SDL_GetTicks();
         Uint64 BasicDeltaTime = finishTick - *startTick;
@@ -45,6 +46,5 @@ void Game::process(Uint64 *startTick, int *optimalDeltaTime)
         }
         this->preDraw();
         this->draw();
-        this->getPotentialWayControl4(startTick, optimalDeltaTime);
     }
 }

@@ -488,7 +488,7 @@ void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDe
             }
 
             Uint64 controlTime = SDL_GetTicks();
-            if (controlTime - *mainTik >= *optimalDeltaTime - 2)
+            if (controlTime - *mainTik >= *optimalDeltaTime)
             {
                 return;
             }
