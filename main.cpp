@@ -2,7 +2,6 @@
 
 int tik = 0;
 
-
 ProtoGame *game = new Game();
 
 void dop_1()
@@ -123,6 +122,15 @@ int main()
             console.proc(mouse.x, mouse.y, mouse.leftKey);
 
             console.draw();
+            if (game->isGFComplite && game->objMenu->unit && game->objMenu->unit->targetCell)
+            {
+                float drawDeltaX = game->gf->drawDeltaX;
+                float drawDeltaY = game->gf->drawDeltaY;
+                float x = game->objMenu->unit->targetCell->x;
+                float y = game->objMenu->unit->targetCell->y;
+                float gab = game->objMenu->unit->targetCell->gabX;
+                ctx.FillRect(x + drawDeltaX, y + drawDeltaY, gab, gab, "red");
+            }
             ctx.End();
         }
         else
@@ -145,18 +153,20 @@ int main()
         }
 
         /////    fps
-         iterationsPerSecond++;
+        iterationsPerSecond++;
 
         Uint64 finishTick = SDL_GetTicks();
         int deltaTime = int(finishTick) - int(startTick);
         // console.log("delta ALL : " + to_string(deltaTime));
-       // console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
+        // console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
         if (deltaTime < optimalDeltaTime)
         {
-           // console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
+            // console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
             SDL_Delay(optimalDeltaTime - deltaTime);
-        } else {
-         // console.log("freez");
+        }
+        else
+        {
+            // console.log("freez");
         }
 
         //   console.log("--------------------------------------------------");
@@ -167,7 +177,7 @@ int main()
 
         if (finishTick - saveTime >= 1000)
         {
-             console.log("iterations : " + to_string(iterationsPerSecond));
+            //  console.log("iterations : " + to_string(iterationsPerSecond));
             iterationsPerSecond = 0;
             saveTime = finishTick;
         }

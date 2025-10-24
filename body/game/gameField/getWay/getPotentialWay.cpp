@@ -52,7 +52,7 @@ void GameField::getPotentialWay(ProtoObj *unit)
             else if (this->deep < this->maxDeep)
             {
                // console.log("delta up : " + to_string(deltaT) + " deep : " + to_string(this->deep));
-                this->deep += 100;
+                this->deep += 10;
             }
 
             if (needReturn)
@@ -452,6 +452,10 @@ void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDe
                 if (!this->globalMin_H_cell4)
                 {
                     unit->isPotentialWayComplite = true;
+                    // console.log("deep : " + to_string(this->deep));
+                    // console.log("iter : " + to_string(iter));
+                    // console.log("this->openArr4.length : " + to_string(this->openArr4.length));
+                    // console.log("================================================");
                 }
                 else
                 {
