@@ -1,8 +1,7 @@
 #include "get_G.cpp"
 
-
-
 ProtoObj *hzCell = nullptr;
+Uint64 startT = SDL_GetTicks();
 
 void GameField::getPotentialWay(ProtoObj *unit)
 {
@@ -43,6 +42,19 @@ void GameField::getPotentialWay(ProtoObj *unit)
         while (true)
         {
 
+            Uint64 finishT = SDL_GetTicks();
+            Uint64 deltaT = finishT - startT;
+            if (deltaT > 20 && this->deep > this->minDeep)
+            {
+                this->deep -= 100;
+               // console.log("delta down : " + to_string(deltaT) + " deep : " + to_string(this->deep));
+            }
+            else if (this->deep < this->maxDeep)
+            {
+               // console.log("delta up : " + to_string(deltaT) + " deep : " + to_string(this->deep));
+                this->deep += 100;
+            }
+
             if (needReturn)
             {
                 return;
@@ -64,7 +76,7 @@ void GameField::getPotentialWay(ProtoObj *unit)
                 this->exploreNewCellAndAddToOpenArr(unit, this->min_F_cell, pc);
             }
 
-            if (this->openArr.length && iter < unit->deep)
+            if (this->openArr.length && iter < this->deep)
             {
                 int index = this->openArr.length - 1;
                 md.cell = this->openArr.getItem(this->openArr.length - 1);
@@ -163,7 +175,6 @@ void GameField::getPotentialWay2(ProtoObj *unit)
                 return;
             }
 
-
             iter++;
             MinData md;
 
@@ -179,7 +190,7 @@ void GameField::getPotentialWay2(ProtoObj *unit)
                 this->exploreNewCellAndAddToOpenArr2(unit, this->min_F_cell2, pc);
             }
 
-            if (this->openArr2.length && iter < unit->deep)
+            if (this->openArr2.length && iter < this->deep)
             {
                 int index = this->openArr2.length - 1;
                 md.cell = this->openArr2.getItem(this->openArr2.length - 1);
@@ -235,7 +246,6 @@ void GameField::getPotentialWay2(ProtoObj *unit)
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
 
-
 void GameField::getPotentialWay3(ProtoObj *unit)
 {
 
@@ -279,7 +289,6 @@ void GameField::getPotentialWay3(ProtoObj *unit)
                 return;
             }
 
-
             iter++;
             MinData md;
 
@@ -295,7 +304,7 @@ void GameField::getPotentialWay3(ProtoObj *unit)
                 this->exploreNewCellAndAddToOpenArr3(unit, this->min_F_cell3, pc);
             }
 
-            if (this->openArr3.length && iter < unit->deep)
+            if (this->openArr3.length && iter < this->deep)
             {
                 int index = this->openArr3.length - 1;
                 md.cell = this->openArr3.getItem(this->openArr3.length - 1);
@@ -351,7 +360,6 @@ void GameField::getPotentialWay3(ProtoObj *unit)
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
 
-
 void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDeltaTime)
 {
 
@@ -390,12 +398,11 @@ void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDe
         while (true)
         {
 
-        Uint64 controlTime = SDL_GetTicks();
-        if (controlTime - *mainTik >= *optimalDeltaTime - 2)
-        {
-            return;
-        }
-
+            Uint64 controlTime = SDL_GetTicks();
+            if (controlTime - *mainTik >= *optimalDeltaTime - 2)
+            {
+                return;
+            }
 
             iter++;
             MinData md;
@@ -412,7 +419,7 @@ void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDe
                 this->exploreNewCellAndAddToOpenArr4(unit, this->min_F_cell4, pc);
             }
 
-            if (this->openArr4.length && iter < unit->deep)
+            if (this->openArr4.length && iter < this->deep)
             {
                 int index = this->openArr4.length - 1;
                 md.cell = this->openArr4.getItem(this->openArr4.length - 1);

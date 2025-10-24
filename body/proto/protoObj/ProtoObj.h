@@ -33,7 +33,7 @@ public:
     virtual bool isActiveCheck() { return false; };
    // std::mutex mute_case;
 
-    int deep = 1000;
+    
 
     int G = 0;
     int F = 0;

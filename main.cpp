@@ -73,6 +73,7 @@ void goWork()
             game->isUnitsActiveComplite4 = true;
         }
 
+        Uint64 localTik = SDL_GetTicks();
         goWorkReady = false;
         if (!needReturn)
         {
@@ -101,7 +102,8 @@ int main()
     ///////////////////////////////////  fps
     Uint64 saveTime = SDL_GetTicks();
     int iterationsPerSecond = 0;
-    int optimalDeltaTime = 1000 / 40;
+    int targetFPS = 40;
+    int optimalDeltaTime = 1000 / targetFPS;
     Uint64 startTick = SDL_GetTicks();
 
     while (true)
@@ -143,31 +145,32 @@ int main()
         }
 
         /////    fps
-        // iterationsPerSecond++;
+         iterationsPerSecond++;
 
         Uint64 finishTick = SDL_GetTicks();
-        Uint64 deltaTime = finishTick - startTick;
+        int deltaTime = int(finishTick) - int(startTick);
         // console.log("delta ALL : " + to_string(deltaTime));
+       // console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
         if (deltaTime < optimalDeltaTime)
         {
-            //  console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
+           // console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
             SDL_Delay(optimalDeltaTime - deltaTime);
+        } else {
+         // console.log("freez");
         }
-        finishTick = SDL_GetTicks();
-        deltaTime = finishTick - startTick;
-        //  console.log("delta ALL : " + to_string(deltaTime));
+
         //   console.log("--------------------------------------------------");
         // if (deltaTime < optimalDeltaTime)
         // {
         //     SDL_Delay(optimalDeltaTime - deltaTime);
         // }
 
-        // if (finishTick - saveTime >= 1000)
-        // {
-        //     // console.log("iterations : " + to_string(iterationsPerSecond));
-        //     iterationsPerSecond = 0;
-        //     saveTime = finishTick;
-        // }
+        if (finishTick - saveTime >= 1000)
+        {
+             console.log("iterations : " + to_string(iterationsPerSecond));
+            iterationsPerSecond = 0;
+            saveTime = finishTick;
+        }
 
         // this_thread::sleep_for(chrono::milliseconds(14)); // 15 ok
     }

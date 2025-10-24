@@ -11,6 +11,9 @@ class ProtoGameField
 {
 public:
 
+int deep = 20000;
+int maxDeep = 20000;
+int minDeep = 100;
 int fieldMidIndex = 0;
 //////
 int threadStep = 0;

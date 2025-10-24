@@ -40,10 +40,8 @@ void Game::process(Uint64 *startTick, int *optimalDeltaTime)
         Uint64 deltaTime = finishTick - *startTick;
         // console.log("delta : " + to_string(deltaTime));
        // tiks.push(deltaTime);
-
-        this->getPotentialWayControl4(startTick, optimalDeltaTime);
-
         this->preDraw();
         this->draw();
+        this->getPotentialWayControl4(startTick, optimalDeltaTime);
     }
 }

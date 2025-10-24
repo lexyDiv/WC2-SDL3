@@ -5,14 +5,14 @@ int hold2 = 1;
 int hold3 = 2;
 int hold4 = 3;
 
- Uint64 startT = SDL_GetTicks();
+
 
 void Game::getPotentialWayControl()
 {
     if (!hold) {
         Uint64 finishT = SDL_GetTicks();
         Uint64 deltaT = finishT - startT;
-        console.log("delta : " + to_string(deltaT));
+       // console.log("delta : " + to_string(deltaT) + " deep : " + to_string(this->gf->deep));
         startT = finishT;
     }
     int length = this->allPeons.length;
