@@ -12,6 +12,9 @@ class ProtoGameField
 public:
 
 int deep = 20000;
+int deep2 = 20000;
+int deep3 = 20000;
+int deep4 = 20000;
 int maxDeep = 20000;
 int minDeep = 100;
 int fieldMidIndex = 0;

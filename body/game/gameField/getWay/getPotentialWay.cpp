@@ -2,12 +2,17 @@
 
 ProtoObj *hzCell = nullptr;
 Uint64 startT = SDL_GetTicks();
+Uint64 startT2 = SDL_GetTicks();
+Uint64 startT3 = SDL_GetTicks();
+Uint64 startT4 = SDL_GetTicks();
+int iterationsPerSecond = 0;
+int targetFPS = 40;
 
 void GameField::getPotentialWay(ProtoObj *unit)
 {
     // if (unit->focus)
     // {
-    //     console.log("this 1");
+    //     console.log("this 1 : " + to_string(this->deep));
     // }
 
     int iter = 0;
@@ -48,20 +53,23 @@ void GameField::getPotentialWay(ProtoObj *unit)
 
             Uint64 finishT = SDL_GetTicks();
             Uint64 deltaT = finishT - startT;
-            if (deltaT > 20 && this->deep > this->minDeep)
+            if (deltaT > 10 && this->deep > this->minDeep)
             {
                 this->deep -= 100;
-                // console.log("delta down : " + to_string(deltaT) + " deep : " + to_string(this->deep));
             }
             else if (this->deep < this->maxDeep)
             {
-                // console.log("delta up : " + to_string(deltaT) + " deep : " + to_string(this->deep));
                 this->deep += 10;
             }
 
             if (needReturn)
             {
                 return;
+            }
+
+            if (iterationsPerSecond < targetFPS * 0.8)
+            {
+                this->deep = 50;
             }
 
             iter++;
@@ -144,7 +152,7 @@ void GameField::getPotentialWay2(ProtoObj *unit)
 {
     // if (unit->focus)
     // {
-    //     console.log("this 2");
+    //     console.log("this 2 : " + to_string(this->deep2));
     // }
     unit->getCurrentTargetCell2();
 
@@ -181,6 +189,26 @@ void GameField::getPotentialWay2(ProtoObj *unit)
         while (true)
         {
 
+            Uint64 finishT = SDL_GetTicks();
+            Uint64 deltaT = finishT - startT2;
+            if (deltaT > 10 && this->deep2 > this->minDeep)
+            {
+                this->deep2 -= 100;
+            }
+            else if (this->deep2 < this->maxDeep)
+            {
+                this->deep2 += 10;
+            }
+            if (iterationsPerSecond < targetFPS * 0.8)
+            {
+                this->deep2 = 50;
+            }
+
+            if (needReturn)
+            {
+                return;
+            }
+
             if (needReturn)
             {
                 return;
@@ -201,7 +229,7 @@ void GameField::getPotentialWay2(ProtoObj *unit)
                 this->exploreNewCellAndAddToOpenArr2(unit, this->min_F_cell2, pc);
             }
 
-            if (this->openArr2.length && iter < this->deep)
+            if (this->openArr2.length && iter < this->deep2)
             {
                 int index = this->openArr2.length - 1;
                 md.cell = this->openArr2.getItem(this->openArr2.length - 1);
@@ -265,7 +293,7 @@ void GameField::getPotentialWay3(ProtoObj *unit)
 {
     // if (unit->focus)
     // {
-    //     console.log("this 3");
+    //     console.log("this 3 : " + to_string(this->deep3));
     // }
 
     unit->getCurrentTargetCell3();
@@ -303,6 +331,27 @@ void GameField::getPotentialWay3(ProtoObj *unit)
         while (true)
         {
 
+            Uint64 finishT = SDL_GetTicks();
+            Uint64 deltaT = finishT - startT3;
+            if (deltaT > 10 && this->deep3 > this->minDeep)
+            {
+                this->deep3 -= 100;
+            }
+            else if (this->deep3 < this->maxDeep)
+            {
+                this->deep3 += 10;
+            }
+
+            if (iterationsPerSecond < targetFPS * 0.8)
+            {
+                this->deep3 = 50;
+            }
+
+            if (needReturn)
+            {
+                return;
+            }
+
             if (needReturn)
             {
                 return;
@@ -323,7 +372,7 @@ void GameField::getPotentialWay3(ProtoObj *unit)
                 this->exploreNewCellAndAddToOpenArr3(unit, this->min_F_cell3, pc);
             }
 
-            if (this->openArr3.length && iter < this->deep)
+            if (this->openArr3.length && iter < this->deep3)
             {
                 int index = this->openArr3.length - 1;
                 md.cell = this->openArr3.getItem(this->openArr3.length - 1);
@@ -387,7 +436,7 @@ void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDe
 {
     // if (unit->focus)
     // {
-    //     console.log("this 4");
+    //     console.log("this 4 : " + to_string(this->deep4));
     // }
     unit->getCurrentTargetCell4();
 
@@ -423,6 +472,20 @@ void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDe
 
         while (true)
         {
+            Uint64 finishT = SDL_GetTicks();
+            Uint64 deltaT = finishT - startT4;
+            if (deltaT > 10 && this->deep4 > this->minDeep)
+            {
+                this->deep4 -= 100;
+            }
+            else if (this->deep4 < this->maxDeep)
+            {
+                this->deep4 += 10;
+            }
+            if (iterationsPerSecond < targetFPS * 0.8)
+            {
+                this->deep4 = 50;
+            }
 
             Uint64 controlTime = SDL_GetTicks();
             if (controlTime - *mainTik >= *optimalDeltaTime - 2)
@@ -445,7 +508,7 @@ void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDe
                 this->exploreNewCellAndAddToOpenArr4(unit, this->min_F_cell4, pc);
             }
 
-            if (this->openArr4.length && iter < this->deep)
+            if (this->openArr4.length && iter < this->deep4)
             {
                 int index = this->openArr4.length - 1;
                 md.cell = this->openArr4.getItem(this->openArr4.length - 1);

@@ -11,7 +11,7 @@ void Game::getPotentialWayControl()
     {
         Uint64 finishT = SDL_GetTicks();
         Uint64 deltaT = finishT - startT;
-         console.log("delta : " + to_string(deltaT) + " deep : " + to_string(this->gf->deep));
+        // console.log("delta : " + to_string(deltaT) + " deep : " + to_string(this->gf->deep));
         startT = finishT;
     }
     int length = this->allPeons.length;
@@ -44,6 +44,13 @@ void Game::getPotentialWayControl2()
     int length = this->allPeons.length;
     for (int i = hold2; i < length; i += 4)
     {
+           if (hold2 == 1) {
+        //console.log("2 round");
+            Uint64 finishT = SDL_GetTicks();
+        Uint64 deltaT = finishT - startT2;
+        // console.log("delta : " + to_string(deltaT) + " deep : " + to_string(this->gf->deep));
+        startT2 = finishT;
+    }
         // if (i <= this->allPeons.length - 1)
         // {
         ProtoObj *peon = this->allPeons.getItem(i);
@@ -71,6 +78,9 @@ void Game::getPotentialWayControl3()
     int length = this->allPeons.length;
     for (int i = hold3; i < length; i += 4)
     {
+    //        if (hold3 == 2) {
+    //     console.log("3 round");
+    // }
         //  if (i <= this->allPeons.length - 1)
         // {
 
@@ -97,16 +107,19 @@ void Game::getPotentialWayControl3()
 void Game::getPotentialWayControl4(Uint64 *mainTik, int *optimalDeltaTime)
 {
     int length = this->allPeons.length;
+    // if (hold4 == 3) {
+    //     console.log("4 round");
+    // }
     for (int i = hold4; i < length; i += 4)
     {
         //  if (i <= this->allPeons.length - 1)
         //  {
 
         ProtoObj *peon = this->allPeons.getItem(i);
-        // if (peon->focus)
-        // {
-        //     console.log("peon->isPotentialWayComplite 4 : " + to_string(peon->isPotentialWayComplite));
-        // }
+        if (peon->focus)
+        {
+            console.log("this->deep4 : " + to_string(this->gf->deep4));
+        }
         if (!peon->isPotentialWayComplite)
         {
             this->gf->getPotentialWay4(peon, mainTik, optimalDeltaTime);

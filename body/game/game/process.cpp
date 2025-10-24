@@ -37,9 +37,12 @@ void Game::process(Uint64 *startTick, int *optimalDeltaTime)
         needReturn = false;
 
         Uint64 finishTick = SDL_GetTicks();
-        Uint64 deltaTime = finishTick - *startTick;
+        Uint64 BasicDeltaTime = finishTick - *startTick;
         // console.log("delta : " + to_string(deltaTime));
-       // tiks.push(deltaTime);
+        tiks.push(BasicDeltaTime);
+        if (tiks.length >= 1000000) {
+            tiks.pop();
+        }
         this->preDraw();
         this->draw();
         this->getPotentialWayControl4(startTick, optimalDeltaTime);
