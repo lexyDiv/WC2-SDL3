@@ -17,7 +17,7 @@ void TownHall::activeProg()
         if (!this->createTimer)
         {
             //  console.log("create peon");
-            if (this->fraction->peons.length < 15000) // 6000 crash
+            if (this->fraction->peons.length < 1500) // 6000 crash
             {
                 this->createTimer = 1;
             }

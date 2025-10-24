@@ -5,6 +5,10 @@ Uint64 startT = SDL_GetTicks();
 
 void GameField::getPotentialWay(ProtoObj *unit)
 {
+    // if (unit->focus)
+    // {
+    //     console.log("this 1");
+    // }
 
     int iter = 0;
 
@@ -47,11 +51,11 @@ void GameField::getPotentialWay(ProtoObj *unit)
             if (deltaT > 20 && this->deep > this->minDeep)
             {
                 this->deep -= 100;
-               // console.log("delta down : " + to_string(deltaT) + " deep : " + to_string(this->deep));
+                // console.log("delta down : " + to_string(deltaT) + " deep : " + to_string(this->deep));
             }
             else if (this->deep < this->maxDeep)
             {
-               // console.log("delta up : " + to_string(deltaT) + " deep : " + to_string(this->deep));
+                // console.log("delta up : " + to_string(deltaT) + " deep : " + to_string(this->deep));
                 this->deep += 10;
             }
 
@@ -109,11 +113,15 @@ void GameField::getPotentialWay(ProtoObj *unit)
                 if (!this->globalMin_H_cell)
                 {
                     unit->isPotentialWayComplite = true;
+                    // if (unit->focus)
+                    // {
+                    //     console.log("69");
+                    // }
                 }
                 else
                 {
                     this->potentialWayCreate(unit, this->globalMin_H_cell);
-                    unit->targetCell = this->globalMin_H_cell;
+                    // unit->targetCell = this->globalMin_H_cell;
                 }
 
                 return;
@@ -134,7 +142,10 @@ void GameField::getPotentialWay(ProtoObj *unit)
 
 void GameField::getPotentialWay2(ProtoObj *unit)
 {
-
+    // if (unit->focus)
+    // {
+    //     console.log("this 2");
+    // }
     unit->getCurrentTargetCell2();
 
     if (
@@ -223,11 +234,15 @@ void GameField::getPotentialWay2(ProtoObj *unit)
                 if (!this->globalMin_H_cell2)
                 {
                     unit->isPotentialWayComplite = true;
+                    // if (unit->focus)
+                    // {
+                    //     console.log("69");
+                    // }
                 }
                 else
                 {
                     this->potentialWayCreate2(unit, this->globalMin_H_cell2);
-                    unit->targetCell = this->globalMin_H_cell2;
+                    // unit->targetCell = this->globalMin_H_cell2;
                 }
                 return;
             }
@@ -248,6 +263,10 @@ void GameField::getPotentialWay2(ProtoObj *unit)
 
 void GameField::getPotentialWay3(ProtoObj *unit)
 {
+    // if (unit->focus)
+    // {
+    //     console.log("this 3");
+    // }
 
     unit->getCurrentTargetCell3();
 
@@ -337,11 +356,15 @@ void GameField::getPotentialWay3(ProtoObj *unit)
                 if (!this->globalMin_H_cell3)
                 {
                     unit->isPotentialWayComplite = true;
+                    // if (unit->focus)
+                    // {
+                    //     console.log("69");
+                    // }
                 }
                 else
                 {
                     this->potentialWayCreate3(unit, this->globalMin_H_cell3);
-                    unit->targetCell = this->globalMin_H_cell3;
+                    // unit->targetCell = this->globalMin_H_cell3;
                 }
                 return;
             }
@@ -362,7 +385,10 @@ void GameField::getPotentialWay3(ProtoObj *unit)
 
 void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDeltaTime)
 {
-
+    // if (unit->focus)
+    // {
+    //     console.log("this 4");
+    // }
     unit->getCurrentTargetCell4();
 
     if (
@@ -452,6 +478,10 @@ void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDe
                 if (!this->globalMin_H_cell4)
                 {
                     unit->isPotentialWayComplite = true;
+                    // if (unit->focus)
+                    // {
+                    //     console.log("69");
+                    // }
                     // console.log("deep : " + to_string(this->deep));
                     // console.log("iter : " + to_string(iter));
                     // console.log("this->openArr4.length : " + to_string(this->openArr4.length));
@@ -460,7 +490,7 @@ void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDe
                 else
                 {
                     this->potentialWayCreate4(unit, this->globalMin_H_cell4);
-                    unit->targetCell = this->globalMin_H_cell4;
+                    // unit->targetCell = this->globalMin_H_cell4;
                 }
                 return;
             }

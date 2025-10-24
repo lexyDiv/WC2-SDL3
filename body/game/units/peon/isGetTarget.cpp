@@ -3,7 +3,7 @@
 bool Peon::isGetTarget()
 {
     ProtoObj *to = this->targetObj.unit;
-    if (//!this->holdWayCount &&
+    if (                 //! this->holdWayCount &&
         this->targetCell // &&
                          // !to &&
                          //  !this->wayTakts &&
@@ -70,6 +70,11 @@ bool Peon::isGetTarget()
                 this->iNeedFreeWay = false;
                 this->isIgetMyTarget = true;
                 return true;
+            }
+            else
+            {
+                this->orderOnWay->cell = this->targetCell;
+                this->orderOnWay->isComplite = false;
             }
         }
     }

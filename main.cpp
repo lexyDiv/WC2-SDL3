@@ -122,15 +122,15 @@ int main()
             console.proc(mouse.x, mouse.y, mouse.leftKey);
 
             console.draw();
-            if (game->isGFComplite && game->objMenu->unit && game->objMenu->unit->targetCell)
-            {
-                float drawDeltaX = game->gf->drawDeltaX;
-                float drawDeltaY = game->gf->drawDeltaY;
-                float x = game->objMenu->unit->targetCell->x;
-                float y = game->objMenu->unit->targetCell->y;
-                float gab = game->objMenu->unit->targetCell->gabX;
-                ctx.FillRect(x + drawDeltaX, y + drawDeltaY, gab, gab, "red");
-            }
+            // if (game->isGFComplite && game->objMenu->unit && game->objMenu->unit->targetCell)
+            // {
+            //     float drawDeltaX = game->gf->drawDeltaX;
+            //     float drawDeltaY = game->gf->drawDeltaY;
+            //     float x = game->objMenu->unit->targetCell->x;
+            //     float y = game->objMenu->unit->targetCell->y;
+            //     float gab = game->objMenu->unit->targetCell->gabX;
+            //     ctx.FillRect(x + drawDeltaX, y + drawDeltaY, gab, gab, "red");
+            // }
             ctx.End();
         }
         else
