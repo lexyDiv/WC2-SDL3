@@ -14,7 +14,7 @@ void Peon::updateCurrentTarget()
         {
             this->profession = "";
             this->targetObj.unit = nullptr;
-            console.log("no tree 2");
+           // console.log("no tree 2");
         }
     }
     else if (this->profession == "g")
@@ -29,14 +29,14 @@ void Peon::updateCurrentTarget()
         {
             this->profession = "";
             this->targetObj.unit = nullptr;
-            console.log("no shaht");
+          //  console.log("no shaht");
         }
     }
     else
     {
 
        // this->profession = "";
-        console.log("??? " + this->profession);
+      //  console.log("??? " + this->profession);
        // this->targetObj.unit = nullptr;
     }
 };

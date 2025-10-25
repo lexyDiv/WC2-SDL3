@@ -50,7 +50,7 @@ void GroundUnit::goWay()
 
                     if (this->iNeedFreeWay)
                     {
-                        console.log("poshel na huy!");
+                       // console.log("poshel na huy!");
                         this->stendOnCellWait();
                     }
                     else

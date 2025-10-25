@@ -67,10 +67,10 @@ void GameField::getPotentialWay(ProtoObj *unit)
                 return;
             }
 
-            if (iterationsPerSecond < targetFPS * 0.8)
-            {
-                this->deep = 50;
-            }
+            // if (iterationsPerSecond < targetFPS * 0.8)
+            // {
+            //     this->deep = 50;
+            // }
 
             iter++;
 
@@ -199,20 +199,16 @@ void GameField::getPotentialWay2(ProtoObj *unit)
             {
                 this->deep2 += 10;
             }
-            if (iterationsPerSecond < targetFPS * 0.8)
-            {
-                this->deep2 = 50;
-            }
+            // if (iterationsPerSecond < targetFPS * 0.8)
+            // {
+            //     this->deep2 = 50;
+            // }
 
             if (needReturn)
             {
                 return;
             }
 
-            if (needReturn)
-            {
-                return;
-            }
 
             iter++;
             MinData md;
@@ -342,15 +338,12 @@ void GameField::getPotentialWay3(ProtoObj *unit)
                 this->deep3 += 10;
             }
 
-            if (iterationsPerSecond < targetFPS * 0.8)
-            {
-                this->deep3 = 50;
-            }
+            // if (iterationsPerSecond < targetFPS * 0.8)
+            // {
+            //     this->deep3 = 50;
+            // }
 
-            if (needReturn)
-            {
-                return;
-            }
+
 
             if (needReturn)
             {
@@ -482,10 +475,10 @@ void GameField::getPotentialWay4(ProtoObj *unit)
             {
                 this->deep4 += 10;
             }
-            if (iterationsPerSecond < targetFPS * 0.8)
-            {
-                this->deep4 = 50;
-            }
+            // if (iterationsPerSecond < targetFPS * 0.8)
+            // {
+            //     this->deep4 = 50;
+            // }
 
             
             if (needReturn)
