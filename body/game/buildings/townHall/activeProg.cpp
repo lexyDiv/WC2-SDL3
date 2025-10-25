@@ -17,7 +17,7 @@ void TownHall::activeProg()
         if (!this->createTimer)
         {
             //  console.log("create peon");
-            if (this->fraction->peons.length < 3000) // 6000 crash
+            if (this->fraction->peons.length < 100) // 6000 crash 3000
             {
                 this->createTimer = 10;
             }
@@ -27,8 +27,8 @@ void TownHall::activeProg()
             peon->fraction = this->fraction;
             peon->createInside(this->cell);
             int ran = intRand(0, 10);
-            peon->profession = ran ? "w" : "g";
-            // peon->profession = "w";
+           // peon->profession = ran ? "w" : "g";
+             peon->profession = "w";
 
             this->fraction->peons.push(peon);
             this->fraction->AllLifeUnits.push(peon);

@@ -42,7 +42,7 @@ void ProtoObj::getCurrentTargetCell() {
 };
 
 void ProtoObj::selectAnAction() {
-    
+
 };
 
 // bool ProtoObj::isBlocked(ProtoObj *unit) {
@@ -54,9 +54,10 @@ bool ProtoObj::isBlockedd(ProtoObj *unit)
     for (int i = 0; i < this->contactCells.length; i++)
     {
         ProtoObj *cell = this->contactCells.getItem(i);
-        if (!cell->groundUnit ||
-            cell->groundUnit->potentialWay.length ||
-            cell->groundUnit == this)
+        ProtoObj *gu = cell ? cell->groundUnit : nullptr;
+        if (!gu ||
+            gu->potentialWay.length ||
+            gu == this)
         {
             return false;
         }
@@ -83,4 +84,3 @@ void ProtoObj::getContactCells()
 
 void ProtoObj::stendOnCell() {};
 void ProtoObj::stendOnCellWait() {};
-
