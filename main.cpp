@@ -4,6 +4,18 @@ int tik = 0;
 
 ProtoGame *game = new Game();
 
+void dop_2()
+{
+
+    while (!quit)
+    {
+        if (!needReturn && game->isGFComplite)
+        {
+            game->getPotentialWayControl4();
+        }
+    }
+}
+
 void dop_1()
 {
     while (!quit)
@@ -97,10 +109,11 @@ int main()
     thread th(goWork); // ok
     thread th_h(hard);
     thread th_h_dop(dop_1);
+    thread th_h_dop_2(dop_2);
 
     ///////////////////////////////////  fps
     Uint64 saveTime = SDL_GetTicks();
-    
+
     int optimalDeltaTime = 1000 / targetFPS;
     Uint64 startTick = SDL_GetTicks();
 
@@ -140,6 +153,7 @@ int main()
             th.join();
             th_h.join();
             th_h_dop.join();
+            th_h_dop_2.join();
             this_thread::sleep_for(chrono::milliseconds(1));
             if (goWorkReady)
             {
@@ -176,14 +190,15 @@ int main()
 
         if (finishTick - saveTime >= 1000 && game->isGFComplite)
         {
-            //console.log("iterations : " + to_string(iterationsPerSecond));
+            console.log("iterations : " + to_string(iterationsPerSecond));
             iterationsPerSecond = 0;
             saveTime = finishTick;
-            // console.log("deep : " + to_string(game->gf->deep));
-            // console.log("deep2 : " + to_string(game->gf->deep2));
-            // console.log("deep3 : " + to_string(game->gf->deep3));
-            // console.log("deep4 : " + to_string(game->gf->deep4));
-            // console.log("===========================================");
+            console.log("deep : " + to_string(game->gf->deep));
+            console.log("deep2 : " + to_string(game->gf->deep2));
+            console.log("deep3 : " + to_string(game->gf->deep3));
+            console.log("deep4 : " + to_string(game->gf->deep4));
+            console.log("all units : " + to_string(game->AllUnits.length));
+            console.log("===========================================");
         }
 
         // this_thread::sleep_for(chrono::milliseconds(14)); // 15 ok

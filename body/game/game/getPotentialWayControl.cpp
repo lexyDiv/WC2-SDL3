@@ -33,7 +33,7 @@ void Game::getPotentialWayControl()
     hold = 0;
     Uint64 finishT = SDL_GetTicks();
     Uint64 deltaT = finishT - startT;
-    console.log("delta : " + to_string(deltaT) + " deep : " + to_string(this->gf->deep));
+  //  console.log("delta   : " + to_string(deltaT) + " deep   : " + to_string(this->gf->deep));
     startT = finishT;
 };
 
@@ -64,7 +64,7 @@ void Game::getPotentialWayControl2()
     };
     Uint64 finishT = SDL_GetTicks();
     Uint64 deltaT = finishT - startT2;
-    console.log("delta 2 : " + to_string(deltaT) + " deep2 : " + to_string(this->gf->deep2));
+   // console.log("delta 2 : " + to_string(deltaT) + " deep2 : " + to_string(this->gf->deep2));
     startT2 = finishT;
     hold2 = 1;
 };
@@ -98,11 +98,11 @@ void Game::getPotentialWayControl3()
     hold3 = 2;
     Uint64 finishT = SDL_GetTicks();
     Uint64 deltaT = finishT - startT3;
-    console.log("delta 3 : " + to_string(deltaT) + " deep3 : " + to_string(this->gf->deep3));
+  //  console.log("delta 3 : " + to_string(deltaT) + " deep3 : " + to_string(this->gf->deep3));
     startT3 = finishT;
 };
 
-void Game::getPotentialWayControl4(Uint64 *mainTik, int *optimalDeltaTime)
+void Game::getPotentialWayControl4()
 {
     int length = this->allPeons.length;
     // if (hold4 == 3) {
@@ -120,11 +120,11 @@ void Game::getPotentialWayControl4(Uint64 *mainTik, int *optimalDeltaTime)
         // }
         if (!peon->isPotentialWayComplite)
         {
-            this->gf->getPotentialWay4(peon, mainTik, optimalDeltaTime);
+            this->gf->getPotentialWay4(peon);
             //  peon->isPotentialWayComplite = true;
         }
         Uint64 controlTime = SDL_GetTicks();
-        if (controlTime - *mainTik >= *optimalDeltaTime)
+        if (needReturn)
         {
             hold4 = i;
             return;
@@ -134,6 +134,7 @@ void Game::getPotentialWayControl4(Uint64 *mainTik, int *optimalDeltaTime)
     hold4 = 3;
     Uint64 finishT = SDL_GetTicks();
     Uint64 deltaT = finishT - startT4;
-     console.log("delta 4 : " + to_string(deltaT) + " deep4 : " + to_string(this->gf->deep4));
+    // console.log("delta 4 : " + to_string(deltaT) + " deep4 : " + to_string(this->gf->deep4));
+    // console.log("=================================================================================");
     startT4 = finishT;
 };

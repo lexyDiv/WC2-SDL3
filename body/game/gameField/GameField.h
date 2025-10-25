@@ -93,7 +93,7 @@ public:
     void fieldClickRight() override;
     /////////// => get potential Way methods
 
-    void getPotentialWay4(ProtoObj* unit, Uint64 *mainTik, int *optimalDeltaTime) override;
+    void getPotentialWay4(ProtoObj* unit) override;
     void exploreNewCellAndAddToOpenArr4(ProtoObj *unit, ProtoObj* fatherCell, ProtoObj *potentialCell) override;
     int get_G4(ProtoObj *cell, ProtoObj *potentialCell) override;
     int get_H4(ProtoObj *potentialCell, ProtoObj* finishCell) override;

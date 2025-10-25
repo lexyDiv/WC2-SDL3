@@ -35,13 +35,13 @@ void Game::process(Uint64 *startTick, int *optimalDeltaTime)
         this->gf->trupsControl();
 
         needReturn = false;
-        this->getPotentialWayControl4(startTick, optimalDeltaTime);
+       // this->getPotentialWayControl4(startTick, optimalDeltaTime);
 
         Uint64 finishTick = SDL_GetTicks();
         Uint64 BasicDeltaTime = finishTick - *startTick;
         // console.log("delta : " + to_string(deltaTime));
         tiks.push(BasicDeltaTime);
-        if (tiks.length >= 1000000) {
+        if (tiks.length >= 1000) {
             tiks.pop();
         }
         this->preDraw();

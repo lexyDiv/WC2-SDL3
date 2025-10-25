@@ -11,11 +11,11 @@ class ProtoGameField
 {
 public:
 
-int deep = 20000;
-int deep2 = 20000;
-int deep3 = 20000;
-int deep4 = 20000;
-int maxDeep = 20000;
+int deep = 10000;
+int deep2 = 10000;
+int deep3 = 10000;
+int deep4 = 10000;
+int maxDeep = 10000;
 int minDeep = 100;
 int fieldMidIndex = 0;
 //////
@@ -57,7 +57,7 @@ Array<int> deeps;
 
 
     virtual void exploreNewCellAndAddToOpenArr4(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell) {};
-    virtual void getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDeltaTime) {};
+    virtual void getPotentialWay4(ProtoObj *unit) {};
     virtual int get_G4(ProtoObj *cell, ProtoObj *potentialCell) { return 0; };
     virtual int get_H4(ProtoObj *potentialCell, ProtoObj *finishCell) { return 0; };
     virtual void potentialWayCreate4(ProtoObj *unit, ProtoObj *finalCell) {};

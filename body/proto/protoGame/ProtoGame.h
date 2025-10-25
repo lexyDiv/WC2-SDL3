@@ -6,7 +6,7 @@ public:
   virtual void getPotentialWayControl();
   virtual void getPotentialWayControl2() {};
   virtual void getPotentialWayControl3() {};
-  virtual void getPotentialWayControl4(Uint64 *mainTik, int *optimalDeltaTime) {};
+  virtual void getPotentialWayControl4() {};
 
   ////////////////////////////////////////////  => cases
   virtual void unitsActiveZone(int index, bool isFinal) {};

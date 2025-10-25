@@ -53,9 +53,9 @@ void GameField::getPotentialWay(ProtoObj *unit)
 
             Uint64 finishT = SDL_GetTicks();
             Uint64 deltaT = finishT - startT;
-            if (deltaT > 10 && this->deep > this->minDeep)
+            if (deltaT > 20 && this->deep > this->minDeep)
             {
-                this->deep -= 100;
+                this->deep -= 10;
             }
             else if (this->deep < this->maxDeep)
             {
@@ -191,9 +191,9 @@ void GameField::getPotentialWay2(ProtoObj *unit)
 
             Uint64 finishT = SDL_GetTicks();
             Uint64 deltaT = finishT - startT2;
-            if (deltaT > 10 && this->deep2 > this->minDeep)
+            if (deltaT > 20 && this->deep2 > this->minDeep)
             {
-                this->deep2 -= 100;
+                this->deep2 -= 10;
             }
             else if (this->deep2 < this->maxDeep)
             {
@@ -333,9 +333,9 @@ void GameField::getPotentialWay3(ProtoObj *unit)
 
             Uint64 finishT = SDL_GetTicks();
             Uint64 deltaT = finishT - startT3;
-            if (deltaT > 10 && this->deep3 > this->minDeep)
+            if (deltaT > 20 && this->deep3 > this->minDeep)
             {
-                this->deep3 -= 100;
+                this->deep3 -= 10;
             }
             else if (this->deep3 < this->maxDeep)
             {
@@ -432,7 +432,7 @@ void GameField::getPotentialWay3(ProtoObj *unit)
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
 
-void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDeltaTime)
+void GameField::getPotentialWay4(ProtoObj *unit)
 {
     // if (unit->focus)
     // {
@@ -474,9 +474,9 @@ void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDe
         {
             Uint64 finishT = SDL_GetTicks();
             Uint64 deltaT = finishT - startT4;
-            if (deltaT > 10 && this->deep4 > this->minDeep)
+            if (deltaT > 20 && this->deep4 > this->minDeep)
             {
-                this->deep4 -= 100;
+                this->deep4 -= 10;
             }
             else if (this->deep4 < this->maxDeep)
             {
@@ -487,8 +487,8 @@ void GameField::getPotentialWay4(ProtoObj *unit, Uint64 *mainTik, int *optimalDe
                 this->deep4 = 50;
             }
 
-            Uint64 controlTime = SDL_GetTicks();
-            if (controlTime - *mainTik >= *optimalDeltaTime)
+            
+            if (needReturn)
             {
                 return;
             }
