@@ -1,3 +1,7 @@
+// gdb ./prog core
+// g++ -g main.cpp -I./include -fmax-include-depth=5000 -o prog -L./sdl3-sample/build -lSDL3 -lSDL3_image
+// g++ main.cpp -I./include -fmax-include-depth=5000 -o prog -L./sdl3-sample/build -lSDL3 -lSDL3_image
+
 #include "methods/deleter/process.cpp"
 
 int tik = 0;
@@ -128,22 +132,11 @@ int main()
         {
             ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT);
             ctx.FillRect(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT, "white");
-
+            
             game->process(&startTick, &optimalDeltaTime);
-
             listenner(quit);
             console.proc(mouse.x, mouse.y, mouse.leftKey);
-
             console.draw();
-            // if (game->isGFComplite && game->objMenu->unit && game->objMenu->unit->targetCell)
-            // {
-            //     float drawDeltaX = game->gf->drawDeltaX;
-            //     float drawDeltaY = game->gf->drawDeltaY;
-            //     float x = game->objMenu->unit->targetCell->x;
-            //     float y = game->objMenu->unit->targetCell->y;
-            //     float gab = game->objMenu->unit->targetCell->gabX;
-            //     ctx.FillRect(x + drawDeltaX, y + drawDeltaY, gab, gab, "red");
-            // }
             ctx.End();
         }
         else
