@@ -9,25 +9,16 @@ MinData TownHall::getPeonOutCell()
     for (int i = 0; i < ccl; i++)
     {
         ProtoObj *cell = this->contactCells.getItem(i);
+        //while(cell->closedOnCase){};
+       // cell->closedOnCase = true;
         if (!cell->groundUnit)
         {
             md.cell = cell;
             md.index = i;
             return md;
         }
+        //cell->closedOnCase = false;
     }
-
-    // int ol = this->exitCells.length;
-    // for (int i = 0; i < ol; i++)
-    // {
-    //     ProtoObj *cell = this->exitCells.getItem(i);
-    //     if (!cell->groundUnit)
-    //     {
-    //         md.cell = cell;
-    //         md.index = i;
-    //         return md;
-    //     }
-    // }
 
     return md;
 }

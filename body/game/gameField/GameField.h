@@ -92,19 +92,32 @@ public:
     void fieldClick() override;
     void fieldClickRight() override;
     /////////// => get potential Way methods
+
+    void getPotentialWay4(ProtoObj* unit) override;
+    void exploreNewCellAndAddToOpenArr4(ProtoObj *unit, ProtoObj* fatherCell, ProtoObj *potentialCell) override;
+    int get_G4(ProtoObj *cell, ProtoObj *potentialCell) override;
+    int get_H4(ProtoObj *potentialCell, ProtoObj* finishCell) override;
+    void potentialWayCreate4(ProtoObj *unit, ProtoObj *finalCell) override;
+
+
     void getPotentialWay(ProtoObj* unit) override;
     void exploreNewCellAndAddToOpenArr(ProtoObj *unit, ProtoObj* fatherCell, ProtoObj *potentialCell) override;
     int get_G(ProtoObj *cell, ProtoObj *potentialCell) override;
     int get_H(ProtoObj *potentialCell, ProtoObj* finishCell) override;
 
         void getPotentialWay2(ProtoObj* unit) override;
+        void getPotentialWay3(ProtoObj* unit) override;
     void exploreNewCellAndAddToOpenArr2(ProtoObj *unit, ProtoObj* fatherCell, ProtoObj *potentialCell) override;
+    void exploreNewCellAndAddToOpenArr3(ProtoObj *unit, ProtoObj* fatherCell, ProtoObj *potentialCell) override;
     int get_G2(ProtoObj *cell, ProtoObj *potentialCell) override;
     int get_H2(ProtoObj *potentialCell, ProtoObj* finishCell) override;
+        int get_G3(ProtoObj *cell, ProtoObj *potentialCell) override;
+    int get_H3(ProtoObj *potentialCell, ProtoObj* finishCell) override;
     //Array<ProtoObj*> quickArr;
    // bool isQuick = false;
     void potentialWayCreate(ProtoObj *unit, ProtoObj *finalCell) override;
         void potentialWayCreate2(ProtoObj *unit, ProtoObj *finalCell) override;
+        void potentialWayCreate3(ProtoObj *unit, ProtoObj *finalCell) override;
     //////////////// <= get potential Way methods
 
     void trupsControl() override;

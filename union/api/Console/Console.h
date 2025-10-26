@@ -2,14 +2,12 @@
 
 // => Console.cpp
 
-
-
 class saveStr
 {
 public:
     string str;
     int index;
-    saveStr(){};
+    saveStr() {};
     saveStr(string str, int index)
     {
         this->str = str;
@@ -20,10 +18,12 @@ public:
 class Console
 {
 public:
+    std::mutex mute;
     Array<saveStr> strArr;
     Console(int length);
     void clear();
     void log(string str);
+    void preLog(string str);
     void proc(float mX, float mY, bool pressed);
     void draw();
     void drawSB(int A);

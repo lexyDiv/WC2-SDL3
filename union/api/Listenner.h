@@ -5,6 +5,8 @@
 bool nextMove = false;
 SDL_Event e;
 
+Array<float> tiks;
+
 void listenner(bool &quit)
 {
     while (SDL_PollEvent(&e) != 0)
@@ -30,6 +32,11 @@ void listenner(bool &quit)
             if (e.key.key == 44)
             {
                 // game->pause = false;
+                float acc = 0.0f;
+                tiks.forEach([&acc](float e){
+                    acc += e;
+                });
+                console.log("res : " + to_string(acc / float(tiks.length)));
             }
         }
         if (e.type == SDL_EVENT_MOUSE_MOTION)

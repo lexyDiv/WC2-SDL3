@@ -31,7 +31,7 @@ void GameField::fieldClickRight()
             {
                 // console.log("push active");
                 unit->isActive = true;
-                unit->fraction->activeUnits.push(unit);
+               // unit->fraction->activeUnits.push(unit);
             }
         }
     }

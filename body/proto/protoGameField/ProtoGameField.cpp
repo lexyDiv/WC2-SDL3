@@ -91,9 +91,9 @@ void ProtoGameField::fieldClickRight()
 {
 }
 
-void ProtoGameField::getPotentialWay(ProtoObj* unit)
-{
-}
+// void ProtoGameField::getPotentialWay(ProtoObj* unit)
+// {
+// }
 
 double ProtoGameField::getMinCellsDis(ProtoObj *cell, ProtoObj *cell2)
 {

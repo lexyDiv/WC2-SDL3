@@ -81,3 +81,69 @@ void GameField::exploreNewCellAndAddToOpenArr2(ProtoObj *unit, ProtoObj *fatherC
     }
   }
 }
+
+void GameField::exploreNewCellAndAddToOpenArr3(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell)
+{
+  if (potentialCell->explored3 != this->createCount3)
+  {
+    if (potentialCell->createCountData3 == this->createCount3)
+    {
+      int G3 = this->get_G3(fatherCell, potentialCell) + fatherCell->G3;
+      int F3 = G3 + potentialCell->H3;
+      if (potentialCell->F3 > F3)
+      {
+        potentialCell->wayFather3 = fatherCell;
+        potentialCell->G3 = G3;
+        potentialCell->F3 = F3;
+      }
+    }
+    else if (
+        unit->isNewCellOnGetWayValide(potentialCell))
+    {
+      potentialCell->wayFather3 = fatherCell;
+
+      potentialCell->createCountData3 = this->createCount3;
+      int G3 = this->get_G3(fatherCell, potentialCell);
+      int H3 = this->get_H3(potentialCell, unit->targetCell);
+
+      potentialCell->G3 = fatherCell ? G3 + fatherCell->G3 : G3;
+      potentialCell->H3 = H3;
+      potentialCell->F3 = potentialCell->G3 + potentialCell->H3;
+
+      this->openArr3.push(potentialCell);
+    }
+  }
+}
+
+void GameField::exploreNewCellAndAddToOpenArr4(ProtoObj *unit, ProtoObj *fatherCell, ProtoObj *potentialCell)
+{
+  if (potentialCell->explored4 != this->createCount4)
+  {
+    if (potentialCell->createCountData4 == this->createCount4)
+    {
+      int G4 = this->get_G4(fatherCell, potentialCell) + fatherCell->G4;
+      int F4 = G4 + potentialCell->H4;
+      if (potentialCell->F4 > F4)
+      {
+        potentialCell->wayFather4 = fatherCell;
+        potentialCell->G4 = G4;
+        potentialCell->F4 = F4;
+      }
+    }
+    else if (
+        unit->isNewCellOnGetWayValide(potentialCell))
+    {
+      potentialCell->wayFather4 = fatherCell;
+
+      potentialCell->createCountData4 = this->createCount4;
+      int G4 = this->get_G4(fatherCell, potentialCell);
+      int H4 = this->get_H4(potentialCell, unit->targetCell);
+
+      potentialCell->G4 = fatherCell ? G4 + fatherCell->G4 : G4;
+      potentialCell->H4 = H4;
+      potentialCell->F4 = potentialCell->G4 + potentialCell->H4;
+
+      this->openArr4.push(potentialCell);
+    }
+  }
+}

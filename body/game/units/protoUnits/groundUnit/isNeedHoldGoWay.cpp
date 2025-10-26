@@ -2,23 +2,6 @@
 
 bool GroundUnit::isNeedHoldGoWay(ProtoObj *nextCell)
 {
-  // ProtoObj *gu = nextCell->groundUnit;
-  // if (gu &&
-  //     gu->type == "life")
-  // {
-  //     ProtoObj *guNextCell = gu->isPotentialWayComplite &&
-  //                                    gu->potentialWay.length &&
-  //                                    gu->wayIndex
-  //                                ? gu->potentialWay.getItem(gu->wayIndex - 1) // ??
-  //                                : nullptr;
-
-  //     if (!gu->isPotentialWayComplite ||
-  //         (guNextCell && guNextCell != this->cell))
-  //     {
-  //         return true;
-  //     }
-  // }
-
   ProtoObj *gu = nextCell->groundUnit;
   if (gu &&
       (!gu->isPotentialWayComplite ||
@@ -27,7 +10,7 @@ bool GroundUnit::isNeedHoldGoWay(ProtoObj *nextCell)
         (gu->potentialWay.length) &&
         (gu->wayIndex) &&
         (this->wayIndex > 1 &&
-         (gu->potentialWay.getItem(gu->wayIndex - 1) == this->potentialWay.getItem(this->wayIndex - 2))) &&
+         (gu->potentialWay.getItem(gu->wayIndex - 1, "here 2") == this->potentialWay.getItem(this->wayIndex - 2, "here 3"))) &&
          gu->targetObj.unit == this->targetObj.unit &&
         gu->targetObj.unit && (gu->gold > 0 || gu->wood) && (this->gold > 0 || this->wood) && (gu->targetObj.unit->name == "shaht" || gu->targetObj.unit->name == "greatHall"))))
   {

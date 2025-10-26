@@ -5,11 +5,14 @@ class Peon : public GroundUnit
 public:
     Peon();
     ~Peon();
+    bool isActiveCheck() override;
     void create(ProtoObj *cell) override;
     void draw() override;
     void getHandTarget(ProtoObj *cell) override;
     void getCurrentTargetCell() override;
     void getCurrentTargetCell2() override;
+    void getCurrentTargetCell3() override;
+    void getCurrentTargetCell4() override;
     void activeProg() override;
     void stendOnCell() override;
     void stendOnCellWait() override;

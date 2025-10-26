@@ -1,214 +1,202 @@
+// gdb ./prog core
+// g++ -g main.cpp -I./include -fmax-include-depth=5000 -o prog -L./sdl3-sample/build -lSDL3 -lSDL3_image
+// g++ main.cpp -I./include -fmax-include-depth=5000 -o prog -L./sdl3-sample/build -lSDL3 -lSDL3_image
+
 #include "methods/deleter/process.cpp"
 
-
-// bool quit = false;
-
-// int main()
-// {
-
-//     //////////////// => envent
-
-//     // int w, h;
-//     // SDL_GetWindowSize(window, &w, &h);
-//     // SDL_WarpMouseInWindow(window, w /2, h/2);
-
-//     Uint64 fps = 0;
-//     Uint64 lastTime = 0;
-
-//     //   SDL_Texture *texture = SDL_CreateTexture(rer, SDL_PIXELFORMAT_RGB24, SDL_TEXTUREACCESS_STATIC, 300, 300 );
-//     //   SDL_PropertiesID id = SDL_GetTextureColorModFloat;
-//     //   std::string str = std::to_string(id);
-
-//     while (!quit)
-//     {
-
-//         ///////////////// => FPS
-//         Uint64 currentTick = SDL_GetTicks();
-
-//         ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT); // vremenno !!!
-//         ctx.ClearRect();
-//         ctx.FillRect(100, 100, 200, 200, "red");
-//         ctx.StrokeRect(200, 200, 200, 200, "violet");
-//         SDL_FPoint p1 = {.x = 300, .y = 300};
-//         SDL_FPoint p2 = {.x = 500, .y = 500};
-//         ctx.DrawLine(p1, p2, 20, 200, 20, 255);
-//         ctx.DrawText(10, 10, 60, "Papa loh !");
-
-//         listenner(quit);
-//         console.proc(mouse.x, mouse.y, mouse.leftKey);
-
-//         console.draw();
-//         ctx.End();
-
-//         ///////////////// => FPS
-
-//         fps++;
-//         if (currentTick > lastTime + 1000)
-//         {
-//             lastTime = currentTick;
-//             std::string strOut = "fps : " + std::to_string(fps);
-//             SDL_SetWindowTitle(ctx.gWindow, strOut.c_str());
-//             fps = 0;
-//         }
-//         Uint64 deltaTime = SDL_GetTicks() - currentTick;
-//         int dalay = 32 - deltaTime;
-//         if (dalay > 0)
-//         {
-//             SDL_Delay(dalay);
-//         }
-//         /////////////// <= FPS
-//     }
-
-//     return 0;
-// };
-
-
-
-
-bool quit = false;
 int tik = 0;
 
 ProtoGame *game = new Game();
 
-// string path = "levels/test_1.txt";
-// string path2 = "levels/testBig_1.txt";
-// string path3 = "levels/testBig_500.txt";
+void dop_2()
+{
 
-// // mapWrite(&path, testMap);
-// ProtoGameField *gameField = new GameField(&path, 1);
+    while (!quit)
+    {
+        if (!needReturn && game->isGFComplite)
+        {
+            game->getPotentialWayControl4();
+        }
+        this_thread::sleep_for(chrono::nanoseconds(1));
+    }
+}
 
-// vector<ProtoObj *> *vec = new vector<ProtoObj *>;
+void dop_1()
+{
+    while (!quit)
+    {
 
-bool hardReady = true;
-  // int hold2 = 0;
+        if (game->isGFComplite && !game->isUnitsActiveComplite2)
+        {
+            game->unitsActiveZone(game->gf->thread_3_postIndex, false);
+            game->isUnitsActiveComplite2 = true;
+        }
+
+        if (game->isGFComplite && !game->isUnitsActiveComplite5)
+        {
+            game->unitsActiveZone(game->gf->thread_4_postIndex, false);
+            game->isUnitsActiveComplite5 = true;
+        }
+
+        dop_1Ready = false;
+        if (!needReturn && game->isGFComplite)
+        {
+            game->getPotentialWayControl3();
+        }
+        dop_1Ready = true;
+        this_thread::sleep_for(chrono::nanoseconds(1));
+    }
+}
+
 void hard()
 {
 
-
-
-  while (!quit)
-  {
-    hardReady = false;
-
-    if (game->isGFComplite &&
-        !needReturn)
+    while (!quit)
     {
-   game->getPotentialWayControl2();
+        if (game->isGFComplite && !game->isUnitsActiveComplite3)
+        {
+            game->unitsActiveZone(game->gf->thread_5_postIndex, false);
+            game->isUnitsActiveComplite3 = true;
+        }
+
+        if (game->isGFComplite && !game->isUnitsActiveComplite6)
+        {
+            game->unitsActiveZone(game->gf->thread_6_postIndex, false);
+            game->isUnitsActiveComplite6 = true;
+        }
+        hardReady = false;
+
+        if (game->isGFComplite &&
+            !needReturn)
+        {
+            game->getPotentialWayControl2();
+        }
+
+        hardReady = true;
+        this_thread::sleep_for(chrono::nanoseconds(1));
     }
-
-    hardReady = true;
-
-    this_thread::sleep_for(chrono::nanoseconds(1));
-  }
 }
-
-bool goWorkReady = true;
 
 void goWork()
 {
-  game->create();
-  SDL_Event e;
-  while (!quit)
-  {
+    game->create();
 
-    if (!needReturn)
+    while (!quit)
     {
-   
-      goWorkReady = false;
+        if (!game->isUnitsActiveComplite4)
+        {
+            game->unitsActiveZone(game->gf->thread_7_postIndex, true);
+            game->isUnitsActiveComplite4 = true;
+        }
 
-      game->getPotentialWayControl();
- 
-      goWorkReady = true;
-   
+        Uint64 localTik = SDL_GetTicks();
+        goWorkReady = false;
+        if (!needReturn)
+        {
+            game->getPotentialWayControl();
+        }
+        goWorkReady = true;
+        this_thread::sleep_for(chrono::nanoseconds(1));
     }
-
-
-    this_thread::sleep_for(chrono::nanoseconds(1)); // 15
-  }
 };
-
-
-
 
 int main()
 {
 
+    srand(time(0));
 
-  srand(time(0));
+    ctx.getFont();
 
+    SDL_Event e;
 
-  ctx.getFont();
+    int stop = 0;
 
-  SDL_Event e;
+    thread th(goWork); // ok
+    thread th_h(hard);
+    thread th_h_dop(dop_1);
+    thread th_h_dop_2(dop_2);
 
-  int stop = 0;
+    ///////////////////////////////////  fps
+    Uint64 saveTime = SDL_GetTicks();
 
+    int optimalDeltaTime = 1000 / targetFPS;
+    Uint64 startTick = SDL_GetTicks();
 
-  thread th(goWork); // ok
-  thread th_h(hard);
- 
-
-  while (true)
-  {
-    if (!quit)
+    while (true)
     {
 
-      needReturn = true;
+        //         ///////////////// => FPS
+        startTick = SDL_GetTicks();
 
-      this_thread::sleep_for(chrono::nanoseconds(1));
- 
-
-      if (goWorkReady && hardReady)
-      {
-        ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT);
-        ctx.FillRect(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT, "white");
-
-        if (game->isGFComplite)
+        if (!quit)
+        {
+            ctx.CreateDrawZone(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT);
+            ctx.FillRect(0, 0, ctx.SCREEN_WIDTH, ctx.SCREEN_HEIGHT, "white");
+            
+            game->process(&startTick, &optimalDeltaTime);
+            listenner(quit);
+            console.proc(mouse.x, mouse.y, mouse.leftKey);
+            console.draw();
+            ctx.End();
+        }
+        else
         {
 
-          game->objMenu->getCandidateCells();
-          game->fractionsControl();
-          game->gf->trupsControl();
-          game->gf->activeShahtsControl();
+            needReturn = true;
 
-          deleter.process();
+            th.join();
+            th_h.join();
+            th_h_dop.join();
+            th_h_dop_2.join();
+            this_thread::sleep_for(chrono::milliseconds(1));
+            if (goWorkReady)
+            {
+                delete game;
+                game = nullptr;
 
-          game->preDraw();
-          game->draw();
+                ctx.Close();
+                break;
+            }
         }
 
-        listenner(quit);
-        console.proc(mouse.x, mouse.y, mouse.leftKey);
+        /////    fps
+        iterationsPerSecond++;
 
-        console.draw();
-        ctx.End();
-      }
+        Uint64 finishTick = SDL_GetTicks();
+        int deltaTime = int(finishTick) - int(startTick);
+        // console.log("delta ALL : " + to_string(deltaTime));
+        // console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
+        if (deltaTime < optimalDeltaTime)
+        {
+            // console.log("delay : " + to_string(optimalDeltaTime - deltaTime));
+            SDL_Delay(optimalDeltaTime - deltaTime);
+        }
+        else
+        {
+            // console.log("freez");
+        }
 
+        //   console.log("--------------------------------------------------");
+        // if (deltaTime < optimalDeltaTime)
+        // {
+        //     SDL_Delay(optimalDeltaTime - deltaTime);
+        // }
 
-      needReturn = false;
+        if (finishTick - saveTime >= 1000 && game->isGFComplite)
+        {
+            console.log("iterations : " + to_string(iterationsPerSecond));
+            iterationsPerSecond = 0;
+            saveTime = finishTick;
+            console.log("deep : " + to_string(game->gf->deep));
+            console.log("deep2 : " + to_string(game->gf->deep2));
+            console.log("deep3 : " + to_string(game->gf->deep3));
+            console.log("deep4 : " + to_string(game->gf->deep4));
+            console.log("all units : " + to_string(game->AllUnits.length));
+            console.log("===========================================");
+        }
 
+        // this_thread::sleep_for(chrono::milliseconds(14)); // 15 ok
     }
-    else
-    {
 
-      needReturn = true;
-
-      th.join();
-      th_h.join();
-      this_thread::sleep_for(chrono::milliseconds(1));
-      if (goWorkReady)
-      {
-        delete game;
-        game = nullptr;
-
-        ctx.Close();
-        break;
-      }
-    }
-
-    this_thread::sleep_for(chrono::milliseconds(14)); // 15 ok
-  }
-
-
-  return 0;
+    return 0;
 }

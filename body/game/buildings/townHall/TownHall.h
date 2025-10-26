@@ -13,6 +13,7 @@ class TownHall : public ProtoObj {
      void activeProg() override;
      void getTrees() override;
      void getShahts() override;
+     bool isActiveCheck() override;
     // bool isIValideOnWay(ProtoObj *unit) override;
      MinData getPeonOutCell() override;
      MinData getPeonExtrimeOutCell() override;

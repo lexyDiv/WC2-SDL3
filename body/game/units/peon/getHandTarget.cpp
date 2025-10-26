@@ -12,6 +12,9 @@ void Peon::getHandTarget(ProtoObj *cell)
     this->targetObjControl = this->unitMenu->targetObjControl;
     this->targetObj.unit = nullptr;
 
+
+   // console.log(to_string(this->deep));
+
     if (cell->groundUnit)
     {
 
@@ -193,6 +196,6 @@ void Peon::getHandTarget(ProtoObj *cell)
     if (!this->isActive)
     {
         this->isActive = true;
-        this->fraction->activeUnits.push(this);
+       // this->fraction->activeUnits.push(this);
     }
 };

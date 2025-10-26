@@ -8,7 +8,16 @@ void GroundUnit::goWay()
             this->potentialWay.length &&
             this->wayIndex > 0)
         {
-            ProtoObj *nextCell = this->potentialWay.getItem(this->wayIndex - 1);
+
+            ProtoObj *nextCell = this->potentialWay.getItem(this->wayIndex - 1, "here");
+
+            // MoveCase *mc = new MoveCase(nextCell);
+            // mc->moveCase = [this, nextCell]()
+            // {
+
+            //    while(nextCell->closedOnCase) {};
+            //    nextCell->closedOnCase = true;
+
             bool isNeedHold = this->isNeedHoldGoWay(nextCell);
             if (this->isNextCellFreeToGoWay(nextCell) && !isNeedHold)
             {
@@ -29,7 +38,6 @@ void GroundUnit::goWay()
                     this->y += sin(this->conor) * saveSpeedTale;
                 }
                 this->drawIndexY = this->y;
-                //  this->goWayAnimation();
             }
             else if (isNeedHold)
             {
@@ -42,7 +50,7 @@ void GroundUnit::goWay()
 
                     if (this->iNeedFreeWay)
                     {
-                        console.log("poshel na huy!");
+                       // console.log("poshel na huy!");
                         this->stendOnCellWait();
                     }
                     else
@@ -52,56 +60,21 @@ void GroundUnit::goWay()
                         if (this->profession != "")
                         {
                             this->updateCurrentTarget();
+                            //  nextCell->closedOnCase = false;
                             return;
                         }
-                         this->getHandTarget(this->preTargetCell);
-                         this->orderOnWay->isComplite = true;
-
-                        // if (this->targetObj.unit &&
-                        //     this->targetObj.unit->name == "tree")
-                        // {
-                        //     ProtoObj *tree = this->getAnyTree();
-                        //     if (tree)
-                        //     {
-                        //         this->getHandTarget(tree->cell);
-                        //         this->orderOnWay->isComplite = true;
-                        //     }
-                        //     else
-                        //     {
-                        //         this->targetObj.unit = nullptr;
-                        //         this->profession = "";
-
-                        //         console.log("no tree 3");
-                        //     }
-                        // }
-                        // else
-                        // {
-                        //     this->targetObj.unit = nullptr;
-                        //     this->getHandTarget(this->preTargetCell);
-                        //     this->orderOnWay->isComplite = true;
-                        // }
+                        // this->getHandTarget(this->preTargetCell);
+                        // this->orderOnWay->isComplite = true;
+                        this->orderOnWay->cell = this->preTargetCell;
+                        this->orderOnWay->isComplite = false;
                     }
-
-                    // if (this->fraction->control == "human")
-                    // {
-                    //     this->getHandTarget(this->preTargetCell);
-                    //     this->orderOnWay->isComplite = true;
-                    // }
-                    // else
-                    // {
-                    //     if (!nextCell->groundUnit->isActive)
-                    //     {
-                    //         console.log("poshel na huy !!!");
-                    //     }
-                    //     else
-                    //     {
-                    //         this->getHandTarget(this->preTargetCell);
-                    //         this->orderOnWay->isComplite = true;
-                    //     }
-                    // }
-                    // return;
                 }
             }
+            //  nextCell->closedOnCase = false;
+            //  };
+            // this->game->mute_push_cases.lock();
+            // this->game->addCase(mc);
+            // this->game->mute_push_cases.unlock();
         }
         else
         {

@@ -2,6 +2,9 @@
 
 int iter = 0;
 
+    //  float drawDeltaX = this->gf->drawDeltaX;
+    //     float drawDeltaY = this->gf->drawDeltaY;
+
 void GameField::offsetControl()
 {
 

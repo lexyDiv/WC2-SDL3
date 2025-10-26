@@ -5,7 +5,6 @@ void Peon::createInside(ProtoObj *c)
     this->unitMenu = unitMenuPack.peon;
 
     this->cell = nullptr;
-    c->game->AllUnits.push(this);
     // this->myCells.push(c);
     //  this->c->groundUnit = this;
     this->gf = c->gf;
@@ -37,4 +36,5 @@ void Peon::createInside(ProtoObj *c)
     this->inOutTimer = 0;
     this->inSave = true;
     this->animMashtab = this->startAnimMashtab;
+    c->game->AllUnits.push(this);
 }

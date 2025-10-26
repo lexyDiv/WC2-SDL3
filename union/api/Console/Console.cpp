@@ -28,7 +28,14 @@ void Console::clear()
 
 void Console::log(string str)
 {
-    int l = this->strArr.length;
+    this->mute.lock();
+    this->preLog(str);
+    this->mute.unlock();
+}
+
+void Console::preLog(string str)
+{
+        int l = this->strArr.length;
     if (l == this->length - 1)
     {
         str = "Click clear button to continue.";

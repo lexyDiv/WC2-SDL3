@@ -30,3 +30,9 @@
 #include <future>
 
 // => Array in
+
+bool hardReady = true;
+bool goWorkReady = true;
+bool dop_1Ready = true;
+bool needReturn = false;
+bool quit = false;

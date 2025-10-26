@@ -7,7 +7,7 @@ void GroundUnit::goWayAnimation()
     {
         this->animTimer = 1;
     }
-    if (this->animTimer % 8 == 0)
+    if (this->animTimer % 6 == 0)
     {
         this->animY += this->animGabY;
         if (this->animY == this->animGabY * 5)

@@ -5,6 +5,22 @@ void GameField::create()
 {
     Array<string> array = readMap(&this->path);
     console.log(to_string(array.length));
+    this->fieldMidIndex = array.length / 2;
+    ///////////////////////
+    this->threadStep = array.length / 7;
+    this->thread_1_postIndex = 0;
+    this->thread_2_postIndex = this->thread_1_postIndex + this->threadStep;
+    this->thread_3_postIndex = this->thread_2_postIndex + this->threadStep;
+    this->thread_4_postIndex = this->thread_3_postIndex + this->threadStep;
+    this->thread_5_postIndex = this->thread_4_postIndex + this->threadStep;
+    this->thread_6_postIndex = this->thread_5_postIndex + this->threadStep;
+    this->thread_7_postIndex = this->thread_6_postIndex + this->threadStep;
+    /////////////////////////
+    this->deeps.push(500);
+    this->deeps.push(1000);
+    this->deeps.push(2000);
+    this->deeps.push(3000);
+    this->deeps.push(5000);
     /////////////////////////
    //  json j;
    //  j["name"] = "test_bigest_500";
